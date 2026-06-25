@@ -6,38 +6,41 @@
   // ============================================================
   // CUSTOMIZE PER TALK — title-block content
   // ============================================================
-  var ARXIV_URL = 'https://arxiv.org/abs/0000.00000';   // REPLACE with paper URL or '#'
+  var ARXIV_URL = 'https://arxiv.org/abs/2605.02836';
 
   var GAZETTE = {
     volume:   'Vol. I',
-    issue:    'No. I',
-    name:     'The Topology Gazette',         // REPLACE with venue-flavored gazette name
-    edition:  'Workshop Edition',             // REPLACE with edition tag
+    issue:    'No. IV',
+    name:     'The Topology Gazette',
+    edition:  'ICERM Edition',
   };
 
   var COAUTHORS = [
-    // REPLACE with co-author names (or leave [] for solo talks)
-    // 'Co-Author One',
-    // 'Co-Author Two',
+    'Pramita Bagchi',
+    'Atish Mitra',
+    'Žiga Virk',
   ];
 
   var EDITION_LINE = {
-    field:    'Field · Subfield · Lens',      // REPLACE
-    venue:    { text: 'Venue, Institution',   // REPLACE
-                href: '#' },
+    field:    'Topological Data Analysis · Persistence · Metric Embeddings',
+    venue:    { text: 'ICERM · Rigidity meets Geometric Data Science · July 2026',
+                href: 'https://icerm.brown.edu/program/topical_workshop/tw-26-rtg' },
   };
 
   var PULLQUOTE = {
-    body:    'A one-line punch quote, italic, anchored bottom-right.',  // REPLACE
-    attrib:  'a topological dispatch',                                  // REPLACE
+    body:    'Stability keeps near things near. Telling molecules apart needs the other half — a usable lower bound on distortion. That is expressiveness.',
+    attrib:  'a dispatch on distortion',
   };
 
   // Speaker notes for the title slide (HTML; presenter-only).
   // Inline `::: {.notes}` at the top of the .qmd would create a phantom
   // empty slide, so we inject the title's notes here instead.
   var TITLE_NOTES_HTML =
-    '<p>REPLACE with opening notes — greet the audience, name the talk, name co-authors, ' +
-    'pitch the headline in 2–3 sentences, list the section roadmap.</p>';
+    '<p>Thanks — and thanks to the organizers. The talk is <strong>Same or Different? A usable lower bound on distortion for persistence descriptors</strong>. ' +
+    'Joint work with Pramita Bagchi, Atish Mitra, and Žiga Virk.</p>' +
+    '<p>The workshop\'s question is exactly ours: when are two structures the same, and how much different? For molecules and materials — isomers, conformers, polymorphs, fold states — a useful descriptor must tell genuinely different shapes apart while ignoring rigid motion and atom labeling. ' +
+    'Topological descriptors are coordinate-free and stable, but stability alone is blind to the fine geometric variation that matters. The load-bearing property is <em>expressiveness</em>: a usable lower bound on distortion.</p>' +
+    '<p>Four parts: the expressiveness question; persistence diagrams and coarse embeddings; PALACE\'s lower distortion bound; and the H₀ surprise on multi-cluster point clouds. The certificate and the kernel rate stay as pointers — leaving room for definitions, pictures, and discussion.</p>';
 
   // ============================================================
   // STRUCTURAL SCAFFOLDING — usually no edits needed below
@@ -96,9 +99,19 @@
       '<circle class="seal-ring" cx="40" cy="40" r="36" />' +
       '<circle class="seal-inner" cx="40" cy="40" r="33" />' +
       '<circle class="seal-inner" cx="40" cy="40" r="22" />' +
-      '<text class="seal-band"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">AUTHOR NAME</textPath></text>' +    // REPLACE
+      '<text class="seal-band"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">SVSHOVAN MAJHI</textPath></text>' +
       '<text class="seal-band"><textPath href="#seal-bottom" startOffset="50%" text-anchor="middle">· ANNO MMXXVI ·</textPath></text>' +
-      '<text class="seal-mono" x="40" y="46" text-anchor="middle">AN</text>' +    // REPLACE initials
+      // tetrahedral monogram mark (a nod to simplices) + Bengali signature
+      '<g>' +
+        '<polygon class="seal-mark" opacity="0.16" points="35,33 40,24 40,41" />' +
+        '<polygon class="seal-mark" opacity="0.16" points="40,24 45,33 40,41" />' +
+        '<g stroke="currentColor" fill="none" stroke-width="0.55">' +
+          '<line x1="35" y1="33" x2="40" y2="24" /><line x1="40" y1="24" x2="45" y2="33" />' +
+          '<line x1="35" y1="33" x2="40" y2="41" /><line x1="45" y1="33" x2="40" y2="41" />' +
+          '<line x1="40" y1="24" x2="40" y2="41" /><line x1="35" y1="33" x2="45" y2="33" />' +
+        '</g>' +
+      '</g>' +
+      '<text class="seal-mono" x="40" y="51" text-anchor="middle" style="font-family: \'Noto Serif Bengali\', \'Bengali Sangam MN\', \'Kalpurush\', serif; font-size: 12px;">সুশোভন</text>' +
     '</svg>';
 
   function inject() {

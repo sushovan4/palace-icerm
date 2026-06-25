@@ -1,134 +1,105 @@
 ---
-title: "TITLE"
-subtitle: "**Optional** *subtitle in markdown*"
-description: "One-line description of the talk."
+title: "Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors"
+subtitle: "*the expressiveness of topological descriptors — what stability alone cannot promise*"
+description: "For molecular and structural data, a topological descriptor earns its place only if it can tell genuinely different shapes apart. Expressiveness — a usable lower bound on distortion — is that property."
 author:
-  - "Author Name"
-date: "YYYY-MM-DD"
-date-format: "D MMMM YYYY"
+  - "Sushovan Majhi"
+date: "2026-07-06"
+date-format: "MMMM YYYY"
 format:
   revealjs:
     theme: [default, theme.scss]
-footer: "TITLE  ·  A. Name  ·  Venue  ·  DD Month YYYY"
+footer: "Same or Different?  ·  S. Majhi  ·  ICERM · Rigidity meets Geometric Data Science  ·  July 2026"
 ---
 
-<!--
-  BROADSHEET TALK DECK — scaffold
 
-  Structure conventions:
-    * Section dividers:  # § N.  Title {.section-divider}
-                          + .section-deck (italic one-liner)
-                          + .plate (the SVG broadsheet plate)
-                          + .plate-caption (italic line under the plate)
-    * Content slides:    ## Slide title
-                          + .standfirst (opener)
-                          + .dispatches (content box; .no-bullets to suppress dots)
-                          + .transition-line (closer, with .followup-stamp manicule)
-                          + ::: {.notes} (speaker-only)
-
-  Math: KaTeX. ALWAYS use $\nu$, $\rho$, $\Delta$ etc. — NEVER Unicode ν/ρ/Δ
-  in body text (CSS text-transform can upcase Greek lowercase letters).
-
-  Palette:  #6c1d1a oxblood (accent)  ·  #2b211a ink (body)
-            #57473a sepia (secondary) ·  #c8b894 parchment (rules/fleurons)
--->
-
-
-# § I.  Section One {.section-divider}
-
-::: {.section-deck}
-*Italic one-liner setting up §I.*
-:::
+# § I.  The Expressiveness Question {.section-divider}
 
 ::: {.plate}
 ![](assets/section-i-plate.svg)
 :::
 
-::: {.plate-caption}
-*Short caption under the plate — frames what the plate dramatizes.*
-:::
-
 ::: {.notes}
-Section I speaker notes.
+Section I — the question.
+
+The workshop asks two things: when are two coordinate-given structures the *same* shape, and *how much* do they differ? For molecules and materials, a useful descriptor must separate shapes that genuinely differ — isomers, conformers, polymorphs, fold states — while ignoring rigid motion and atom labeling. Topological descriptors are coordinate-free and stable, which is why they are appealing; but stability alone is blind to the fine geometric variation that distinguishes these objects. The load-bearing property is *expressiveness* — a usable lower bound on distortion.
 :::
 
 
-## First content slide
+## Same or different — and how much?
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
-The standfirst sets up the slide in one tight sentence — the headline claim.
+For molecules and materials, the descriptors that earn their place tell apart shapes that genuinely differ — **isomers, conformers, polymorphs, fold states** — while ignoring what should not matter: **rigid motion** and **atom labeling**.
 :::
 
-::: {.dispatches .fragment data-title="Dispatch heading" style="font-size: 0.8em; padding: 0.5rem 1.2rem 0.4rem; margin: 0.5rem auto 0.4rem;"}
-- **Bullet one** — body of the first point.
-- **Bullet two** — body of the second point.
-- **Bullet three** — body of the third point.
+::: {.dispatches .fragment data-title="The workshop's two questions" style="font-size: 0.82em; padding: 0.6rem 1.3rem 0.45rem; margin: 0.8rem auto 0.4rem;"}
+- **Same or different?** — when are two coordinate-given structures the *same* shape, up to the symmetries we choose to ignore?
+- **How much different?** — a *distance* on shape that stays stable under perturbation of the coordinates.
 :::
 
 ::: {.transition-line .fragment .fade-up}
-*The line that lands the slide.* [[☞]{.manicule}Next claim]{.followup-stamp .tilt-a}
+*A good descriptor must answer **both** — and answer them faithfully.* [To follow →]{.followup-stamp .tilt-a}
 :::
 
 ::: {.notes}
-Slide notes — speaker-only context, the why behind the bullets, citations.
+Same or different, and how much. This is the workshop's organizing pair of questions, and it is exactly the classification problem in chemistry and biology. Two molecules with the same connectivity but different geometry — isomers — should read as different. Conformers, polymorphs, fold states — same story. But the descriptor must not be fooled by rigid motion or by how we happen to label the atoms. So we need a map that is invariant to the nuisance symmetries, yet still separates what is genuinely distinct, and varies continuously so that "how much different" makes sense.
 :::
 
 
-# § II.  Section Two {.section-divider}
+## Two lenses on one question
 
-::: {.section-deck}
-*Italic one-liner setting up §II.*
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
+**Rigidity theory** and **geometric data science** chase the same prize: invariants that *tell structures apart* and *vary continuously*.
 :::
 
-::: {.plate}
-![](assets/section-ii-plate.svg)
+::: {.dispatches .fragment data-title="Why a topological descriptor" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.35rem;"}
+- **Coordinate-free** — invariant to rigid motion and relabeling, by construction.
+- **Multi-scale** — persistence reads shape across *all* distance scales at once.
+- **Stable** — a small perturbation of the data moves the descriptor only a little.
 :::
 
-::: {.plate-caption}
-*Short caption under the plate.*
+::: {.dispatches .fragment data-title="The rigidity parallel" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.55rem auto 0.35rem;"}
+- A bar-joint framework is *rigid* when its edge lengths pin the shape up to rigid motion — a **completeness** question: do the invariants determine the structure?
+- The descriptor question is the same in spirit: does $\Phi$ separate what is genuinely distinct? That is **expressiveness**.
 :::
 
-
-# § III.  Section Three {.section-divider}
-
-::: {.section-deck}
-*Italic one-liner setting up §III.*
+::: {.transition-line .fragment .fade-up}
+*Topology hands us invariance and stability for free. Expressiveness is the part we must earn.* [The four tests →]{.followup-stamp .tilt-b}
 :::
 
-::: {.plate}
-![](assets/section-iii-plate.svg)
-:::
+::: {.notes}
+Two lenses on one question. Rigidity theory and geometric data science sit on either side of this workshop, and they are after the same thing: invariants that distinguish structures (completeness) and that behave continuously (stability / bi-Lipschitz). That is why topological descriptors belong in this conversation.
 
-::: {.plate-caption}
-*Short caption under the plate.*
-:::
+Why topology in particular: persistence is coordinate-free — invariant to rigid motion and relabeling by construction; multi-scale — it reads geometry across all scales at once; and stable — the stability theorem guarantees small input changes give small descriptor changes.
 
-
-# § IV.  Section Four {.section-divider}
-
-::: {.section-deck}
-*Italic one-liner setting up §IV.*
-:::
-
-::: {.plate}
-![](assets/section-iv-plate.svg)
-:::
-
-::: {.plate-caption}
-*Short caption under the plate.*
+The rigidity parallel is worth dwelling on: a bar-joint framework is rigid exactly when its edge-length invariants determine the shape up to rigid motion — a completeness question. Our descriptor question is the same in spirit: does the feature map separate genuinely-distinct shapes? That separating power is what I am calling expressiveness, and it is the part topology does not hand us for free.
 :::
 
 
-## Thank you {.colophon}
+## Four tests for an honest $\Phi$
 
-```{=html}
-<div class="finis">F  I  N  I  S</div>
-```
-
-::: {.contact}
-[paper](https://arxiv.org/abs/0000.00000) · [site](https://example.com) · [email](mailto:author@example.com)
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
+A feature map $\Phi : \mathcal{D} \to \mathbb{R}^{\ell}$ turns a shape summary into a vector a classifier can use. Four tests decide whether it is *honest*.
 :::
 
-::: {.subscription}
-*With thanks to* Collaborator A, Collaborator B. Venue · DD Month YYYY.
+::: {.dispatches .fragment data-title="The band" style="font-size: 0.8em; padding: 0.55rem 1.3rem 0.4rem; margin: 0.8rem auto 0.4rem;"}
+- **Invariance** — $\Phi(X) = \Phi(g \cdot X)$ for every symmetry $g$ (relabeling; rigid motion).
+- **Stability** — $\|\Phi(X) - \Phi(X')\| \leq \rho^{+}\, d(X, X')$: close inputs ⇒ close outputs.
+- **Discriminability** — $\|\Phi(X) - \Phi(X')\| \geq \rho^{-}\, d(X, X')$: distant inputs ⇒ distant outputs.
+- **Sample-efficient** — informative even when training labels are scarce.
+:::
+
+::: {.transition-line .fragment .fade-up}
+*Stability is the easy half. The load-bearing half is $\rho^{-}$ — **expressiveness**.* [Persistence, first →]{.followup-stamp .tilt-c}
+:::
+
+::: {.notes}
+Four tests for an honest feature map. The pipeline is standard: a shape goes in, $\Phi$ produces a vector in $\mathbb{R}^\ell$, a classifier separates classes.
+
+- Invariance: $\Phi$ is unchanged by the nuisance symmetries.
+- Stability: close inputs give close outputs — the upper constant $\rho^+$.
+- Discriminability: distant inputs give distant outputs — the lower constant $\rho^-$. Together, stability and discriminability sandwich the descriptor in a *band*: $\rho^- d \le \|\Delta\Phi\| \le \rho^+ d$.
+- Sample-efficiency: informative when labels are scarce — the regime for molecular datasets.
+
+The whole talk lives on the lower half of the band. Stability — the upper bound — is classical and easy to get. The lower bound $\rho^-$ is what certifies that the descriptor can still tell molecules apart. That is expressiveness, and it is what we spend the rest of the time on.
 :::
