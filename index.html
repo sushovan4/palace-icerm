@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-1ea80994d423707dffa4c5deb2e491f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.29">
+
+  <meta name="author" content="Sushovan Majhi">
+  <title>Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-f05e4ef8da2fff9370a29599298d1009.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section class="quarto-title-block center">
+  <h1 class="title">Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors</h1>
+  <p class="subtitle"><em>the expressiveness of topological descriptors — what stability alone cannot promise</em></p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Sushovan Majhi 
+</div>
+</div>
+</div>
+
+  <p class="date">July 2026</p>
+</section>
+<section>
+<section class="title-slide slide level1 section-divider center">
+<h1>§ I. The Expressiveness Question</h1>
+<div class="plate">
+<p><img data-src="assets/section-i-plate.svg"></p>
+</div>
+<aside class="notes">
+<p>Section I — the question.</p>
+<p>The workshop asks two things: when are two coordinate-given structures the <em>same</em> shape, and <em>how much</em> do they differ? For molecules and materials, a useful descriptor must separate shapes that genuinely differ — isomers, conformers, polymorphs, fold states — while ignoring rigid motion and atom labeling. Topological descriptors are coordinate-free and stable, which is why they are appealing; but stability alone is blind to the fine geometric variation that distinguishes these objects. The load-bearing property is <em>expressiveness</em> — a usable lower bound on distortion.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Same or different — and how much?</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
+<p>For molecules and materials, the descriptors that earn their place tell apart shapes that genuinely differ — <strong>isomers, conformers, polymorphs, fold states</strong> — while ignoring what should not matter: <strong>rigid motion</strong> and <strong>atom labeling</strong>.</p>
+</div>
+<div class="dispatches fragment" data-title="The workshop's two questions" style="font-size: 0.82em; padding: 0.6rem 1.3rem 0.45rem; margin: 0.8rem auto 0.4rem;">
+<ul>
+<li class="fragment"><strong>Same or different?</strong> — when are two coordinate-given structures the <em>same</em> shape, up to the symmetries we choose to ignore?</li>
+<li class="fragment"><strong>How much different?</strong> — a <em>distance</em> on shape that stays stable under perturbation of the coordinates.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up">
+<p><em>A good descriptor must answer <strong>both</strong> — and answer them faithfully.</em> <span class="followup-stamp tilt-a">To follow →</span></p>
+</div>
+<aside class="notes">
+<p>Same or different, and how much. This is the workshop’s organizing pair of questions, and it is exactly the classification problem in chemistry and biology. Two molecules with the same connectivity but different geometry — isomers — should read as different. Conformers, polymorphs, fold states — same story. But the descriptor must not be fooled by rigid motion or by how we happen to label the atoms. So we need a map that is invariant to the nuisance symmetries, yet still separates what is genuinely distinct, and varies continuously so that “how much different” makes sense.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Two lenses on one question</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
+<p><strong>Rigidity theory</strong> and <strong>geometric data science</strong> chase the same prize: invariants that <em>tell structures apart</em> and <em>vary continuously</em>.</p>
+</div>
+<div class="dispatches fragment" data-title="Why a topological descriptor" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.35rem;">
+<ul>
+<li class="fragment"><strong>Coordinate-free</strong> — invariant to rigid motion and relabeling, by construction.</li>
+<li class="fragment"><strong>Multi-scale</strong> — persistence reads shape across <em>all</em> distance scales at once.</li>
+<li class="fragment"><strong>Stable</strong> — a small perturbation of the data moves the descriptor only a little.</li>
+</ul>
+</div>
+<div class="dispatches fragment" data-title="The rigidity parallel" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.55rem auto 0.35rem;">
+<ul>
+<li class="fragment">A bar-joint framework is <em>rigid</em> when its edge lengths pin the shape up to rigid motion — a <strong>completeness</strong> question: do the invariants determine the structure?</li>
+<li class="fragment">The descriptor question is the same in spirit: does <span class="math inline">\Phi</span> separate what is genuinely distinct? That is <strong>expressiveness</strong>.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up">
+<p><em>Topology hands us invariance and stability for free. Expressiveness is the part we must earn.</em> <span class="followup-stamp tilt-b">The four tests →</span></p>
+</div>
+<aside class="notes">
+<p>Two lenses on one question. Rigidity theory and geometric data science sit on either side of this workshop, and they are after the same thing: invariants that distinguish structures (completeness) and that behave continuously (stability / bi-Lipschitz). That is why topological descriptors belong in this conversation.</p>
+<p>Why topology in particular: persistence is coordinate-free — invariant to rigid motion and relabeling by construction; multi-scale — it reads geometry across all scales at once; and stable — the stability theorem guarantees small input changes give small descriptor changes.</p>
+<p>The rigidity parallel is worth dwelling on: a bar-joint framework is rigid exactly when its edge-length invariants determine the shape up to rigid motion — a completeness question. Our descriptor question is the same in spirit: does the feature map separate genuinely-distinct shapes? That separating power is what I am calling expressiveness, and it is the part topology does not hand us for free.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Four tests for an honest <span class="math inline">\Phi</span></h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
+<p>A feature map <span class="math inline">\Phi : \mathcal{D} \to \mathbb{R}^{\ell}</span> turns a shape summary into a vector a classifier can use. Four tests decide whether it is <em>honest</em>.</p>
+</div>
+<div class="dispatches fragment" data-title="The band" style="font-size: 0.8em; padding: 0.55rem 1.3rem 0.4rem; margin: 0.8rem auto 0.4rem;">
+<ul>
+<li class="fragment"><strong>Invariance</strong> — <span class="math inline">\Phi(X) = \Phi(g \cdot X)</span> for every symmetry <span class="math inline">g</span> (relabeling; rigid motion).</li>
+<li class="fragment"><strong>Stability</strong> — <span class="math inline">\|\Phi(X) - \Phi(X')\| \leq \rho^{+}\, d(X, X')</span>: close inputs ⇒ close outputs.</li>
+<li class="fragment"><strong>Discriminability</strong> — <span class="math inline">\|\Phi(X) - \Phi(X')\| \geq \rho^{-}\, d(X, X')</span>: distant inputs ⇒ distant outputs.</li>
+<li class="fragment"><strong>Sample-efficient</strong> — informative even when training labels are scarce.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up">
+<p><em>Stability is the easy half. The load-bearing half is <span class="math inline">\rho^{-}</span> — <strong>expressiveness</strong>.</em> <span class="followup-stamp tilt-c">Persistence, first →</span></p>
+</div>
+<aside class="notes">
+<p>Four tests for an honest feature map. The pipeline is standard: a shape goes in, <span class="math inline">\Phi</span> produces a vector in <span class="math inline">\mathbb{R}^\ell</span>, a classifier separates classes.</p>
+<ul>
+<li>Invariance: <span class="math inline">\Phi</span> is unchanged by the nuisance symmetries.</li>
+<li>Stability: close inputs give close outputs — the upper constant <span class="math inline">\rho^+</span>.</li>
+<li>Discriminability: distant inputs give distant outputs — the lower constant <span class="math inline">\rho^-</span>. Together, stability and discriminability sandwich the descriptor in a <em>band</em>: <span class="math inline">\rho^- d \le \|\Delta\Phi\| \le \rho^+ d</span>.</li>
+<li>Sample-efficiency: informative when labels are scarce — the regime for molecular datasets.</li>
+</ul>
+<p>The whole talk lives on the lower half of the band. Stability — the upper bound — is classical and easy to get. The lower bound <span class="math inline">\rho^-</span> is what certifies that the descriptor can still tell molecules apart. That is expressiveness, and it is what we spend the rest of the time on.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 section-divider center">
+<h1>§ II. Persistence Diagrams &amp; Coarse Embeddings</h1>
+<div class="plate">
+<p><img data-src="assets/section-ii-plate.svg"></p>
+</div>
+<aside class="notes">
+<p>Section II — the objects and the right notion of a faithful embedding. We define the persistence diagram and the bottleneck distance with small examples, then the notion that captures expressiveness: a coarse embedding into Hilbert space, with its lower control function <span class="math inline">\rho^-</span>. Finally, why the standard vectorizations only ever bound one side.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>The descriptor: persistence diagrams</h2>
+<div class="standfirst">
+<p><strong>Persistence diagrams</strong>: the multi-scale shape summary — <em>invariant</em>, <em>stable</em>, <em>dimension-aware</em>. But they live in the <em>wrong space</em>.</p>
+</div>
+<div class="plate fragment" data-fragment-index="1">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 95">
+<g>
+<g fill="#6c1d1a" stroke="none">
+<circle cx="116" cy="48" r="2.2"></circle><circle cx="113" cy="56" r="2.2"></circle><circle cx="106" cy="61" r="2.2"></circle><circle cx="98" cy="61" r="2.2"></circle><circle cx="91" cy="56" r="2.2"></circle><circle cx="88" cy="48" r="2.2"></circle><circle cx="91" cy="40" r="2.2"></circle><circle cx="98" cy="35" r="2.2"></circle><circle cx="106" cy="35" r="2.2"></circle><circle cx="113" cy="40" r="2.2"></circle>
+</g>
+<text x="102" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">POINT CLOUD</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="138" y1="48" x2="198" y2="48"></line><path d="M 190 43 L 198 48 L 190 53"></path></g>
+<g fill="#6c1d1a" fill-opacity="0.13" stroke="none">
+<circle cx="258" cy="48" r="5"></circle><circle cx="255" cy="56" r="5"></circle><circle cx="248" cy="61" r="5"></circle><circle cx="240" cy="61" r="5"></circle><circle cx="233" cy="56" r="5"></circle><circle cx="230" cy="48" r="5"></circle><circle cx="233" cy="40" r="5"></circle><circle cx="240" cy="35" r="5"></circle><circle cx="248" cy="35" r="5"></circle><circle cx="255" cy="40" r="5"></circle>
+</g>
+<g stroke="#6c1d1a" stroke-width="0.7" fill="none">
+<line x1="258" y1="48" x2="255" y2="56"></line><line x1="255" y1="56" x2="248" y2="61"></line><line x1="248" y1="61" x2="240" y2="61"></line><line x1="240" y1="61" x2="233" y2="56"></line><line x1="233" y1="56" x2="230" y2="48"></line><line x1="230" y1="48" x2="233" y2="40"></line><line x1="233" y1="40" x2="240" y2="35"></line><line x1="240" y1="35" x2="248" y2="35"></line><line x1="248" y1="35" x2="255" y2="40"></line><line x1="255" y1="40" x2="258" y2="48"></line>
+</g>
+<g fill="#6c1d1a" stroke="none">
+<circle cx="258" cy="48" r="2.2"></circle><circle cx="255" cy="56" r="2.2"></circle><circle cx="248" cy="61" r="2.2"></circle><circle cx="240" cy="61" r="2.2"></circle><circle cx="233" cy="56" r="2.2"></circle><circle cx="230" cy="48" r="2.2"></circle><circle cx="233" cy="40" r="2.2"></circle><circle cx="240" cy="35" r="2.2"></circle><circle cx="248" cy="35" r="2.2"></circle><circle cx="255" cy="40" r="2.2"></circle>
+</g>
+<text x="244" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">FILTRATION</text>
+</g>
+<g class="fragment" data-fragment-index="3">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="290" y1="48" x2="350" y2="48"></line><path d="M 342 43 L 350 48 L 342 53"></path></g>
+<g stroke-linecap="round">
+<line x1="356" y1="30" x2="456" y2="30" stroke="#2b211a" stroke-width="1.8"></line><line x1="356" y1="38" x2="366" y2="38" stroke="#2b211a" stroke-width="1.5"></line><line x1="356" y1="44" x2="371" y2="44" stroke="#2b211a" stroke-width="1.5"></line><line x1="356" y1="50" x2="364" y2="50" stroke="#2b211a" stroke-width="1.5"></line><line x1="356" y1="56" x2="369" y2="56" stroke="#2b211a" stroke-width="1.5"></line><line x1="380" y1="64" x2="440" y2="64" stroke="#6c1d1a" stroke-width="2.2"></line>
+</g>
+<text x="406" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">BARCODE</text>
+</g>
+<g class="fragment" data-fragment-index="4">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="462" y1="48" x2="522" y2="48"></line><path d="M 514 43 L 522 48 L 514 53"></path></g>
+<g stroke="#2b211a" fill="none" stroke-width="0.8"><line x1="540" y1="68" x2="640" y2="68"></line><line x1="540" y1="68" x2="540" y2="26"></line></g>
+<line x1="540" y1="68" x2="582" y2="26" stroke="#57473a" stroke-width="0.6" stroke-dasharray="2 2" fill="none"></line>
+<circle cx="548" cy="40" r="2.4" fill="#6c1d1a" stroke="none"></circle>
+<circle cx="560" cy="52" r="2.4" fill="#6c1d1a" stroke="none"></circle>
+<text x="644" y="71" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9">b</text>
+<text x="537" y="24" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9">d</text>
+<text x="588" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">DIAGRAM</text>
+</g>
+</svg>
+</div>
+<div class="dispatches fragment" data-fragment-index="5" data-title="The catch" style="font-size: 0.78em; padding: 0.5rem 1.2rem 0.4rem; margin: 0.9rem auto 0.3rem;">
+<ul>
+<li><strong>What it is.</strong> A diagram <span class="math inline">A \in \mathcal{D}</span> is a multiset of points <span class="math inline">(b, d)</span> in the birth–death plane — one per topological feature, persistence <span class="math inline">d - b</span>.</li>
+<li><strong>The space.</strong> <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span> is a <em>metric</em> space — not Hilbert. Machine learning wants vectors.</li>
+<li><strong>The question.</strong> Which map <span class="math inline">\Phi \colon (\mathcal{D}, d_{\mathcal{B}}) \to \mathbb{R}^{\ell}</span> (or Hilbert) is <em>good enough</em>?</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="6">
+<p><em>First, the metric we must respect.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>Bottleneck</span></p>
+</div>
+<aside class="notes">
+<p>The descriptor. The pipeline is canonical for this audience: a point cloud, a growing (Vietoris–Rips) filtration, the barcode of feature lifetimes, and finally the persistence diagram in the birth–death plane. A diagram is a multiset of points <span class="math inline">(b,d)</span>, one per feature, with persistence <span class="math inline">d-b</span>.</p>
+<p>Persistence diagrams are invariant, stable, and dimension-aware — the natural descriptor. The catch is that they live in a metric space <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> that is not Hilbert, and learning wants vectors. So the question is which feature map <span class="math inline">\Phi</span> is good enough — and “good enough” is exactly the expressiveness band.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>How far apart? The bottleneck distance</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
+<p>The metric on diagrams: an <strong>optimal partial matching</strong>, where unmatched mass is sent to the <strong>diagonal</strong> (noise is cheap).</p>
+</div>
+<div class="def-box fragment" data-fragment-index="1" data-title="Bottleneck distance" style="margin: 0.4rem auto 0.3rem; font-size: 0.86em;">
+<p><span class="math display"> d_{\mathcal{B}}(A, B) \;=\; \inf_{\gamma \,:\, A \,\to\, B}\ \sup_{a \in A}\ \bigl\| a - \gamma(a) \bigr\|_{\infty}, </span> over bijections <span class="math inline">\gamma</span> between <span class="math inline">A</span> and <span class="math inline">B</span> that may match any point to the <strong>diagonal</strong> <span class="math inline">\Delta = \{b = d\}</span>.</p>
+</div>
+<div class="plate fragment" data-fragment-index="2" style="max-width: 470px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 360 200" style="max-height: 250px;" font-family="EB Garamond, Georgia, serif">
+<!-- axes -->
+<line x1="58" y1="170" x2="330" y2="170" stroke="#2b211a" stroke-width="1"></line>
+<line x1="58" y1="170" x2="58" y2="22" stroke="#2b211a" stroke-width="1"></line>
+<text x="333" y="184" fill="#57473a" font-style="italic" font-size="12">b</text>
+<text x="44" y="26" fill="#57473a" font-style="italic" font-size="12">d</text>
+<!-- diagonal -->
+<line x1="58" y1="170" x2="200" y2="28" stroke="#57473a" stroke-width="0.8" stroke-dasharray="3 2"></line>
+<text x="196" y="40" fill="#57473a" font-style="italic" font-size="11">Δ</text>
+<!-- A points (oxblood): a1=(1,5) -->
+<circle cx="92" cy="58" r="4.4" fill="#6c1d1a" stroke="#f5efde" stroke-width="1"></circle>
+<text x="82" y="52" fill="#6c1d1a" font-style="italic" font-size="11" text-anchor="end">a</text>
+<!-- B points (ink): b1=(1,4) close to a; b2=(3.4,4.0) near diagonal -->
+<circle cx="92" cy="88" r="4.4" fill="#2b211a" stroke="#f5efde" stroke-width="1"></circle>
+<text x="82" y="92" fill="#2b211a" font-style="italic" font-size="11" text-anchor="end">b</text>
+<circle cx="150" cy="96" r="4.0" fill="#2b211a" stroke="#f5efde" stroke-width="1"></circle>
+<text x="160" y="100" fill="#2b211a" font-style="italic" font-size="11">c</text>
+<!-- matching a<->b (cost 1) -->
+<line x1="92" y1="58" x2="92" y2="88" stroke="#6c1d1a" stroke-width="1.6"></line>
+<text x="100" y="76" fill="#6c1d1a" font-style="italic" font-size="10.5">‖a−b‖ = 1</text>
+<!-- matching c -> diagonal (cheap) -->
+<line x1="150" y1="96" x2="174" y2="120" stroke="#57473a" stroke-width="1.1" stroke-dasharray="2 2"></line>
+<text x="182" y="120" fill="#57473a" font-style="italic" font-size="10.5">c → Δ : 0.3</text>
+<!-- result -->
+<text x="194" y="166" fill="#6c1d1a" font-style="italic" font-size="13">d<tspan baseline-shift="sub" font-size="0.7em">ℬ</tspan>(A,B) = 1</text>
+</svg>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em>Now: what does it mean to embed <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span> honestly?</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>A coarse embedding</span></p>
+</div>
+<aside class="notes">
+<p>The bottleneck distance is an optimal partial matching: pair the points of <span class="math inline">A</span> and <span class="math inline">B</span> to minimise the largest <span class="math inline">\ell^\infty</span> displacement, and — crucially — any point may be matched to the diagonal, where birth equals death. That makes low-persistence noise cheap: a point a distance <span class="math inline">\varepsilon/2</span> from the diagonal costs only <span class="math inline">\varepsilon/2</span> to delete.</p>
+<p>The picture: <span class="math inline">A</span> has one prominent point <span class="math inline">a=(1,5)</span>; <span class="math inline">B</span> has a nearby point <span class="math inline">b=(1,4)</span> and a low-persistence point <span class="math inline">c</span> near the diagonal. Best matching: <span class="math inline">a</span> to <span class="math inline">b</span> (cost <span class="math inline">1</span>) and <span class="math inline">c</span> to the diagonal (cost <span class="math inline">0.3</span>). The bottleneck takes the worst matched pair, so <span class="math inline">d_{\mathcal B}(A,B)=1</span>. This is the metric our embedding must respect.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>The honest embedding: a coarse embedding</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
+<p>An <em>honest</em> embedding is bounded from <strong>both sides</strong> — and the lower control <span class="math inline">\rho^{-}</span> is exactly expressiveness.</p>
+</div>
+<div class="def-box fragment" data-fragment-index="1" data-title="Definition · coarse embedding (Mitra–Virk)" style="padding: 0.6rem 1.4rem 0.5rem; margin: 0.5rem auto 0.55rem; font-size: 0.84em; max-width: 42em;">
+<p><span class="math inline">\Phi \colon (X, d) \to \mathcal{H}</span> is a <strong>coarse embedding</strong> if there exist non-decreasing <span class="math inline">\rho_-, \rho_+ \colon [0, \infty) \to [0, \infty]</span> with <span class="math inline">\rho_-(t) \to \infty</span>, such that <span class="math display"> \rho_-\bigl(d(x, y)\bigr) \;\leq\; \bigl\| \Phi(x) - \Phi(y) \bigr\|_{\mathcal{H}} \;\leq\; \rho_+\bigl(d(x, y)\bigr). </span></p>
+</div>
+<div class="plate fragment" data-fragment-index="2" style="max-width: 760px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 180" style="max-height: 215px;">
+<path d="M 70 140 C 150 90, 250 58, 340 40 L 340 86 C 250 112, 160 131, 70 140 Z" fill="#6c1d1a" fill-opacity="0.08" stroke="none"></path>
+<line x1="70" y1="140" x2="350" y2="140" stroke="#2b211a" stroke-width="0.9"></line>
+<line x1="70" y1="140" x2="70" y2="32" stroke="#2b211a" stroke-width="0.9"></line>
+<path d="M 70 140 C 150 90, 250 58, 340 40" stroke="#6c1d1a" stroke-width="1.7" fill="none"></path>
+<path d="M 70 140 C 170 131, 270 112, 340 86" stroke="#2b211a" stroke-width="1.3" fill="none" stroke-dasharray="3.5 2.5"></path>
+<g fill="#6c1d1a" stroke="none"><circle cx="130" cy="119" r="2.0"></circle><circle cx="185" cy="99" r="2.0"></circle><circle cx="240" cy="79" r="2.0"></circle><circle cx="295" cy="65" r="2.0"></circle></g>
+<text x="318" y="30" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<text x="320" y="82" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan></text>
+<text x="74" y="23" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">‖Φ(x)−Φ(y)‖<tspan baseline-shift="sub" font-size="0.75em">ℋ</tspan></text>
+<text x="354" y="144" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<text x="200" y="172" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.5" text-anchor="middle">(A) THE BAND</text>
+<line x1="370" y1="28" x2="370" y2="156" stroke="#c8b894" stroke-width="0.6" stroke-dasharray="2 2"></line>
+<text x="500" y="46" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">close in ‖Φ‖</text>
+<text x="620" y="46" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">far in ‖Φ‖</text>
+<text x="436" y="82" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">close in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<text x="436" y="120" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">far in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<rect x="442" y="58" width="116" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"></rect>
+<text x="500" y="84" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
+<rect x="558" y="58" width="124" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"></rect>
+<text x="620" y="78" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FP</text>
+<text x="620" y="91" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan> blocks</text>
+<rect x="442" y="96" width="116" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"></rect>
+<text x="500" y="116" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FN</text>
+<text x="500" y="129" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> blocks</text>
+<rect x="558" y="96" width="124" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"></rect>
+<text x="620" y="122" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
+<text x="560" y="172" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.5" text-anchor="middle">(B) ERRORS BLOCKED</text>
+</svg>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em><span class="math inline">\rho^{-}</span> blocks the false negatives — distinct molecules collapsing together.</em> <strong>Mitra–Virk:</strong> <em>exists</em> ’21, <em>explicit</em> ’24. <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What others miss</span></p>
+</div>
+<aside class="notes">
+<p>The honest embedding. <span class="math inline">\Phi : (X,d) \to \mathcal{H}</span> is a coarse embedding if its image distance is squeezed between two non-decreasing control functions — <span class="math inline">\rho^-</span> below and <span class="math inline">\rho^+</span> above — with <span class="math inline">\rho^-(t)\to\infty</span>.</p>
+<p>Two panels. Left: every embedded pair lies in the band between <span class="math inline">\rho^+</span> and <span class="math inline">\rho^-</span>. Right: the band rules out the two failure modes — close inputs going far (false positive, blocked by <span class="math inline">\rho^+</span> = stability) and distant inputs collapsing close (false negative, blocked by <span class="math inline">\rho^-</span> = expressiveness). <span class="math inline">\rho^-</span> is the load-bearing one for us: it is exactly what forbids two genuinely-different molecules from landing on the same vector.</p>
+<p>Mitra and Virk proved such an embedding of <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> exists in 2021 (finite asymptotic dimension), and made it explicit in 2024 — landmark coordinates with computable distortion constants. That is the object PLACE and PALACE turn into a classifier.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Existing embeddings bound from one side only</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.5rem 0 0;">
+<p>Embeddings of <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span> abound — almost all bound distortion <em>from one side only</em> (<span class="math inline">\rho^{+}</span>, never <span class="math inline">\rho^{-}</span>).</p>
+</div>
+<div class="dataset-cards" style="margin: -0.4rem auto 0.7rem; gap: 1.4rem;">
+<div class="dataset-card fragment" data-fragment-index="1" style="padding: 0.25rem 0.3rem 0.35rem;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 70" style="height: 44px; width: auto; max-height: 44px;">
+<line x1="8" y1="55" x2="92" y2="55" stroke="#2b211a" stroke-width="0.6"></line>
+<path d="M 10 55 C 25 55, 38 16, 50 16 C 62 16, 75 55, 90 55" fill="#6c1d1a" fill-opacity="0.15" stroke="#6c1d1a" stroke-width="1.4" stroke-linejoin="round"></path>
+<circle cx="50" cy="16" r="1.8" fill="#6c1d1a"></circle>
+</svg>
+<p><strong>KERNELS</strong></p>
+<p><em>sliced-Wasserstein · persistence-Fisher · WKPI</em></p>
+<p>Implicit RKHS map; Lipschitz in <span class="math inline">d_{\mathcal{B}}</span>; <em>no lower bound</em>.</p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.35rem;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 70" style="height: 44px; width: auto; max-height: 44px;">
+<g stroke="#2b211a" stroke-width="0.5" fill="#6c1d1a">
+<rect x="22" y="14" width="12" height="12" fill-opacity="0.18"></rect><rect x="36" y="14" width="12" height="12" fill-opacity="0.45"></rect><rect x="50" y="14" width="12" height="12" fill-opacity="0.78"></rect><rect x="64" y="14" width="12" height="12" fill-opacity="0.30"></rect><rect x="22" y="28" width="12" height="12" fill-opacity="0.60"></rect><rect x="36" y="28" width="12" height="12" fill-opacity="0.95"></rect><rect x="50" y="28" width="12" height="12" fill-opacity="0.55"></rect><rect x="64" y="28" width="12" height="12" fill-opacity="0.18"></rect><rect x="22" y="42" width="12" height="12" fill-opacity="0.25"></rect><rect x="36" y="42" width="12" height="12" fill-opacity="0.50"></rect><rect x="50" y="42" width="12" height="12" fill-opacity="0.30"></rect><rect x="64" y="42" width="12" height="12" fill-opacity="0.10"></rect>
+</g>
+</svg>
+<p><strong>VECTORIZATIONS</strong></p>
+<p><em>persistence images · landscapes</em></p>
+<p>Explicit map; Lipschitz; <em>hyper-parameters tuned on held-out data</em>.</p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.35rem;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 70" style="height: 44px; width: auto; max-height: 44px;">
+<g stroke="#2b211a" stroke-width="0.5" stroke-opacity="0.55" fill="none">
+<line x1="22" y1="14" x2="50" y2="25"></line><line x1="22" y1="14" x2="50" y2="45"></line><line x1="22" y1="35" x2="50" y2="25"></line><line x1="22" y1="35" x2="50" y2="45"></line><line x1="22" y1="56" x2="50" y2="25"></line><line x1="22" y1="56" x2="50" y2="45"></line><line x1="50" y1="25" x2="78" y2="35"></line><line x1="50" y1="45" x2="78" y2="35"></line>
+</g>
+<g fill="#6c1d1a" stroke="#2b211a" stroke-width="0.6">
+<circle cx="22" cy="14" r="3"></circle><circle cx="22" cy="35" r="3"></circle><circle cx="22" cy="56" r="3"></circle><circle cx="50" cy="25" r="3"></circle><circle cx="50" cy="45" r="3"></circle><circle cx="78" cy="35" r="3"></circle>
+</g>
+</svg>
+<p><strong>NEURAL-ON-PD</strong></p>
+<p><em>PersLay · Set Transformer</em></p>
+<p>Strong empirically; <em>opaque</em>; bounds at best post-hoc.</p>
+</div>
+</div>
+<div class="plate fragment" data-fragment-index="4" style="max-width: 620px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 70">
+<g stroke="#2b211a" fill="none" stroke-width="0.7"><line x1="100" y1="24" x2="200" y2="24"></line><line x1="100" y1="24" x2="100" y2="2"></line></g>
+<line x1="100" y1="24" x2="122" y2="2" stroke="#57473a" stroke-width="0.5" stroke-dasharray="2 2" fill="none"></line>
+<g fill="#6c1d1a" stroke="none"><circle cx="106" cy="6" r="2.0"></circle><circle cx="114" cy="3" r="2.0"></circle></g>
+<text x="208" y="12" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="10">A</text>
+<g stroke="#2b211a" fill="none" stroke-width="0.7"><line x1="100" y1="66" x2="200" y2="66"></line><line x1="100" y1="66" x2="100" y2="44"></line></g>
+<line x1="100" y1="66" x2="122" y2="44" stroke="#57473a" stroke-width="0.5" stroke-dasharray="2 2" fill="none"></line>
+<g fill="#6c1d1a" stroke="none"><circle cx="103" cy="61" r="1.5"></circle><circle cx="106" cy="57" r="1.5"></circle><circle cx="110" cy="52" r="1.5"></circle><circle cx="114" cy="48" r="1.5"></circle><circle cx="118" cy="45" r="1.5"></circle></g>
+<text x="208" y="55" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="10">B</text>
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="230" y1="10" x2="288" y2="30"></line><line x1="230" y1="54" x2="288" y2="38"></line></g>
+<rect x="290" y="22" width="44" height="22" rx="2" fill="none" stroke="#2b211a" stroke-width="1.1"></rect>
+<text x="312" y="38" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="16" text-anchor="middle">Φ</text>
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="338" y1="28" x2="420" y2="14"></line><path d="M 412 11 L 420 14 L 414 19"></path><line x1="338" y1="38" x2="420" y2="52"></line><path d="M 414 47 L 420 52 L 412 55"></path></g>
+<g stroke="#2b211a" fill="none" stroke-width="1.0"><path d="M 440 2 L 433 2 L 433 26 L 440 26"></path><path d="M 477 2 L 484 2 L 484 26 L 477 26"></path></g>
+<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="9" text-anchor="middle"><text x="458" y="9">0.42</text><text x="458" y="17">0.18</text><text x="458" y="25">0.07</text></g>
+<text x="494" y="17" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">Φ(A)</text>
+<g stroke="#2b211a" fill="none" stroke-width="1.0"><path d="M 440 40 L 433 40 L 433 64 L 440 64"></path><path d="M 477 40 L 484 40 L 484 64 L 477 64"></path></g>
+<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="9" text-anchor="middle"><text x="458" y="47">0.41</text><text x="458" y="55">0.18</text><text x="458" y="63">0.08</text></g>
+<text x="494" y="55" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">Φ(B)</text>
+<text x="600" y="38" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="16" text-anchor="middle">Φ(A) ≈ Φ(B)</text>
+</svg>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="5">
+<p><em>Stability without discriminability is a <strong>kind, lying microscope</strong>.</em> <span class="followup-stamp tilt-d"><span class="manicule">☞</span>Bound from below — PALACE</span></p>
+</div>
+<aside class="notes">
+<p>Existing embeddings of <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> abound, but almost all bound distortion from one side only — the upper, Lipschitz side. Three families: kernels (sliced-Wasserstein, persistence-Fisher, WKPI) — implicit RKHS, Lipschitz, no lower bound; vectorizations (persistence images, landscapes) — explicit and Lipschitz, but with hyper-parameters tuned on held-out data; neural-on-PD (PersLay, Set Transformer) — strong but opaque, bounds post-hoc.</p>
+<p>The plate is the failure mode the audience can verify: two structurally distinct diagrams <span class="math inline">A</span> and <span class="math inline">B</span> pushed through <span class="math inline">\Phi</span> come out nearly identical, <span class="math inline">\Phi(A)\approx\Phi(B)</span>. Stability holds; the lower bound is missing. Stability without discriminability is a kind, lying microscope — it never alarms, even when it should. Time to bound from below: PALACE.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 section-divider center">
+<h1>§ III. An Expressive Embedding: PALACE</h1>
+<div class="plate">
+<p><img data-src="assets/section-iii-plate.svg"></p>
+</div>
+<aside class="notes">
+<p>Section III — the construction that earns a lower bound. Mitra and Virk made the coarse embedding explicit through landmark coordinates; PALACE makes the landmarks adaptive. We state the structural lower bound <span class="math inline">\rho^-(t;\nu)=\lambda(\nu)(t-R_1)</span> with its closed-form slope, and the budget that adaptivity buys when diagrams concentrate.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>The landmark embedding</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.12rem;">
+<p>Make the embedding <em>explicit</em>: one coordinate per <strong>landmark</strong>, each a <span class="math inline">1</span>-Lipschitz bump on the birth–death plane.</p>
+</div>
+<div class="def-box fragment" data-fragment-index="1" data-title="Landmark coordinates · Φ_R" style="margin: 0.3rem auto 0.3rem; font-size: 0.84em;">
+<p>At scale <span class="math inline">R</span>: ten landmarks <span class="math inline">p</span> on the Mitra–Virk lattice <span class="math inline">\mathbb{G}_R^{+}</span>, each with a <span class="math inline">1</span>-Lipschitz hat coordinate <span class="math inline">\varphi_{R,p}</span> peaking at <span class="math inline">p</span>. A diagram sums: <span class="math display"> \Phi_R(A) \;=\; \Bigl(\textstyle\sum_{a \in A} \varphi_{R,p}(a)\Bigr)_{p}. </span></p>
+</div>
+<div class="dispatches fragment" data-fragment-index="2" data-title="The moves" style="font-size: 0.75em; padding: 0.35rem 1.2rem 0.25rem; margin: 0.35rem auto 0.2rem;">
+<ul>
+<li><strong>Basis &amp; cover</strong> — lattice <span class="math inline">(mR, nR)</span> (<span class="math inline">m</span> odd, <span class="math inline">n</span> even, <span class="math inline">n \geq m{+}3</span>) plus a diagonal landmark; each landmark’s <span class="math inline">3R</span> square covers every single-point diagram.</li>
+<li><strong>Coordinate &amp; embedding</strong> — <span class="math inline">\varphi_{R,p}(a)</span> is the pyramid’s height at <span class="math inline">a</span>; sum over the diagram’s points.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em>One scale separates only at order <span class="math inline">R</span> — so stack scales, and bound from below.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The lower bound</span></p>
+</div>
+<aside class="notes">
+<p>The landmark embedding makes the Mitra–Virk coarse embedding explicit. At a scale <span class="math inline">R</span>, ten landmarks sit on a lattice <span class="math inline">\mathbb{G}_R^+</span> (parity rule, plus one on the diagonal); each landmark <span class="math inline">p</span> has a coordinate <span class="math inline">\varphi_{R,p}</span> — a square-based pyramid of height <span class="math inline">3R/2</span> peaking at <span class="math inline">p</span>, <span class="math inline">1</span>-Lipschitz and compactly supported. A diagram’s coordinate is the sum of pyramid heights over its points; the embedding stacks these across landmarks.</p>
+<p>A single scale only separates pairs at distance of order <span class="math inline">R</span> — the separation <span class="math inline">R\sqrt2/8</span> vanishes as <span class="math inline">R\to 0</span>. So we combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span>, and that is where the lower bound comes from.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>The lower bound under <span class="math inline">\nu</span>-coherence</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
+<p>Combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span> (<span class="math inline">\sum_k w_k^2 = 1</span>) — a <strong>scale measure</strong> <span class="math inline">\nu</span>. The lower control is then <em>explicit and computable</em>.</p>
+</div>
+<div class="plate fragment" data-fragment-index="1" style="max-width: 360px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 200 148" style="max-height: 196px;" font-family="EB Garamond, Georgia, serif">
+<line x1="38" y1="125" x2="178" y2="125" stroke="#2b211a" stroke-width="0.8"></line>
+<line x1="38" y1="125" x2="38" y2="20" stroke="#2b211a" stroke-width="0.8"></line>
+<path d="M 38 125 L 175 18 L 175 32 L 50 125 Z" fill="#6c1d1a" fill-opacity="0.10" stroke="none"></path>
+<path d="M 38 125 L 175 18" stroke="#6c1d1a" stroke-width="1.6" fill="none"></path>
+<path d="M 38 125 L 50 125 L 175 32" stroke="#2b211a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"></path>
+<line x1="50" y1="123" x2="50" y2="128" stroke="#2b211a" stroke-width="0.6"></line>
+<text x="50" y="138" fill="#57473a" font-style="italic" font-size="9" text-anchor="middle">R<tspan baseline-shift="sub" font-size="0.65em">1</tspan></text>
+<text x="172" y="11" fill="#6c1d1a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<text x="172" y="56" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> : slope λ(ν)</text>
+<text x="42" y="29" fill="#57473a" font-style="italic" font-size="9.5">‖Φ(A)−Φ(B)‖</text>
+<text x="176" y="138" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="end">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan>(A,B)</text>
+</svg>
+</div>
+<div class="def-box fragment" data-fragment-index="2" data-title="Lower bound · Mitra–Virk, Thm 5.1" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;">
+<p>For <span class="math inline">d_{\mathcal{B}}(A,B) \geq R_1</span>, under <span class="math inline">\nu</span>-coherence, <span class="math display"> \rho_-(t;\nu) = \lambda(\nu)\,(t - R_1), \qquad \lambda(\nu) = \frac{1}{3\cdot 2^{\,n+3}}\ \min_{R_i &gt; R_1}\ \frac{\sqrt{\nu\bigl([0,R_i)\bigr)}}{\,R_i - R_1\,}. </span></p>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em><span class="math inline">\lambda(\nu) &gt; 0</span> is the <strong>usable</strong> lower bound — maximized by <span class="math inline">\nu(\{R_k\}) \propto d_{k+1}^2 - d_k^2</span>.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Adapt the landmarks</span></p>
+</div>
+<aside class="notes">
+<p>The lower bound. Combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span>, <span class="math inline">\sum_k w_k^2 = 1</span>; this is a scale measure <span class="math inline">\nu</span> with <span class="math inline">\nu(\{R_k\}) = w_k^2 R_k^2</span>. The picture is the band: the upper control <span class="math inline">\rho^+</span> is linear (stability); the lower control <span class="math inline">\rho^-</span> is flat up to <span class="math inline">R_1</span>, then linear with slope <span class="math inline">\lambda(\nu)</span>.</p>
+<p>The slope is closed-form (Mitra–Virk, Theorem 5.1): <span class="math inline">\lambda(\nu) = \frac{1}{3\cdot 2^{n+3}} \min_{R_i &gt; R_1} \sqrt{\nu([0,R_i))}/(R_i - R_1)</span>, a nested minimum over the active scales. It is strictly positive — a usable lower bound, the expressiveness certificate. And it is maximized in closed form: the optimal masses are <span class="math inline">\nu(\{R_k\}) \propto d_{k+1}^2 - d_k^2</span> with <span class="math inline">d_i = R_i - R_1</span>. We call that optimum <span class="math inline">\nu</span>-coherence; it is the best slope these scales can give.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>PALACE: put the landmarks where the data is</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
+<p>A uniform lattice spends coordinates on <strong>empty space</strong>. PALACE places them <strong>adaptively</strong> — on the data.</p>
+</div>
+<div class="dispatches fragment" data-fragment-index="1" data-title="Adaptive landmarks" style="font-size: 0.79em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.6rem auto 0.35rem;">
+<ul>
+<li><strong>Class-aware FPS</strong> — choose <span class="math inline">L</span> landmarks by <em>farthest-point sampling</em> on the training diagram points: cover where diagrams actually live, and spread across classes.</li>
+<li><strong>Adaptive scale <span class="math inline">\tau^{\ast}</span></strong> — the crossing of within- vs between-class bottleneck distances (median half-persistence as a proxy).</li>
+</ul>
+</div>
+<div class="def-box fragment" data-fragment-index="2" data-title="The budget — diagrams that concentrate (confirm)" style="margin: 0.5rem auto 0.35rem; font-size: 0.84em;">
+<p>Landmarks per scale grow like <span class="math inline">(\text{domain}/\text{scale})^2</span>. Concentrate the frame from <span class="math inline">L</span> to the data diameter <span class="math inline">D</span> and the budget falls by <span class="math inline">(D/L)^2</span> — <strong>the same slope <span class="math inline">\lambda(\nu)</span> for far fewer coordinates.</strong></p>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em>Adaptivity keeps the lower bound, and spends the coordinates where they separate.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>The H₀ surprise</span></p>
+</div>
+<aside class="notes">
+<p>PALACE. The uniform Mitra–Virk lattice is wasteful: most landmarks sit where no diagram has points. PALACE makes the placement adaptive. First, class-aware farthest-point sampling: greedily pick <span class="math inline">L</span> landmarks on the union of training diagram points under the bottleneck-on-<span class="math inline">D_1</span> distance, so the landmarks cover where the data lives and help separate classes. Second, an adaptive scale center <span class="math inline">\tau^\ast</span> — estimated as the crossing point of within-class and between-class bottleneck distance distributions, with median half-persistence as a robust fallback.</p>
+<p>The budget — this is the one to confirm with me. The number of landmarks needed to cover a domain at scale <span class="math inline">R</span> grows like (domain size / <span class="math inline">R</span>)<span class="math inline">^2</span>. If the diagrams concentrate in a region of diameter <span class="math inline">D</span> much smaller than the ambient frame <span class="math inline">L</span>, adaptive placement only needs to cover <span class="math inline">D</span>, so the coordinate budget falls by a factor <span class="math inline">(D/L)^2</span> — while keeping the same lower-bound slope <span class="math inline">\lambda(\nu)</span>. Adaptivity buys you the expressiveness for far fewer coordinates.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 section-divider center">
+<h1>§ IV. Expressiveness in Action: The <span class="math inline">H_0</span> Surprise</h1>
+<div class="plate">
+<p><img data-src="assets/section-iv-plate.svg"></p>
+</div>
+<aside class="notes">
+<p>Section IV — a worked example where the lower bound earns its keep. A controlled four-class task on multi-cluster point clouds: the obvious topology tops out at 50%, while single-parameter <span class="math inline">\alpha</span>-PALACE on <span class="math inline">H_0</span> alone hits 98.3% — because <span class="math inline">H_0</span> persistence is the MST merge structure, and the expressive embedding refuses to collapse the short bars that encode intra-cluster diameter.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>A controlled experiment: four classes</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
+<p>Multi-cluster point clouds varying along <strong>two</strong> axes — <em>how many</em> clusters, and <em>how wide</em> each is.</p>
+</div>
+<div class="plate fragment" data-fragment-index="1" style="max-width: 800px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
+<!-- four panels -->
+<g fill="#6c1d1a" stroke="none">
+<!-- P1: 2 clusters, tight -->
+<g><circle cx="64" cy="52" r="1.7"></circle><circle cx="69" cy="49" r="1.7"></circle><circle cx="60" cy="56" r="1.7"></circle><circle cx="66" cy="57" r="1.7"></circle><circle cx="62" cy="50" r="1.7"></circle>
+<circle cx="116" cy="60" r="1.7"></circle><circle cx="121" cy="57" r="1.7"></circle><circle cx="112" cy="64" r="1.7"></circle><circle cx="118" cy="65" r="1.7"></circle><circle cx="114" cy="58" r="1.7"></circle></g>
+<!-- P2: 2 clusters, spread -->
+<g><circle cx="238" cy="44" r="1.7"></circle><circle cx="252" cy="38" r="1.7"></circle><circle cx="228" cy="58" r="1.7"></circle><circle cx="246" cy="60" r="1.7"></circle><circle cx="234" cy="50" r="1.7"></circle>
+<circle cx="300" cy="62" r="1.7"></circle><circle cx="314" cy="56" r="1.7"></circle><circle cx="292" cy="74" r="1.7"></circle><circle cx="308" cy="76" r="1.7"></circle><circle cx="304" cy="66" r="1.7"></circle></g>
+<!-- P3: 4 clusters, tight -->
+<g><circle cx="424" cy="40" r="1.5"></circle><circle cx="429" cy="44" r="1.5"></circle><circle cx="427" cy="38" r="1.5"></circle>
+<circle cx="470" cy="44" r="1.5"></circle><circle cx="475" cy="48" r="1.5"></circle><circle cx="473" cy="42" r="1.5"></circle>
+<circle cx="430" cy="78" r="1.5"></circle><circle cx="435" cy="82" r="1.5"></circle><circle cx="433" cy="76" r="1.5"></circle>
+<circle cx="474" cy="80" r="1.5"></circle><circle cx="479" cy="84" r="1.5"></circle><circle cx="477" cy="78" r="1.5"></circle></g>
+<!-- P4: 4 clusters, spread -->
+<g><circle cx="600" cy="34" r="1.5"></circle><circle cx="612" cy="40" r="1.5"></circle><circle cx="606" cy="28" r="1.5"></circle>
+<circle cx="654" cy="40" r="1.5"></circle><circle cx="666" cy="46" r="1.5"></circle><circle cx="660" cy="34" r="1.5"></circle>
+<circle cx="606" cy="84" r="1.5"></circle><circle cx="618" cy="90" r="1.5"></circle><circle cx="612" cy="78" r="1.5"></circle>
+<circle cx="652" cy="86" r="1.5"></circle><circle cx="664" cy="92" r="1.5"></circle><circle cx="658" cy="80" r="1.5"></circle></g>
+</g>
+<!-- frames -->
+<g fill="none" stroke="#c8b894" stroke-width="0.7"><rect x="34" y="20" width="130" height="86"></rect><rect x="206" y="20" width="130" height="86"></rect><rect x="396" y="20" width="130" height="86"></rect><rect x="568" y="20" width="130" height="86"></rect></g>
+<g fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1" text-anchor="middle">
+<text x="99" y="122">2 · TIGHT</text><text x="271" y="122">2 · SPREAD</text><text x="461" y="122">4 · TIGHT</text><text x="633" y="122">4 · SPREAD</text></g>
+<text x="360" y="144" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">count ∈ {2, 4} × intra-cluster diameter ∈ {tight, spread} = four classes</text>
+</svg>
+</div>
+<div class="dispatches fragment" data-fragment-index="2" data-title="The naive expectation" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.5rem auto 0.25rem;">
+<ul>
+<li><em>“<span class="math inline">H_0</span> just counts clusters; <span class="math inline">H_1</span> sees loops — and there are none.”</em> So the obvious topology resolves only the <strong>count</strong> axis — a <strong>50% ceiling</strong>.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em>But <span class="math inline">H_0</span> is richer than its reputation.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The MST</span></p>
+</div>
+<aside class="notes">
+<p>A controlled experiment. We build multi-cluster point clouds that vary along two independent axes: the number of clusters (two or four) and the intra-cluster diameter (tight or spread). Crossing them gives four classes.</p>
+<p>The naive expectation is the one most people in the room share: <span class="math inline">H_0</span> just counts connected components, and <span class="math inline">H_1</span> would see loops but there are none here. So the obvious topological reasoning resolves only the count axis — it can tell two-cluster from four-cluster, but not tight from spread — and tops out at 50% accuracy on the four-class task.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2><span class="math inline">H_0</span> reads more than the count: the MST</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
+<p>The <span class="math inline">H_0</span> persistence of a single-parameter (<span class="math inline">\alpha</span>) filtration <strong>is</strong> the minimum spanning tree’s merge structure.</p>
+</div>
+<div class="plate fragment" data-fragment-index="1" style="max-width: 840px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
+<!-- LEFT: point cloud + MST -->
+<g stroke="#2b211a" stroke-width="0.8" fill="none">
+<!-- within-cluster (short) edges -->
+<line x1="80" y1="50" x2="92" y2="44"></line><line x1="92" y1="44" x2="86" y2="60"></line><line x1="86" y1="60" x2="74" y2="58"></line>
+<line x1="220" y1="86" x2="232" y2="80"></line><line x1="232" y1="80" x2="226" y2="96"></line><line x1="226" y1="96" x2="214" y2="94"></line>
+</g>
+<!-- between-cluster (long) MST edge, highlighted -->
+<line x1="92" y1="44" x2="220" y2="86" stroke="#6c1d1a" stroke-width="1.3" stroke-dasharray="4 3"></line>
+<g fill="#6c1d1a" stroke="#f5efde" stroke-width="0.8">
+<circle cx="80" cy="50" r="3"></circle><circle cx="92" cy="44" r="3"></circle><circle cx="86" cy="60" r="3"></circle><circle cx="74" cy="58" r="3"></circle>
+<circle cx="220" cy="86" r="3"></circle><circle cx="232" cy="80" r="3"></circle><circle cx="226" cy="96" r="3"></circle><circle cx="214" cy="94" r="3"></circle>
+</g>
+<text x="156" y="68" fill="#6c1d1a" font-style="italic" font-size="10">long merge</text>
+<text x="150" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">POINT CLOUD + MST</text>
+<!-- arrow -->
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="320" y1="70" x2="372" y2="70"></line><path d="M 364 65 L 372 70 L 364 75"></path></g>
+<!-- RIGHT: H0 barcode -->
+<text x="560" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">H₀ BARCODE  (= merge scales)</text>
+<g stroke-linecap="round">
+<!-- long bars = number of clusters -->
+<line x1="410" y1="30" x2="690" y2="30" stroke="#6c1d1a" stroke-width="3"></line>
+<line x1="410" y1="42" x2="560" y2="42" stroke="#6c1d1a" stroke-width="3"></line>
+<!-- short bars = intra-cluster merges (diameter) -->
+<line x1="410" y1="58" x2="452" y2="58" stroke="#2b211a" stroke-width="2"></line>
+<line x1="410" y1="68" x2="446" y2="68" stroke="#2b211a" stroke-width="2"></line>
+<line x1="410" y1="78" x2="458" y2="78" stroke="#2b211a" stroke-width="2"></line>
+<line x1="410" y1="88" x2="440" y2="88" stroke="#2b211a" stroke-width="2"></line>
+</g>
+<text x="700" y="40" fill="#6c1d1a" font-style="italic" font-size="10">count</text>
+<text x="470" y="75" fill="#2b211a" font-style="italic" font-size="10">diameter</text>
+</svg>
+</div>
+<div class="dispatches fragment" data-fragment-index="2" data-title="Birth–merge" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.45rem auto 0.25rem;">
+<ul>
+<li><strong>Long bars</strong> — die at the between-cluster merge scales: the <strong>cluster count</strong>. <strong>Short bars</strong> — die at the within-cluster merges: the <strong>intra-cluster diameter</strong>. One <span class="math inline">H_0</span> diagram holds <em>both</em>.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em>The second axis was never hidden — only discarded.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>The payoff</span></p>
+</div>
+<aside class="notes">
+<p><span class="math inline">H_0</span> reads more than the count. For a single-parameter filtration — here the <span class="math inline">\alpha</span>-complex — the degree-zero persistence is exactly the minimum spanning tree’s merge structure. Every point starts as its own component at birth <span class="math inline">0</span>; components die as edges of the MST are added, and the death value is the merge scale. So the <span class="math inline">H_0</span> barcode is the sorted list of MST edge lengths.</p>
+<p>Read it: the few long bars die at the large between-cluster merges — that is the cluster count, the feature everyone already uses. But the many short bars die at the small within-cluster merges — and those scales are precisely the intra-cluster diameter. Both axes of our experiment live in the same <span class="math inline">H_0</span> diagram. The naive view throws the short bars away as noise; the geometry says they are signal.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>The payoff: 98.3% vs the 50% ceiling</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
+<p>Single-parameter <span class="math inline">\alpha</span>-<strong>PALACE</strong>, on <span class="math inline">H_0</span> alone — and it reads <em>both</em> axes.</p>
+</div>
+<div class="plate fragment" data-fragment-index="1" style="max-width: 720px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 600 130" style="max-height: 210px;" font-family="EB Garamond, Georgia, serif">
+<!-- baseline ticks -->
+<line x1="150" y1="20" x2="150" y2="110" stroke="#c8b894" stroke-width="0.6"></line>
+<line x1="150" y1="64" x2="560" y2="64" stroke="#c8b894" stroke-width="0.5" stroke-dasharray="2 2"></line>
+<!-- PALACE H0 bar -->
+<rect x="150" y="30" width="386" height="22" fill="#6c1d1a" fill-opacity="0.85"></rect>
+<text x="146" y="45" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">α-PALACE · H₀</text>
+<text x="546" y="45" fill="#f5efde" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="end">98.3%</text>
+<!-- naive ceiling bar -->
+<rect x="150" y="76" width="196" height="22" fill="#57473a" fill-opacity="0.45"></rect>
+<text x="146" y="91" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">count / H₁-only</text>
+<text x="356" y="91" fill="#2b211a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="start">  50% ceiling</text>
+<text x="353" y="122" fill="#57473a" font-style="italic" font-size="10" text-anchor="middle">accuracy · controlled 4-class task</text>
+</svg>
+</div>
+<div class="dispatches fragment" data-fragment-index="2" data-title="Why it works — expressiveness" style="font-size: 0.78em; padding: 0.45rem 1.2rem 0.35rem; margin: 0.45rem auto 0.3rem;">
+<ul>
+<li>The lower bound <span class="math inline">\rho^{-}</span> <strong>refuses to collapse</strong> diagrams that differ only in the short bars — so the embedding keeps the intra-cluster diameter, not just the count. <em>Expressiveness is the reason <span class="math inline">H_0</span> stops being “just the count.”</em></li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="3">
+<p><em>A richer invariant than its reputation — exactly the workshop’s question.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What’s left</span></p>
+</div>
+<aside class="notes">
+<p>The payoff. Single-parameter <span class="math inline">\alpha</span>-PALACE — <span class="math inline">H_0</span> only, one filtration — reaches 98.3% on the four-class task, while reasoning from the cluster count alone (or from <span class="math inline">H_1</span>, which is empty) caps at 50%.</p>
+<p>Why does it work? Because the embedding is expressive. The lower bound <span class="math inline">\rho^-</span> forbids two diagrams that differ in their short bars from landing on the same vector — so PALACE keeps the within-cluster merge scales, which are the intra-cluster diameter. A stability-only embedding would smear those short bars into noise and read only the count; the expressive one keeps them and reads both axes.</p>
+<p>This is the piece that travels: most people expect <span class="math inline">H_0</span> to be exhausted once you know the number of clusters. The geometric reason it isn’t — the MST’s short edges are a genuine invariant of within-cluster shape — is exactly the workshop’s conversation about complete, stable invariants.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>The bridge: expressiveness <em>becomes</em> the guarantee</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
+<p>The same slope <span class="math inline">\lambda(\nu)</span> that lower-bounds distortion becomes the <strong>class margin <span class="math inline">\Delta</span></strong> — and <span class="math inline">\Delta</span> is the only knob the statistics turn on.</p>
+</div>
+<div class="dispatches no-bullets fragment" data-fragment-index="1" data-title="Pointers — developed in the paper" style="font-size: 0.79em; padding: 0.55rem 1.3rem 0.45rem; margin: 0.7rem auto 0.4rem;">
+<ul>
+<li class="fragment"><strong>Generalization</strong> — for a linear classifier <span class="math inline">h</span> on <span class="math inline">\Phi</span>: <span class="math inline">\;\mathcal{R}(h) - \widehat{\mathcal{R}}_\rho(h) \leq O\!\bigl(R / (\Delta\sqrt{m})\bigr)</span> — the textbook <span class="math inline">1/\sqrt{m}</span> rate, with constant <span class="math inline">R/\Delta</span>.</li>
+<li class="fragment"><strong>Minimax — tight</strong> — for <span class="math inline">m \lesssim R/\Delta</span>, <em>no</em> persistence-diagram classifier beats chance; the upper and lower bounds share the same <span class="math inline">\Delta</span>.</li>
+<li class="fragment"><strong>Per-prediction certificate</strong> — <span class="math inline">r_m &lt; \tfrac{1}{2}\,\widehat{\Delta}_{\hat{c}}</span>: each prediction is certified at <em>training</em> time, with no held-out calibration split.</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="2">
+<p><em>Expressiveness is not a side condition — it is the quantity the statistics run on.</em> <span class="followup-stamp tilt-d"><span class="manicule">☞</span>What’s left</span></p>
+</div>
+<aside class="notes">
+<p>The bridge. This is the one-slide pointer to everything I am <em>not</em> developing today. The slope <span class="math inline">\lambda(\nu)</span> — the expressiveness constant — reappears downstream as the class margin <span class="math inline">\Delta</span>: the geometric separation between classes, passed through <span class="math inline">\lambda</span>.</p>
+<p>Three consequences, all in the paper. One, a generalization bound for a linear classifier on <span class="math inline">\Phi</span>: the gap is <span class="math inline">O(R/(\Delta\sqrt m))</span> — the standard <span class="math inline">1/\sqrt m</span> rate, constant <span class="math inline">R/\Delta</span>. Two, a matching minimax lower bound: for <span class="math inline">m \lesssim R/\Delta</span>, no classifier on persistence diagrams beats chance — so the rate is tight, and upper and lower bounds share the same <span class="math inline">\Delta</span>. Three, a per-prediction certificate <span class="math inline">r_m &lt; \tfrac12 \widehat\Delta_{\hat c}</span>: each individual prediction is certified at training time, no held-out split, unlike conformal prediction.</p>
+<p>The message for this room: expressiveness — the lower bound — is not a technical nicety. It is literally the quantity the statistics are written in.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>What’s still open</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
+<p>Four questions for the room — and several touch <strong>rigidity</strong> directly.</p>
+</div>
+<div class="dispatches fragment" data-fragment-index="1" data-title="Open problems" style="font-size: 0.78em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;">
+<ul>
+<li class="fragment"><strong>Completeness</strong> — how close is the landmark embedding to a <em>complete</em> invariant of <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span>? The rigidity question, asked of diagrams.</li>
+<li class="fragment"><strong>Beyond persistence</strong> — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?</li>
+<li class="fragment"><strong>Optimal placement</strong> — is class-aware FPS optimal, and what is the true <span class="math inline">(D/L)^2</span> frontier?</li>
+<li class="fragment"><strong>Chemistry &amp; biology</strong> — which separations — conformers, polymorphs, fold states — does the <span class="math inline">H_0</span>-diameter signal actually unlock?</li>
+</ul>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="2">
+<p><em>The thread: a <strong>usable lower bound</strong> is what makes a descriptor honest.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Thank you</span></p>
+</div>
+<aside class="notes">
+<p>Four open problems, chosen for this audience.</p>
+<p>One — completeness: our embedding has a positive lower bound, but how close is it to a <em>complete</em> invariant — injective on <span class="math inline">(\mathcal D, d_{\mathcal B})</span>? That is the rigidity question, asked of persistence diagrams, and I would love to talk about it.</p>
+<p>Two — beyond persistence: the program is “find a feature map with a computable lower distortion bound.” Does it transfer to the point-cloud and graph invariants other speakers here study?</p>
+<p>Three — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier — the <span class="math inline">(D/L)^2</span> I flagged earlier?</p>
+<p>Four — the applications: which concrete chemical and biological separations does the <span class="math inline">H_0</span>-diameter signal unlock? That is where I would most like the discussion to go.</p>
+<p>The thread through all of it: a usable lower bound on distortion is what makes a topological descriptor honest — able to tell genuinely different structures apart.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 colophon">
+<h2>Thank you</h2>
+<div class="finis">F  I  N  I  S</div>
+<svg class="wax-seal" viewbox="0 0 80 80" role="img" aria-label="Author's seal" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .seal-ring  { stroke: currentColor; fill: none; stroke-width: 1.3; }
+      .seal-inner { stroke: currentColor; fill: none; stroke-width: 0.45; }
+      .seal-mark  { fill: currentColor; stroke: none; }
+      .seal-thin  { stroke: currentColor; fill: none; stroke-width: 0.55; }
+      .seal-mono  { font-family: 'Noto Serif Bengali', 'Bengali Sangam MN', 'Kalpurush', serif; font-weight: 700; font-size: 12px; fill: currentColor; }
+      .seal-band  { font-family: 'Alegreya SC', 'EB Garamond', Georgia, serif; font-size: 4.6px; letter-spacing: 0.22em; fill: currentColor; }
+    </style>
+    <path id="seal-top" d="M 11 40 A 29 29 0 0 1 69 40"></path>
+    <path id="seal-bottom" d="M 11 40 A 29 29 0 0 0 69 40"></path>
+  </defs>
+  <circle class="seal-ring" cx="40" cy="40" r="36"></circle>
+  <circle class="seal-inner" cx="40" cy="40" r="33"></circle>
+  <circle class="seal-inner" cx="40" cy="40" r="22"></circle>
+  <text class="seal-band"><textpath href="#seal-top" startoffset="50%" text-anchor="middle">SVSHOVAN  MAJHI</textpath></text>
+  <text class="seal-band"><textpath href="#seal-bottom" startoffset="50%" text-anchor="middle">·  ANNO  MMXXVI  ·</textpath></text>
+  <g>
+    <polygon class="seal-mark" opacity="0.16" points="35,33 40,24 40,41"></polygon>
+    <polygon class="seal-mark" opacity="0.16" points="40,24 45,33 40,41"></polygon>
+    <g class="seal-thin">
+      <line x1="35" y1="33" x2="40" y2="24"></line><line x1="40" y1="24" x2="45" y2="33"></line>
+      <line x1="35" y1="33" x2="40" y2="41"></line><line x1="45" y1="33" x2="40" y2="41"></line>
+      <line x1="40" y1="24" x2="40" y2="41"></line><line x1="35" y1="33" x2="45" y2="33"></line>
+    </g>
+  </g>
+  <text class="seal-mono" x="40" y="51" text-anchor="middle">সুশোভন</text>
+  <g class="seal-mark"><circle cx="40" cy="56" r="0.6"></circle><circle cx="37" cy="59" r="0.6"></circle><circle cx="43" cy="59" r="0.6"></circle></g>
+</svg>
+<div class="contact">
+<p><a href="https://arxiv.org/abs/2605.02836">arXiv:2605.02836</a> · <a href="https://smajhi.com">smajhi.com</a> · <a href="mailto:s.majhi@email.gwu.edu">s.majhi@email.gwu.edu</a></p>
+</div>
+<div class="subscription">
+<p><em>With thanks to</em> Pramita Bagchi, Atish Mitra, Žiga Virk. ICERM · Rigidity meets Geometric Data Science · July 2026.</p>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Same or Different? · S. Majhi · ICERM · Rigidity meets Geometric Data Science · July 2026</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: false,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'slow',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 800,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+
+        maxScale: 2,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="assets/inject-landmark.js" defer=""></script>
+    
+
+ // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'slow',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 800,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+
+        maxScale: 2,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="assets/inject-landmark.js" defer=""></script>
+    
+
+</body></html>
