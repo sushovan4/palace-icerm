@@ -103,3 +103,672 @@ Four tests for an honest feature map. The pipeline is standard: a shape goes in,
 
 The whole talk lives on the lower half of the band. Stability — the upper bound — is classical and easy to get. The lower bound $\rho^-$ is what certifies that the descriptor can still tell molecules apart. That is expressiveness, and it is what we spend the rest of the time on.
 :::
+
+
+# § II.  Persistence Diagrams & Coarse Embeddings {.section-divider}
+
+::: {.plate}
+![](assets/section-ii-plate.svg)
+:::
+
+::: {.notes}
+Section II — the objects and the right notion of a faithful embedding. We define the persistence diagram and the bottleneck distance with small examples, then the notion that captures expressiveness: a coarse embedding into Hilbert space, with its lower control function $\rho^-$. Finally, why the standard vectorizations only ever bound one side.
+:::
+
+
+## The descriptor: persistence diagrams
+
+::: {.standfirst}
+**Persistence diagrams**: the multi-scale shape summary — *invariant*, *stable*, *dimension-aware*. But they live in the *wrong space*.
+:::
+
+::: {.plate .fragment data-fragment-index="1"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 95">
+<g>
+<g fill="#6c1d1a" stroke="none">
+<circle cx="116" cy="48" r="2.2"/><circle cx="113" cy="56" r="2.2"/><circle cx="106" cy="61" r="2.2"/><circle cx="98" cy="61" r="2.2"/><circle cx="91" cy="56" r="2.2"/><circle cx="88" cy="48" r="2.2"/><circle cx="91" cy="40" r="2.2"/><circle cx="98" cy="35" r="2.2"/><circle cx="106" cy="35" r="2.2"/><circle cx="113" cy="40" r="2.2"/>
+</g>
+<text x="102" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">POINT CLOUD</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="138" y1="48" x2="198" y2="48"/><path d="M 190 43 L 198 48 L 190 53"/></g>
+<g fill="#6c1d1a" fill-opacity="0.13" stroke="none">
+<circle cx="258" cy="48" r="5"/><circle cx="255" cy="56" r="5"/><circle cx="248" cy="61" r="5"/><circle cx="240" cy="61" r="5"/><circle cx="233" cy="56" r="5"/><circle cx="230" cy="48" r="5"/><circle cx="233" cy="40" r="5"/><circle cx="240" cy="35" r="5"/><circle cx="248" cy="35" r="5"/><circle cx="255" cy="40" r="5"/>
+</g>
+<g stroke="#6c1d1a" stroke-width="0.7" fill="none">
+<line x1="258" y1="48" x2="255" y2="56"/><line x1="255" y1="56" x2="248" y2="61"/><line x1="248" y1="61" x2="240" y2="61"/><line x1="240" y1="61" x2="233" y2="56"/><line x1="233" y1="56" x2="230" y2="48"/><line x1="230" y1="48" x2="233" y2="40"/><line x1="233" y1="40" x2="240" y2="35"/><line x1="240" y1="35" x2="248" y2="35"/><line x1="248" y1="35" x2="255" y2="40"/><line x1="255" y1="40" x2="258" y2="48"/>
+</g>
+<g fill="#6c1d1a" stroke="none">
+<circle cx="258" cy="48" r="2.2"/><circle cx="255" cy="56" r="2.2"/><circle cx="248" cy="61" r="2.2"/><circle cx="240" cy="61" r="2.2"/><circle cx="233" cy="56" r="2.2"/><circle cx="230" cy="48" r="2.2"/><circle cx="233" cy="40" r="2.2"/><circle cx="240" cy="35" r="2.2"/><circle cx="248" cy="35" r="2.2"/><circle cx="255" cy="40" r="2.2"/>
+</g>
+<text x="244" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">FILTRATION</text>
+</g>
+<g class="fragment" data-fragment-index="3">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="290" y1="48" x2="350" y2="48"/><path d="M 342 43 L 350 48 L 342 53"/></g>
+<g stroke-linecap="round">
+<line x1="356" y1="30" x2="456" y2="30" stroke="#2b211a" stroke-width="1.8"/><line x1="356" y1="38" x2="366" y2="38" stroke="#2b211a" stroke-width="1.5"/><line x1="356" y1="44" x2="371" y2="44" stroke="#2b211a" stroke-width="1.5"/><line x1="356" y1="50" x2="364" y2="50" stroke="#2b211a" stroke-width="1.5"/><line x1="356" y1="56" x2="369" y2="56" stroke="#2b211a" stroke-width="1.5"/><line x1="380" y1="64" x2="440" y2="64" stroke="#6c1d1a" stroke-width="2.2"/>
+</g>
+<text x="406" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">BARCODE</text>
+</g>
+<g class="fragment" data-fragment-index="4">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="462" y1="48" x2="522" y2="48"/><path d="M 514 43 L 522 48 L 514 53"/></g>
+<g stroke="#2b211a" fill="none" stroke-width="0.8"><line x1="540" y1="68" x2="640" y2="68"/><line x1="540" y1="68" x2="540" y2="26"/></g>
+<line x1="540" y1="68" x2="582" y2="26" stroke="#57473a" stroke-width="0.6" stroke-dasharray="2 2" fill="none"/>
+<circle cx="548" cy="40" r="2.4" fill="#6c1d1a" stroke="none"/>
+<circle cx="560" cy="52" r="2.4" fill="#6c1d1a" stroke="none"/>
+<text x="644" y="71" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9">b</text>
+<text x="537" y="24" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9">d</text>
+<text x="588" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">DIAGRAM</text>
+</g>
+</svg>
+```
+
+:::
+
+::: {.dispatches .fragment data-fragment-index="5" data-title="The catch" style="font-size: 0.78em; padding: 0.5rem 1.2rem 0.4rem; margin: 0.9rem auto 0.3rem;"}
+::: nonincremental
+- **What it is.** A diagram $A \in \mathcal{D}$ is a multiset of points $(b, d)$ in the birth–death plane — one per topological feature, persistence $d - b$.
+- **The space.** $(\mathcal{D}, d_{\mathcal{B}})$ is a *metric* space — not Hilbert. Machine learning wants vectors.
+- **The question.** Which map $\Phi \colon (\mathcal{D}, d_{\mathcal{B}}) \to \mathbb{R}^{\ell}$ (or Hilbert) is *good enough*?
+:::
+:::
+
+::: {.transition-line .fragment data-fragment-index="6" .fade-up}
+*First, the metric we must respect.* [[☞]{.manicule}Bottleneck]{.followup-stamp .tilt-a}
+:::
+
+::: {.notes}
+The descriptor. The pipeline is canonical for this audience: a point cloud, a growing (Vietoris–Rips) filtration, the barcode of feature lifetimes, and finally the persistence diagram in the birth–death plane. A diagram is a multiset of points $(b,d)$, one per feature, with persistence $d-b$.
+
+Persistence diagrams are invariant, stable, and dimension-aware — the natural descriptor. The catch is that they live in a metric space $(\mathcal{D}, d_{\mathcal B})$ that is not Hilbert, and learning wants vectors. So the question is which feature map $\Phi$ is good enough — and "good enough" is exactly the expressiveness band.
+:::
+
+
+## How far apart? The bottleneck distance
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
+The metric on diagrams: an **optimal partial matching**, where unmatched mass is sent to the **diagonal** (noise is cheap).
+:::
+
+::: {.def-box .fragment data-fragment-index="1" data-title="Bottleneck distance" style="margin: 0.4rem auto 0.3rem; font-size: 0.86em;"}
+$$ d_{\mathcal{B}}(A, B) \;=\; \inf_{\gamma \,:\, A \,\to\, B}\ \sup_{a \in A}\ \bigl\| a - \gamma(a) \bigr\|_{\infty}, $$
+over bijections $\gamma$ between $A$ and $B$ that may match any point to the **diagonal** $\Delta = \{b = d\}$.
+:::
+
+::: {.plate .fragment data-fragment-index="2" style="max-width: 470px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" style="max-height: 250px;" font-family="EB Garamond, Georgia, serif">
+<!-- axes -->
+<line x1="58" y1="170" x2="330" y2="170" stroke="#2b211a" stroke-width="1"/>
+<line x1="58" y1="170" x2="58" y2="22" stroke="#2b211a" stroke-width="1"/>
+<text x="333" y="184" fill="#57473a" font-style="italic" font-size="12">b</text>
+<text x="44" y="26" fill="#57473a" font-style="italic" font-size="12">d</text>
+<!-- diagonal -->
+<line x1="58" y1="170" x2="200" y2="28" stroke="#57473a" stroke-width="0.8" stroke-dasharray="3 2"/>
+<text x="196" y="40" fill="#57473a" font-style="italic" font-size="11">Δ</text>
+<!-- A points (oxblood): a1=(1,5) -->
+<circle cx="92" cy="58" r="4.4" fill="#6c1d1a" stroke="#f5efde" stroke-width="1"/>
+<text x="82" y="52" fill="#6c1d1a" font-style="italic" font-size="11" text-anchor="end">a</text>
+<!-- B points (ink): b1=(1,4) close to a; b2=(3.4,4.0) near diagonal -->
+<circle cx="92" cy="88" r="4.4" fill="#2b211a" stroke="#f5efde" stroke-width="1"/>
+<text x="82" y="92" fill="#2b211a" font-style="italic" font-size="11" text-anchor="end">b</text>
+<circle cx="150" cy="96" r="4.0" fill="#2b211a" stroke="#f5efde" stroke-width="1"/>
+<text x="160" y="100" fill="#2b211a" font-style="italic" font-size="11">c</text>
+<!-- matching a<->b (cost 1) -->
+<line x1="92" y1="58" x2="92" y2="88" stroke="#6c1d1a" stroke-width="1.6"/>
+<text x="100" y="76" fill="#6c1d1a" font-style="italic" font-size="10.5">‖a−b‖ = 1</text>
+<!-- matching c -> diagonal (cheap) -->
+<line x1="150" y1="96" x2="174" y2="120" stroke="#57473a" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="182" y="120" fill="#57473a" font-style="italic" font-size="10.5">c → Δ : 0.3</text>
+<!-- result -->
+<text x="194" y="166" fill="#6c1d1a" font-style="italic" font-size="13">d<tspan baseline-shift="sub" font-size="0.7em">ℬ</tspan>(A,B) = 1</text>
+</svg>
+```
+
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*Now: what does it mean to embed $(\mathcal{D}, d_{\mathcal{B}})$ honestly?* [[☞]{.manicule}A coarse embedding]{.followup-stamp .tilt-b}
+:::
+
+::: {.notes}
+The bottleneck distance is an optimal partial matching: pair the points of $A$ and $B$ to minimise the largest $\ell^\infty$ displacement, and — crucially — any point may be matched to the diagonal, where birth equals death. That makes low-persistence noise cheap: a point a distance $\varepsilon/2$ from the diagonal costs only $\varepsilon/2$ to delete.
+
+The picture: $A$ has one prominent point $a=(1,5)$; $B$ has a nearby point $b=(1,4)$ and a low-persistence point $c$ near the diagonal. Best matching: $a$ to $b$ (cost $1$) and $c$ to the diagonal (cost $0.3$). The bottleneck takes the worst matched pair, so $d_{\mathcal B}(A,B)=1$. This is the metric our embedding must respect.
+:::
+
+
+## The honest embedding: a coarse embedding
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
+An *honest* embedding is bounded from **both sides** — and the lower control $\rho^{-}$ is exactly expressiveness.
+:::
+
+::: {.def-box .fragment data-fragment-index="1" data-title="Definition · coarse embedding (Mitra–Virk)" style="padding: 0.6rem 1.4rem 0.5rem; margin: 0.5rem auto 0.55rem; font-size: 0.84em; max-width: 42em;"}
+$\Phi \colon (X, d) \to \mathcal{H}$ is a **coarse embedding** if there exist non-decreasing $\rho_-, \rho_+ \colon [0, \infty) \to [0, \infty]$ with $\rho_-(t) \to \infty$, such that
+$$ \rho_-\bigl(d(x, y)\bigr) \;\leq\; \bigl\| \Phi(x) - \Phi(y) \bigr\|_{\mathcal{H}} \;\leq\; \rho_+\bigl(d(x, y)\bigr). $$
+:::
+
+::: {.plate .fragment data-fragment-index="2" style="max-width: 760px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" style="max-height: 215px;">
+<path d="M 70 140 C 150 90, 250 58, 340 40 L 340 86 C 250 112, 160 131, 70 140 Z" fill="#6c1d1a" fill-opacity="0.08" stroke="none"/>
+<line x1="70" y1="140" x2="350" y2="140" stroke="#2b211a" stroke-width="0.9"/>
+<line x1="70" y1="140" x2="70" y2="32" stroke="#2b211a" stroke-width="0.9"/>
+<path d="M 70 140 C 150 90, 250 58, 340 40" stroke="#6c1d1a" stroke-width="1.7" fill="none"/>
+<path d="M 70 140 C 170 131, 270 112, 340 86" stroke="#2b211a" stroke-width="1.3" fill="none" stroke-dasharray="3.5 2.5"/>
+<g fill="#6c1d1a" stroke="none"><circle cx="130" cy="119" r="2.0"/><circle cx="185" cy="99" r="2.0"/><circle cx="240" cy="79" r="2.0"/><circle cx="295" cy="65" r="2.0"/></g>
+<text x="318" y="30" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<text x="320" y="82" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan></text>
+<text x="74" y="23" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">‖Φ(x)−Φ(y)‖<tspan baseline-shift="sub" font-size="0.75em">ℋ</tspan></text>
+<text x="354" y="144" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<text x="200" y="172" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.5" text-anchor="middle">(A) THE BAND</text>
+<line x1="370" y1="28" x2="370" y2="156" stroke="#c8b894" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="500" y="46" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">close in ‖Φ‖</text>
+<text x="620" y="46" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">far in ‖Φ‖</text>
+<text x="436" y="82" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">close in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<text x="436" y="120" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">far in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<rect x="442" y="58" width="116" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"/>
+<text x="500" y="84" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
+<rect x="558" y="58" width="124" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"/>
+<text x="620" y="78" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FP</text>
+<text x="620" y="91" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan> blocks</text>
+<rect x="442" y="96" width="116" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"/>
+<text x="500" y="116" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FN</text>
+<text x="500" y="129" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> blocks</text>
+<rect x="558" y="96" width="124" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"/>
+<text x="620" y="122" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
+<text x="560" y="172" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.5" text-anchor="middle">(B) ERRORS BLOCKED</text>
+</svg>
+```
+
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*$\rho^{-}$ blocks the false negatives — distinct molecules collapsing together.* **Mitra–Virk:** *exists* '21, *explicit* '24. [[☞]{.manicule}What others miss]{.followup-stamp .tilt-c}
+:::
+
+::: {.notes}
+The honest embedding. $\Phi : (X,d) \to \mathcal{H}$ is a coarse embedding if its image distance is squeezed between two non-decreasing control functions — $\rho^-$ below and $\rho^+$ above — with $\rho^-(t)\to\infty$.
+
+Two panels. Left: every embedded pair lies in the band between $\rho^+$ and $\rho^-$. Right: the band rules out the two failure modes — close inputs going far (false positive, blocked by $\rho^+$ = stability) and distant inputs collapsing close (false negative, blocked by $\rho^-$ = expressiveness). $\rho^-$ is the load-bearing one for us: it is exactly what forbids two genuinely-different molecules from landing on the same vector.
+
+Mitra and Virk proved such an embedding of $(\mathcal{D}, d_{\mathcal B})$ exists in 2021 (finite asymptotic dimension), and made it explicit in 2024 — landmark coordinates with computable distortion constants. That is the object PLACE and PALACE turn into a classifier.
+:::
+
+
+## Existing embeddings bound from one side only
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.5rem 0 0;"}
+Embeddings of $(\mathcal{D}, d_{\mathcal{B}})$ abound — almost all bound distortion *from one side only* ($\rho^{+}$, never $\rho^{-}$).
+:::
+
+::: {.dataset-cards style="margin: -0.4rem auto 0.7rem; gap: 1.4rem;"}
+
+::: {.dataset-card .fragment data-fragment-index="1" style="padding: 0.25rem 0.3rem 0.35rem;"}
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" style="height: 44px; width: auto; max-height: 44px;">
+<line x1="8" y1="55" x2="92" y2="55" stroke="#2b211a" stroke-width="0.6"/>
+<path d="M 10 55 C 25 55, 38 16, 50 16 C 62 16, 75 55, 90 55" fill="#6c1d1a" fill-opacity="0.15" stroke="#6c1d1a" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="50" cy="16" r="1.8" fill="#6c1d1a"/>
+</svg>
+```
+**KERNELS**
+
+*sliced-Wasserstein · persistence-Fisher · WKPI*
+
+Implicit RKHS map; Lipschitz in $d_{\mathcal{B}}$; *no lower bound*.
+:::
+
+::: {.dataset-card .fragment data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.35rem;"}
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" style="height: 44px; width: auto; max-height: 44px;">
+<g stroke="#2b211a" stroke-width="0.5" fill="#6c1d1a">
+<rect x="22" y="14" width="12" height="12" fill-opacity="0.18"/><rect x="36" y="14" width="12" height="12" fill-opacity="0.45"/><rect x="50" y="14" width="12" height="12" fill-opacity="0.78"/><rect x="64" y="14" width="12" height="12" fill-opacity="0.30"/><rect x="22" y="28" width="12" height="12" fill-opacity="0.60"/><rect x="36" y="28" width="12" height="12" fill-opacity="0.95"/><rect x="50" y="28" width="12" height="12" fill-opacity="0.55"/><rect x="64" y="28" width="12" height="12" fill-opacity="0.18"/><rect x="22" y="42" width="12" height="12" fill-opacity="0.25"/><rect x="36" y="42" width="12" height="12" fill-opacity="0.50"/><rect x="50" y="42" width="12" height="12" fill-opacity="0.30"/><rect x="64" y="42" width="12" height="12" fill-opacity="0.10"/>
+</g>
+</svg>
+```
+**VECTORIZATIONS**
+
+*persistence images · landscapes*
+
+Explicit map; Lipschitz; *hyper-parameters tuned on held-out data*.
+:::
+
+::: {.dataset-card .fragment data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.35rem;"}
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" style="height: 44px; width: auto; max-height: 44px;">
+<g stroke="#2b211a" stroke-width="0.5" stroke-opacity="0.55" fill="none">
+<line x1="22" y1="14" x2="50" y2="25"/><line x1="22" y1="14" x2="50" y2="45"/><line x1="22" y1="35" x2="50" y2="25"/><line x1="22" y1="35" x2="50" y2="45"/><line x1="22" y1="56" x2="50" y2="25"/><line x1="22" y1="56" x2="50" y2="45"/><line x1="50" y1="25" x2="78" y2="35"/><line x1="50" y1="45" x2="78" y2="35"/>
+</g>
+<g fill="#6c1d1a" stroke="#2b211a" stroke-width="0.6">
+<circle cx="22" cy="14" r="3"/><circle cx="22" cy="35" r="3"/><circle cx="22" cy="56" r="3"/><circle cx="50" cy="25" r="3"/><circle cx="50" cy="45" r="3"/><circle cx="78" cy="35" r="3"/>
+</g>
+</svg>
+```
+**NEURAL-ON-PD**
+
+*PersLay · Set Transformer*
+
+Strong empirically; *opaque*; bounds at best post-hoc.
+:::
+:::
+
+::: {.plate .fragment data-fragment-index="4" style="max-width: 620px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 70">
+<g stroke="#2b211a" fill="none" stroke-width="0.7"><line x1="100" y1="24" x2="200" y2="24"/><line x1="100" y1="24" x2="100" y2="2"/></g>
+<line x1="100" y1="24" x2="122" y2="2" stroke="#57473a" stroke-width="0.5" stroke-dasharray="2 2" fill="none"/>
+<g fill="#6c1d1a" stroke="none"><circle cx="106" cy="6" r="2.0"/><circle cx="114" cy="3" r="2.0"/></g>
+<text x="208" y="12" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="10">A</text>
+<g stroke="#2b211a" fill="none" stroke-width="0.7"><line x1="100" y1="66" x2="200" y2="66"/><line x1="100" y1="66" x2="100" y2="44"/></g>
+<line x1="100" y1="66" x2="122" y2="44" stroke="#57473a" stroke-width="0.5" stroke-dasharray="2 2" fill="none"/>
+<g fill="#6c1d1a" stroke="none"><circle cx="103" cy="61" r="1.5"/><circle cx="106" cy="57" r="1.5"/><circle cx="110" cy="52" r="1.5"/><circle cx="114" cy="48" r="1.5"/><circle cx="118" cy="45" r="1.5"/></g>
+<text x="208" y="55" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="10">B</text>
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="230" y1="10" x2="288" y2="30"/><line x1="230" y1="54" x2="288" y2="38"/></g>
+<rect x="290" y="22" width="44" height="22" rx="2" fill="none" stroke="#2b211a" stroke-width="1.1"/>
+<text x="312" y="38" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="16" text-anchor="middle">Φ</text>
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="338" y1="28" x2="420" y2="14"/><path d="M 412 11 L 420 14 L 414 19"/><line x1="338" y1="38" x2="420" y2="52"/><path d="M 414 47 L 420 52 L 412 55"/></g>
+<g stroke="#2b211a" fill="none" stroke-width="1.0"><path d="M 440 2 L 433 2 L 433 26 L 440 26"/><path d="M 477 2 L 484 2 L 484 26 L 477 26"/></g>
+<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="9" text-anchor="middle"><text x="458" y="9">0.42</text><text x="458" y="17">0.18</text><text x="458" y="25">0.07</text></g>
+<text x="494" y="17" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">Φ(A)</text>
+<g stroke="#2b211a" fill="none" stroke-width="1.0"><path d="M 440 40 L 433 40 L 433 64 L 440 64"/><path d="M 477 40 L 484 40 L 484 64 L 477 64"/></g>
+<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="9" text-anchor="middle"><text x="458" y="47">0.41</text><text x="458" y="55">0.18</text><text x="458" y="63">0.08</text></g>
+<text x="494" y="55" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">Φ(B)</text>
+<text x="600" y="38" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="16" text-anchor="middle">Φ(A) ≈ Φ(B)</text>
+</svg>
+```
+
+:::
+
+::: {.transition-line .fragment data-fragment-index="5" .fade-up}
+*Stability without discriminability is a **kind, lying microscope**.* [[☞]{.manicule}Bound from below — PALACE]{.followup-stamp .tilt-d}
+:::
+
+::: {.notes}
+Existing embeddings of $(\mathcal{D}, d_{\mathcal B})$ abound, but almost all bound distortion from one side only — the upper, Lipschitz side. Three families: kernels (sliced-Wasserstein, persistence-Fisher, WKPI) — implicit RKHS, Lipschitz, no lower bound; vectorizations (persistence images, landscapes) — explicit and Lipschitz, but with hyper-parameters tuned on held-out data; neural-on-PD (PersLay, Set Transformer) — strong but opaque, bounds post-hoc.
+
+The plate is the failure mode the audience can verify: two structurally distinct diagrams $A$ and $B$ pushed through $\Phi$ come out nearly identical, $\Phi(A)\approx\Phi(B)$. Stability holds; the lower bound is missing. Stability without discriminability is a kind, lying microscope — it never alarms, even when it should. Time to bound from below: PALACE.
+:::
+
+
+# § III.  An Expressive Embedding: PALACE {.section-divider}
+
+::: {.plate}
+![](assets/section-iii-plate.svg)
+:::
+
+::: {.notes}
+Section III — the construction that earns a lower bound. Mitra and Virk made the coarse embedding explicit through landmark coordinates; PALACE makes the landmarks adaptive. We state the structural lower bound $\rho^-(t;\nu)=\lambda(\nu)(t-R_1)$ with its closed-form slope, and the budget that adaptivity buys when diagrams concentrate.
+:::
+
+
+## The landmark embedding
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.12rem;"}
+Make the embedding *explicit*: one coordinate per **landmark**, each a $1$-Lipschitz bump on the birth–death plane.
+:::
+
+::: {.def-box .fragment data-fragment-index="1" data-title="Landmark coordinates · Φ_R" style="margin: 0.3rem auto 0.3rem; font-size: 0.84em;"}
+At scale $R$: ten landmarks $p$ on the Mitra–Virk lattice $\mathbb{G}_R^{+}$, each with a $1$-Lipschitz hat coordinate $\varphi_{R,p}$ peaking at $p$. A diagram sums:
+$$ \Phi_R(A) \;=\; \Bigl(\textstyle\sum_{a \in A} \varphi_{R,p}(a)\Bigr)_{p}. $$
+:::
+
+::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="The moves" style="font-size: 0.75em; padding: 0.35rem 1.2rem 0.25rem; margin: 0.35rem auto 0.2rem;"}
+- **Basis & cover** — lattice $(mR, nR)$ ($m$ odd, $n$ even, $n \geq m{+}3$) plus a diagonal landmark; each landmark's $3R$ square covers every single-point diagram.
+- **Coordinate & embedding** — $\varphi_{R,p}(a)$ is the pyramid's height at $a$; sum over the diagram's points.
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*One scale separates only at order $R$ — so stack scales, and bound from below.* [[☞]{.manicule}The lower bound]{.followup-stamp .tilt-a}
+:::
+
+::: {.notes}
+The landmark embedding makes the Mitra–Virk coarse embedding explicit. At a scale $R$, ten landmarks sit on a lattice $\mathbb{G}_R^+$ (parity rule, plus one on the diagonal); each landmark $p$ has a coordinate $\varphi_{R,p}$ — a square-based pyramid of height $3R/2$ peaking at $p$, $1$-Lipschitz and compactly supported. A diagram's coordinate is the sum of pyramid heights over its points; the embedding stacks these across landmarks.
+
+A single scale only separates pairs at distance of order $R$ — the separation $R\sqrt2/8$ vanishes as $R\to 0$. So we combine scales $R_k$ with weights $w_k$, and that is where the lower bound comes from.
+:::
+
+
+## The lower bound under $\nu$-coherence
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
+Combine scales $R_k$ with weights $w_k$ ($\sum_k w_k^2 = 1$) — a **scale measure** $\nu$. The lower control is then *explicit and computable*.
+:::
+
+::: {.plate .fragment data-fragment-index="1" style="max-width: 360px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" style="max-height: 196px;" font-family="EB Garamond, Georgia, serif">
+<line x1="38" y1="125" x2="178" y2="125" stroke="#2b211a" stroke-width="0.8"/>
+<line x1="38" y1="125" x2="38" y2="20" stroke="#2b211a" stroke-width="0.8"/>
+<path d="M 38 125 L 175 18 L 175 32 L 50 125 Z" fill="#6c1d1a" fill-opacity="0.10" stroke="none"/>
+<path d="M 38 125 L 175 18" stroke="#6c1d1a" stroke-width="1.6" fill="none"/>
+<path d="M 38 125 L 50 125 L 175 32" stroke="#2b211a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<line x1="50" y1="123" x2="50" y2="128" stroke="#2b211a" stroke-width="0.6"/>
+<text x="50" y="138" fill="#57473a" font-style="italic" font-size="9" text-anchor="middle">R<tspan baseline-shift="sub" font-size="0.65em">1</tspan></text>
+<text x="172" y="11" fill="#6c1d1a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<text x="172" y="56" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> : slope λ(ν)</text>
+<text x="42" y="29" fill="#57473a" font-style="italic" font-size="9.5">‖Φ(A)−Φ(B)‖</text>
+<text x="176" y="138" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="end">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan>(A,B)</text>
+</svg>
+```
+
+:::
+
+::: {.def-box .fragment data-fragment-index="2" data-title="Lower bound · Mitra–Virk, Thm 5.1" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;"}
+For $d_{\mathcal{B}}(A,B) \geq R_1$, under $\nu$-coherence,
+$$ \rho_-(t;\nu) = \lambda(\nu)\,(t - R_1), \qquad \lambda(\nu) = \frac{1}{3\cdot 2^{\,n+3}}\ \min_{R_i > R_1}\ \frac{\sqrt{\nu\bigl([0,R_i)\bigr)}}{\,R_i - R_1\,}. $$
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*$\lambda(\nu) > 0$ is the **usable** lower bound — maximized by $\nu(\{R_k\}) \propto d_{k+1}^2 - d_k^2$.* [[☞]{.manicule}Adapt the landmarks]{.followup-stamp .tilt-b}
+:::
+
+::: {.notes}
+The lower bound. Combine scales $R_k$ with weights $w_k$, $\sum_k w_k^2 = 1$; this is a scale measure $\nu$ with $\nu(\{R_k\}) = w_k^2 R_k^2$. The picture is the band: the upper control $\rho^+$ is linear (stability); the lower control $\rho^-$ is flat up to $R_1$, then linear with slope $\lambda(\nu)$.
+
+The slope is closed-form (Mitra–Virk, Theorem 5.1): $\lambda(\nu) = \frac{1}{3\cdot 2^{n+3}} \min_{R_i > R_1} \sqrt{\nu([0,R_i))}/(R_i - R_1)$, a nested minimum over the active scales. It is strictly positive — a usable lower bound, the expressiveness certificate. And it is maximized in closed form: the optimal masses are $\nu(\{R_k\}) \propto d_{k+1}^2 - d_k^2$ with $d_i = R_i - R_1$. We call that optimum $\nu$-coherence; it is the best slope these scales can give.
+:::
+
+
+## PALACE: put the landmarks where the data is
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
+A uniform lattice spends coordinates on **empty space**. PALACE places them **adaptively** — on the data.
+:::
+
+::: {.dispatches .fragment .nonincremental data-fragment-index="1" data-title="Adaptive landmarks" style="font-size: 0.79em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.6rem auto 0.35rem;"}
+- **Class-aware FPS** — choose $L$ landmarks by *farthest-point sampling* on the training diagram points: cover where diagrams actually live, and spread across classes.
+- **Adaptive scale $\tau^{\ast}$** — the crossing of within- vs between-class bottleneck distances (median half-persistence as a proxy).
+:::
+
+::: {.def-box .fragment data-fragment-index="2" data-title="The budget — diagrams that concentrate (confirm)" style="margin: 0.5rem auto 0.35rem; font-size: 0.84em;"}
+Landmarks per scale grow like $(\text{domain}/\text{scale})^2$. Concentrate the frame from $L$ to the data diameter $D$ and the budget falls by $(D/L)^2$ — **the same slope $\lambda(\nu)$ for far fewer coordinates.**
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*Adaptivity keeps the lower bound, and spends the coordinates where they separate.* [[☞]{.manicule}The H₀ surprise]{.followup-stamp .tilt-c}
+:::
+
+::: {.notes}
+PALACE. The uniform Mitra–Virk lattice is wasteful: most landmarks sit where no diagram has points. PALACE makes the placement adaptive. First, class-aware farthest-point sampling: greedily pick $L$ landmarks on the union of training diagram points under the bottleneck-on-$D_1$ distance, so the landmarks cover where the data lives and help separate classes. Second, an adaptive scale center $\tau^\ast$ — estimated as the crossing point of within-class and between-class bottleneck distance distributions, with median half-persistence as a robust fallback.
+
+The budget — this is the one to confirm with me. The number of landmarks needed to cover a domain at scale $R$ grows like (domain size / $R$)$^2$. If the diagrams concentrate in a region of diameter $D$ much smaller than the ambient frame $L$, adaptive placement only needs to cover $D$, so the coordinate budget falls by a factor $(D/L)^2$ — while keeping the same lower-bound slope $\lambda(\nu)$. Adaptivity buys you the expressiveness for far fewer coordinates.
+:::
+
+
+# § IV.  Expressiveness in Action: The $H_0$ Surprise {.section-divider}
+
+::: {.plate}
+![](assets/section-iv-plate.svg)
+:::
+
+::: {.notes}
+Section IV — a worked example where the lower bound earns its keep. A controlled four-class task on multi-cluster point clouds: the obvious topology tops out at 50%, while single-parameter $\alpha$-PALACE on $H_0$ alone hits 98.3% — because $H_0$ persistence is the MST merge structure, and the expressive embedding refuses to collapse the short bars that encode intra-cluster diameter.
+:::
+
+
+## A controlled experiment: four classes
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
+Multi-cluster point clouds varying along **two** axes — *how many* clusters, and *how wide* each is.
+:::
+
+::: {.plate .fragment data-fragment-index="1" style="max-width: 800px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
+<!-- four panels -->
+<g fill="#6c1d1a" stroke="none">
+<!-- P1: 2 clusters, tight -->
+<g><circle cx="64" cy="52" r="1.7"/><circle cx="69" cy="49" r="1.7"/><circle cx="60" cy="56" r="1.7"/><circle cx="66" cy="57" r="1.7"/><circle cx="62" cy="50" r="1.7"/>
+<circle cx="116" cy="60" r="1.7"/><circle cx="121" cy="57" r="1.7"/><circle cx="112" cy="64" r="1.7"/><circle cx="118" cy="65" r="1.7"/><circle cx="114" cy="58" r="1.7"/></g>
+<!-- P2: 2 clusters, spread -->
+<g><circle cx="238" cy="44" r="1.7"/><circle cx="252" cy="38" r="1.7"/><circle cx="228" cy="58" r="1.7"/><circle cx="246" cy="60" r="1.7"/><circle cx="234" cy="50" r="1.7"/>
+<circle cx="300" cy="62" r="1.7"/><circle cx="314" cy="56" r="1.7"/><circle cx="292" cy="74" r="1.7"/><circle cx="308" cy="76" r="1.7"/><circle cx="304" cy="66" r="1.7"/></g>
+<!-- P3: 4 clusters, tight -->
+<g><circle cx="424" cy="40" r="1.5"/><circle cx="429" cy="44" r="1.5"/><circle cx="427" cy="38" r="1.5"/>
+<circle cx="470" cy="44" r="1.5"/><circle cx="475" cy="48" r="1.5"/><circle cx="473" cy="42" r="1.5"/>
+<circle cx="430" cy="78" r="1.5"/><circle cx="435" cy="82" r="1.5"/><circle cx="433" cy="76" r="1.5"/>
+<circle cx="474" cy="80" r="1.5"/><circle cx="479" cy="84" r="1.5"/><circle cx="477" cy="78" r="1.5"/></g>
+<!-- P4: 4 clusters, spread -->
+<g><circle cx="600" cy="34" r="1.5"/><circle cx="612" cy="40" r="1.5"/><circle cx="606" cy="28" r="1.5"/>
+<circle cx="654" cy="40" r="1.5"/><circle cx="666" cy="46" r="1.5"/><circle cx="660" cy="34" r="1.5"/>
+<circle cx="606" cy="84" r="1.5"/><circle cx="618" cy="90" r="1.5"/><circle cx="612" cy="78" r="1.5"/>
+<circle cx="652" cy="86" r="1.5"/><circle cx="664" cy="92" r="1.5"/><circle cx="658" cy="80" r="1.5"/></g>
+</g>
+<!-- frames -->
+<g fill="none" stroke="#c8b894" stroke-width="0.7"><rect x="34" y="20" width="130" height="86"/><rect x="206" y="20" width="130" height="86"/><rect x="396" y="20" width="130" height="86"/><rect x="568" y="20" width="130" height="86"/></g>
+<g fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1" text-anchor="middle">
+<text x="99" y="122">2 · TIGHT</text><text x="271" y="122">2 · SPREAD</text><text x="461" y="122">4 · TIGHT</text><text x="633" y="122">4 · SPREAD</text></g>
+<text x="360" y="144" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">count ∈ {2, 4} × intra-cluster diameter ∈ {tight, spread} = four classes</text>
+</svg>
+```
+
+:::
+
+::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="The naive expectation" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.5rem auto 0.25rem;"}
+- *"$H_0$ just counts clusters; $H_1$ sees loops — and there are none."* So the obvious topology resolves only the **count** axis — a **50% ceiling**.
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*But $H_0$ is richer than its reputation.* [[☞]{.manicule}The MST]{.followup-stamp .tilt-a}
+:::
+
+::: {.notes}
+A controlled experiment. We build multi-cluster point clouds that vary along two independent axes: the number of clusters (two or four) and the intra-cluster diameter (tight or spread). Crossing them gives four classes.
+
+The naive expectation is the one most people in the room share: $H_0$ just counts connected components, and $H_1$ would see loops but there are none here. So the obvious topological reasoning resolves only the count axis — it can tell two-cluster from four-cluster, but not tight from spread — and tops out at 50% accuracy on the four-class task.
+:::
+
+
+## $H_0$ reads more than the count: the MST
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
+The $H_0$ persistence of a single-parameter ($\alpha$) filtration **is** the minimum spanning tree's merge structure.
+:::
+
+::: {.plate .fragment data-fragment-index="1" style="max-width: 840px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
+<!-- LEFT: point cloud + MST -->
+<g stroke="#2b211a" stroke-width="0.8" fill="none">
+<!-- within-cluster (short) edges -->
+<line x1="80" y1="50" x2="92" y2="44"/><line x1="92" y1="44" x2="86" y2="60"/><line x1="86" y1="60" x2="74" y2="58"/>
+<line x1="220" y1="86" x2="232" y2="80"/><line x1="232" y1="80" x2="226" y2="96"/><line x1="226" y1="96" x2="214" y2="94"/>
+</g>
+<!-- between-cluster (long) MST edge, highlighted -->
+<line x1="92" y1="44" x2="220" y2="86" stroke="#6c1d1a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<g fill="#6c1d1a" stroke="#f5efde" stroke-width="0.8">
+<circle cx="80" cy="50" r="3"/><circle cx="92" cy="44" r="3"/><circle cx="86" cy="60" r="3"/><circle cx="74" cy="58" r="3"/>
+<circle cx="220" cy="86" r="3"/><circle cx="232" cy="80" r="3"/><circle cx="226" cy="96" r="3"/><circle cx="214" cy="94" r="3"/>
+</g>
+<text x="156" y="68" fill="#6c1d1a" font-style="italic" font-size="10">long merge</text>
+<text x="150" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">POINT CLOUD + MST</text>
+<!-- arrow -->
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="320" y1="70" x2="372" y2="70"/><path d="M 364 65 L 372 70 L 364 75"/></g>
+<!-- RIGHT: H0 barcode -->
+<text x="560" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">H₀ BARCODE  (= merge scales)</text>
+<g stroke-linecap="round">
+<!-- long bars = number of clusters -->
+<line x1="410" y1="30" x2="690" y2="30" stroke="#6c1d1a" stroke-width="3"/>
+<line x1="410" y1="42" x2="560" y2="42" stroke="#6c1d1a" stroke-width="3"/>
+<!-- short bars = intra-cluster merges (diameter) -->
+<line x1="410" y1="58" x2="452" y2="58" stroke="#2b211a" stroke-width="2"/>
+<line x1="410" y1="68" x2="446" y2="68" stroke="#2b211a" stroke-width="2"/>
+<line x1="410" y1="78" x2="458" y2="78" stroke="#2b211a" stroke-width="2"/>
+<line x1="410" y1="88" x2="440" y2="88" stroke="#2b211a" stroke-width="2"/>
+</g>
+<text x="700" y="40" fill="#6c1d1a" font-style="italic" font-size="10">count</text>
+<text x="470" y="75" fill="#2b211a" font-style="italic" font-size="10">diameter</text>
+</svg>
+```
+
+:::
+
+::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="Birth–merge" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.45rem auto 0.25rem;"}
+- **Long bars** — die at the between-cluster merge scales: the **cluster count**. **Short bars** — die at the within-cluster merges: the **intra-cluster diameter**. One $H_0$ diagram holds *both*.
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*The second axis was never hidden — only discarded.* [[☞]{.manicule}The payoff]{.followup-stamp .tilt-b}
+:::
+
+::: {.notes}
+$H_0$ reads more than the count. For a single-parameter filtration — here the $\alpha$-complex — the degree-zero persistence is exactly the minimum spanning tree's merge structure. Every point starts as its own component at birth $0$; components die as edges of the MST are added, and the death value is the merge scale. So the $H_0$ barcode is the sorted list of MST edge lengths.
+
+Read it: the few long bars die at the large between-cluster merges — that is the cluster count, the feature everyone already uses. But the many short bars die at the small within-cluster merges — and those scales are precisely the intra-cluster diameter. Both axes of our experiment live in the same $H_0$ diagram. The naive view throws the short bars away as noise; the geometry says they are signal.
+:::
+
+
+## The payoff: 98.3% vs the 50% ceiling
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
+Single-parameter $\alpha$-**PALACE**, on $H_0$ alone — and it reads *both* axes.
+:::
+
+::: {.plate .fragment data-fragment-index="1" style="max-width: 720px;"}
+
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" style="max-height: 210px;" font-family="EB Garamond, Georgia, serif">
+<!-- baseline ticks -->
+<line x1="150" y1="20" x2="150" y2="110" stroke="#c8b894" stroke-width="0.6"/>
+<line x1="150" y1="64" x2="560" y2="64" stroke="#c8b894" stroke-width="0.5" stroke-dasharray="2 2"/>
+<!-- PALACE H0 bar -->
+<rect x="150" y="30" width="386" height="22" fill="#6c1d1a" fill-opacity="0.85"/>
+<text x="146" y="45" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">α-PALACE · H₀</text>
+<text x="546" y="45" fill="#f5efde" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="end">98.3%</text>
+<!-- naive ceiling bar -->
+<rect x="150" y="76" width="196" height="22" fill="#57473a" fill-opacity="0.45"/>
+<text x="146" y="91" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">count / H₁-only</text>
+<text x="356" y="91" fill="#2b211a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="start">  50% ceiling</text>
+<text x="353" y="122" fill="#57473a" font-style="italic" font-size="10" text-anchor="middle">accuracy · controlled 4-class task</text>
+</svg>
+```
+
+:::
+
+::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="Why it works — expressiveness" style="font-size: 0.78em; padding: 0.45rem 1.2rem 0.35rem; margin: 0.45rem auto 0.3rem;"}
+- The lower bound $\rho^{-}$ **refuses to collapse** diagrams that differ only in the short bars — so the embedding keeps the intra-cluster diameter, not just the count. *Expressiveness is the reason $H_0$ stops being "just the count."*
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up}
+*A richer invariant than its reputation — exactly the workshop's question.* [[☞]{.manicule}What's left]{.followup-stamp .tilt-c}
+:::
+
+::: {.notes}
+The payoff. Single-parameter $\alpha$-PALACE — $H_0$ only, one filtration — reaches 98.3% on the four-class task, while reasoning from the cluster count alone (or from $H_1$, which is empty) caps at 50%.
+
+Why does it work? Because the embedding is expressive. The lower bound $\rho^-$ forbids two diagrams that differ in their short bars from landing on the same vector — so PALACE keeps the within-cluster merge scales, which are the intra-cluster diameter. A stability-only embedding would smear those short bars into noise and read only the count; the expressive one keeps them and reads both axes.
+
+This is the piece that travels: most people expect $H_0$ to be exhausted once you know the number of clusters. The geometric reason it isn't — the MST's short edges are a genuine invariant of within-cluster shape — is exactly the workshop's conversation about complete, stable invariants.
+:::
+
+
+## The bridge: expressiveness *becomes* the guarantee
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
+The same slope $\lambda(\nu)$ that lower-bounds distortion becomes the **class margin $\Delta$** — and $\Delta$ is the only knob the statistics turn on.
+:::
+
+::: {.dispatches .no-bullets .fragment data-fragment-index="1" data-title="Pointers — developed in the paper" style="font-size: 0.79em; padding: 0.55rem 1.3rem 0.45rem; margin: 0.7rem auto 0.4rem;"}
+- **Generalization** — for a linear classifier $h$ on $\Phi$: $\;\mathcal{R}(h) - \widehat{\mathcal{R}}_\rho(h) \leq O\!\bigl(R / (\Delta\sqrt{m})\bigr)$ — the textbook $1/\sqrt{m}$ rate, with constant $R/\Delta$.
+- **Minimax — tight** — for $m \lesssim R/\Delta$, *no* persistence-diagram classifier beats chance; the upper and lower bounds share the same $\Delta$.
+- **Per-prediction certificate** — $r_m < \tfrac{1}{2}\,\widehat{\Delta}_{\hat{c}}$: each prediction is certified at *training* time, with no held-out calibration split.
+:::
+
+::: {.transition-line .fragment data-fragment-index="2" .fade-up}
+*Expressiveness is not a side condition — it is the quantity the statistics run on.* [[☞]{.manicule}What's left]{.followup-stamp .tilt-d}
+:::
+
+::: {.notes}
+The bridge. This is the one-slide pointer to everything I am *not* developing today. The slope $\lambda(\nu)$ — the expressiveness constant — reappears downstream as the class margin $\Delta$: the geometric separation between classes, passed through $\lambda$.
+
+Three consequences, all in the paper. One, a generalization bound for a linear classifier on $\Phi$: the gap is $O(R/(\Delta\sqrt m))$ — the standard $1/\sqrt m$ rate, constant $R/\Delta$. Two, a matching minimax lower bound: for $m \lesssim R/\Delta$, no classifier on persistence diagrams beats chance — so the rate is tight, and upper and lower bounds share the same $\Delta$. Three, a per-prediction certificate $r_m < \tfrac12 \widehat\Delta_{\hat c}$: each individual prediction is certified at training time, no held-out split, unlike conformal prediction.
+
+The message for this room: expressiveness — the lower bound — is not a technical nicety. It is literally the quantity the statistics are written in.
+:::
+
+
+## What's still open
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
+Four questions for the room — and several touch **rigidity** directly.
+:::
+
+::: {.dispatches .fragment data-fragment-index="1" data-title="Open problems" style="font-size: 0.78em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;"}
+- **Completeness** — how close is the landmark embedding to a *complete* invariant of $(\mathcal{D}, d_{\mathcal{B}})$? The rigidity question, asked of diagrams.
+- **Beyond persistence** — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?
+- **Optimal placement** — is class-aware FPS optimal, and what is the true $(D/L)^2$ frontier?
+- **Chemistry & biology** — which separations — conformers, polymorphs, fold states — does the $H_0$-diameter signal actually unlock?
+:::
+
+::: {.transition-line .fragment data-fragment-index="2" .fade-up}
+*The thread: a **usable lower bound** is what makes a descriptor honest.* [[☞]{.manicule}Thank you]{.followup-stamp .tilt-b}
+:::
+
+::: {.notes}
+Four open problems, chosen for this audience.
+
+One — completeness: our embedding has a positive lower bound, but how close is it to a *complete* invariant — injective on $(\mathcal D, d_{\mathcal B})$? That is the rigidity question, asked of persistence diagrams, and I would love to talk about it.
+
+Two — beyond persistence: the program is "find a feature map with a computable lower distortion bound." Does it transfer to the point-cloud and graph invariants other speakers here study?
+
+Three — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier — the $(D/L)^2$ I flagged earlier?
+
+Four — the applications: which concrete chemical and biological separations does the $H_0$-diameter signal unlock? That is where I would most like the discussion to go.
+
+The thread through all of it: a usable lower bound on distortion is what makes a topological descriptor honest — able to tell genuinely different structures apart.
+:::
+
+
+## Thank you {.colophon}
+
+```{=html}
+<div class="finis">F  I  N  I  S</div>
+<svg class="wax-seal" viewBox="0 0 80 80" role="img" aria-label="Author's seal" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .seal-ring  { stroke: currentColor; fill: none; stroke-width: 1.3; }
+      .seal-inner { stroke: currentColor; fill: none; stroke-width: 0.45; }
+      .seal-mark  { fill: currentColor; stroke: none; }
+      .seal-thin  { stroke: currentColor; fill: none; stroke-width: 0.55; }
+      .seal-mono  { font-family: 'Noto Serif Bengali', 'Bengali Sangam MN', 'Kalpurush', serif; font-weight: 700; font-size: 12px; fill: currentColor; }
+      .seal-band  { font-family: 'Alegreya SC', 'EB Garamond', Georgia, serif; font-size: 4.6px; letter-spacing: 0.22em; fill: currentColor; }
+    </style>
+    <path id="seal-top"    d="M 11 40 A 29 29 0 0 1 69 40" />
+    <path id="seal-bottom" d="M 11 40 A 29 29 0 0 0 69 40" />
+  </defs>
+  <circle class="seal-ring"  cx="40" cy="40" r="36" />
+  <circle class="seal-inner" cx="40" cy="40" r="33" />
+  <circle class="seal-inner" cx="40" cy="40" r="22" />
+  <text class="seal-band"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">SVSHOVAN  MAJHI</textPath></text>
+  <text class="seal-band"><textPath href="#seal-bottom" startOffset="50%" text-anchor="middle">·  ANNO  MMXXVI  ·</textPath></text>
+  <g>
+    <polygon class="seal-mark" opacity="0.16" points="35,33 40,24 40,41" />
+    <polygon class="seal-mark" opacity="0.16" points="40,24 45,33 40,41" />
+    <g class="seal-thin">
+      <line x1="35" y1="33" x2="40" y2="24" /><line x1="40" y1="24" x2="45" y2="33" />
+      <line x1="35" y1="33" x2="40" y2="41" /><line x1="45" y1="33" x2="40" y2="41" />
+      <line x1="40" y1="24" x2="40" y2="41" /><line x1="35" y1="33" x2="45" y2="33" />
+    </g>
+  </g>
+  <text class="seal-mono" x="40" y="51" text-anchor="middle">সুশোভন</text>
+  <g class="seal-mark"><circle cx="40" cy="56" r="0.6" /><circle cx="37" cy="59" r="0.6" /><circle cx="43" cy="59" r="0.6" /></g>
+</svg>
+```
+
+::: {.contact}
+[arXiv:2605.02836](https://arxiv.org/abs/2605.02836) · [smajhi.com](https://smajhi.com) · [s.majhi@email.gwu.edu](mailto:s.majhi@email.gwu.edu)
+:::
+
+::: {.subscription}
+*With thanks to* Pramita Bagchi, Atish Mitra, Žiga Virk. ICERM · Rigidity meets Geometric Data Science · July 2026.
+:::
