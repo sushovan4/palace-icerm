@@ -638,11 +638,11 @@ Sushovan Majhi
 <p>For <span class="math inline">d_{\mathcal{B}}(A,B) \geq R_1</span>, under <span class="math inline">\nu</span>-coherence, <span class="math display"> \rho_-(t;\nu) = \lambda(\nu)\,(t - R_1), \qquad \lambda(\nu) = \frac{1}{3\cdot 2^{\,n+3}}\ \min_{R_i &gt; R_1}\ \frac{\sqrt{\nu\bigl([0,R_i)\bigr)}}{\,R_i - R_1\,}. </span></p>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em><span class="math inline">\lambda(\nu) &gt; 0</span> is the <strong>usable</strong> lower bound — maximized by <span class="math inline">\nu(\{R_k\}) \propto d_{k+1}^2 - d_k^2</span>.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Adapt the landmarks</span></p>
+<p><em><span class="math inline">\lambda(\nu) &gt; 0</span> is the <strong>usable</strong> lower bound — and the certificate-maximizing weights are simply <span class="math inline">w_k = K^{-1/2}</span>.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Adapt the landmarks</span></p>
 </div>
 <aside class="notes">
 <p>The lower bound. Combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span>, <span class="math inline">\sum_k w_k^2 = 1</span>; this is a scale measure <span class="math inline">\nu</span> with <span class="math inline">\nu(\{R_k\}) = w_k^2 R_k^2</span>. The picture is the band: the upper control <span class="math inline">\rho^+</span> is linear (stability); the lower control <span class="math inline">\rho^-</span> is flat up to <span class="math inline">R_1</span>, then linear with slope <span class="math inline">\lambda(\nu)</span>.</p>
-<p>The slope is closed-form (Mitra–Virk, Theorem 5.1): <span class="math inline">\lambda(\nu) = \frac{1}{3\cdot 2^{n+3}} \min_{R_i &gt; R_1} \sqrt{\nu([0,R_i))}/(R_i - R_1)</span>, a nested minimum over the active scales. It is strictly positive — a usable lower bound, the expressiveness certificate. And it is maximized in closed form: the optimal masses are <span class="math inline">\nu(\{R_k\}) \propto d_{k+1}^2 - d_k^2</span> with <span class="math inline">d_i = R_i - R_1</span>. We call that optimum <span class="math inline">\nu</span>-coherence; it is the best slope these scales can give.</p>
+<p>The slope is closed-form (Mitra–Virk, Theorem 5.1): <span class="math inline">\lambda(\nu) = \frac{1}{3\cdot 2^{n+3}} \min_{R_i &gt; R_1} \sqrt{\nu([0,R_i))}/(R_i - R_1)</span>, a nested minimum over the active scales. It is strictly positive — a usable lower bound, the expressiveness certificate. PALACE’s certificate-maximizing weights are closed-form and simple: equal weights <span class="math inline">w_k = K^{-1/2}</span>. <span class="math inline">\nu</span>-coherence is the cross-diagram condition — the scales separate consistently across the diagrams — under which the certificate holds.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -662,19 +662,19 @@ Sushovan Majhi
 </div>
 <div class="dispatches fragment" data-fragment-index="1" data-title="Adaptive landmarks" style="font-size: 0.79em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.6rem auto 0.35rem;">
 <ul>
-<li><strong>Class-aware FPS</strong> — choose <span class="math inline">L</span> landmarks by <em>farthest-point sampling</em> on the training diagram points: cover where diagrams actually live, and spread across classes.</li>
+<li><strong>FPS placement</strong> — <em>farthest-point sampling</em> on the training diagram points picks <span class="math inline">K</span> landmarks that <strong><span class="math inline">2</span>-approximate the optimal <span class="math inline">k</span>-center radius</strong> — coverage where the diagrams actually live.</li>
 <li><strong>Adaptive scale <span class="math inline">\tau^{\ast}</span></strong> — the crossing of within- vs between-class bottleneck distances (median half-persistence as a proxy).</li>
 </ul>
 </div>
-<div class="def-box fragment" data-fragment-index="2" data-title="The budget — diagrams that concentrate (confirm)" style="margin: 0.5rem auto 0.35rem; font-size: 0.84em;">
-<p>Landmarks per scale grow like <span class="math inline">(\text{domain}/\text{scale})^2</span>. Concentrate the frame from <span class="math inline">L</span> to the data diameter <span class="math inline">D</span> and the budget falls by <span class="math inline">(D/L)^2</span> — <strong>the same slope <span class="math inline">\lambda(\nu)</span> for far fewer coordinates.</strong></p>
+<div class="def-box fragment" data-fragment-index="2" data-title="Budget reduction · Theorem" style="margin: 0.5rem auto 0.35rem; font-size: 0.83em;">
+<p>Landmarks grow like <span class="math inline">(\text{frame}/\text{scale})^2</span>. Concentrate the frame from <span class="math inline">L</span> to the data diameter <span class="math inline">D</span> and the budget falls by <span class="math inline">(D/L)^2</span> — the same <span class="math inline">\lambda(\nu)</span> for far fewer coordinates. <em>At <span class="math inline">8\times</span> domain inflation, adaptive holds <span class="math inline">94\%</span> while the uniform grid collapses to chance.</em></p>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="3">
 <p><em>Adaptivity keeps the lower bound, and spends the coordinates where they separate.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>The H₀ surprise</span></p>
 </div>
 <aside class="notes">
-<p>PALACE. The uniform Mitra–Virk lattice is wasteful: most landmarks sit where no diagram has points. PALACE makes the placement adaptive. First, class-aware farthest-point sampling: greedily pick <span class="math inline">L</span> landmarks on the union of training diagram points under the bottleneck-on-<span class="math inline">D_1</span> distance, so the landmarks cover where the data lives and help separate classes. Second, an adaptive scale center <span class="math inline">\tau^\ast</span> — estimated as the crossing point of within-class and between-class bottleneck distance distributions, with median half-persistence as a robust fallback.</p>
-<p>The budget — this is the one to confirm with me. The number of landmarks needed to cover a domain at scale <span class="math inline">R</span> grows like (domain size / <span class="math inline">R</span>)<span class="math inline">^2</span>. If the diagrams concentrate in a region of diameter <span class="math inline">D</span> much smaller than the ambient frame <span class="math inline">L</span>, adaptive placement only needs to cover <span class="math inline">D</span>, so the coordinate budget falls by a factor <span class="math inline">(D/L)^2</span> — while keeping the same lower-bound slope <span class="math inline">\lambda(\nu)</span>. Adaptivity buys you the expressiveness for far fewer coordinates.</p>
+<p>PALACE — Persistence Adaptive-Landmark Analytic Classification Engine — makes the placement adaptive. The uniform Mitra–Virk lattice is wasteful: most landmarks sit where no diagram has points. First, farthest-point sampling greedily picks <span class="math inline">K</span> landmarks on the union of training diagram points, <span class="math inline">2</span>-approximating the optimal <span class="math inline">k</span>-center radius, so the landmarks cover where the data lives. Second, an adaptive scale center <span class="math inline">\tau^\ast</span> — the crossing of within-class and between-class bottleneck distance distributions, with median half-persistence as a robust fallback.</p>
+<p>The budget reduction is a theorem. The landmarks needed to cover a frame of extent <span class="math inline">L</span> at scale <span class="math inline">R</span> grow like <span class="math inline">(L/R)^2</span>; if the diagrams concentrate in a region of diameter <span class="math inline">D \ll L</span>, adaptive placement covers only <span class="math inline">D</span>, so the coordinate budget falls by <span class="math inline">(D/L)^2</span> while keeping the same lower-bound slope <span class="math inline">\lambda(\nu)</span>. Empirically, at <span class="math inline">8\times</span> domain inflation adaptive placement holds <span class="math inline">94\%</span> while the uniform grid collapses to chance — adaptivity buys the expressiveness for far fewer coordinates.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -694,7 +694,7 @@ Sushovan Majhi
 <p><img data-src="assets/section-iv-plate.svg"></p>
 </div>
 <aside class="notes">
-<p>Section IV — a worked example where the lower bound earns its keep. A controlled four-class task on multi-cluster point clouds: the obvious topology tops out at 50%, while single-parameter <span class="math inline">\alpha</span>-PALACE on <span class="math inline">H_0</span> alone hits 98.3% — because <span class="math inline">H_0</span> persistence is the MST merge structure, and the expressive embedding refuses to collapse the short bars that encode intra-cluster diameter.</p>
+<p>Section IV — a worked example where the lower bound earns its keep. A controlled four-class ring task (size × angular density): <span class="math inline">H_1</span>-only reasoning tops out at 50%, while single-parameter <span class="math inline">\alpha</span>-PALACE (<span class="math inline">H_0{+}H_1</span>) hits <span class="math inline">98.3 \pm 2.0\%</span> — because <span class="math inline">H_0</span> persistence is the MST merge structure, and the expressive embedding refuses to collapse the short bars that encode the angular density <span class="math inline">H_1</span> misses.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -710,47 +710,40 @@ Sushovan Majhi
 <section class="slide level2">
 <h2>A controlled experiment: four classes</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
-<p>Multi-cluster point clouds varying along <strong>two</strong> axes — <em>how many</em> clusters, and <em>how wide</em> each is.</p>
+<p>Four classes of <strong>noisy rings</strong>, varying along <strong>two</strong> orthogonal axes — <em>ring size</em> and <em>angular density</em>.</p>
 </div>
 <div class="plate fragment" data-fragment-index="1" style="max-width: 800px;">
 <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
-<!-- four panels -->
-<g fill="#6c1d1a" stroke="none">
-<!-- P1: 2 clusters, tight -->
-<g><circle cx="64" cy="52" r="1.7"></circle><circle cx="69" cy="49" r="1.7"></circle><circle cx="60" cy="56" r="1.7"></circle><circle cx="66" cy="57" r="1.7"></circle><circle cx="62" cy="50" r="1.7"></circle>
-<circle cx="116" cy="60" r="1.7"></circle><circle cx="121" cy="57" r="1.7"></circle><circle cx="112" cy="64" r="1.7"></circle><circle cx="118" cy="65" r="1.7"></circle><circle cx="114" cy="58" r="1.7"></circle></g>
-<!-- P2: 2 clusters, spread -->
-<g><circle cx="238" cy="44" r="1.7"></circle><circle cx="252" cy="38" r="1.7"></circle><circle cx="228" cy="58" r="1.7"></circle><circle cx="246" cy="60" r="1.7"></circle><circle cx="234" cy="50" r="1.7"></circle>
-<circle cx="300" cy="62" r="1.7"></circle><circle cx="314" cy="56" r="1.7"></circle><circle cx="292" cy="74" r="1.7"></circle><circle cx="308" cy="76" r="1.7"></circle><circle cx="304" cy="66" r="1.7"></circle></g>
-<!-- P3: 4 clusters, tight -->
-<g><circle cx="424" cy="40" r="1.5"></circle><circle cx="429" cy="44" r="1.5"></circle><circle cx="427" cy="38" r="1.5"></circle>
-<circle cx="470" cy="44" r="1.5"></circle><circle cx="475" cy="48" r="1.5"></circle><circle cx="473" cy="42" r="1.5"></circle>
-<circle cx="430" cy="78" r="1.5"></circle><circle cx="435" cy="82" r="1.5"></circle><circle cx="433" cy="76" r="1.5"></circle>
-<circle cx="474" cy="80" r="1.5"></circle><circle cx="479" cy="84" r="1.5"></circle><circle cx="477" cy="78" r="1.5"></circle></g>
-<!-- P4: 4 clusters, spread -->
-<g><circle cx="600" cy="34" r="1.5"></circle><circle cx="612" cy="40" r="1.5"></circle><circle cx="606" cy="28" r="1.5"></circle>
-<circle cx="654" cy="40" r="1.5"></circle><circle cx="666" cy="46" r="1.5"></circle><circle cx="660" cy="34" r="1.5"></circle>
-<circle cx="606" cy="84" r="1.5"></circle><circle cx="618" cy="90" r="1.5"></circle><circle cx="612" cy="78" r="1.5"></circle>
-<circle cx="652" cy="86" r="1.5"></circle><circle cx="664" cy="92" r="1.5"></circle><circle cx="658" cy="80" r="1.5"></circle></g>
+<g fill="none" stroke="#c8b894" stroke-width="0.6" opacity="0.55">
+<circle cx="99" cy="60" r="16"></circle><circle cx="271" cy="60" r="16"></circle><circle cx="461" cy="60" r="28"></circle><circle cx="633" cy="60" r="28"></circle>
 </g>
-<!-- frames -->
+<g fill="#6c1d1a" stroke="none">
+<!-- P1 small, uniform angles -->
+<g><circle cx="115" cy="60" r="1.6"></circle><circle cx="112" cy="69" r="1.6"></circle><circle cx="104" cy="75" r="1.6"></circle><circle cx="94" cy="75" r="1.6"></circle><circle cx="86" cy="69" r="1.6"></circle><circle cx="83" cy="60" r="1.6"></circle><circle cx="86" cy="51" r="1.6"></circle><circle cx="94" cy="45" r="1.6"></circle><circle cx="104" cy="45" r="1.6"></circle><circle cx="112" cy="51" r="1.6"></circle></g>
+<!-- P2 small, clustered angles (two arcs) -->
+<g><circle cx="284" cy="51" r="1.6"></circle><circle cx="286" cy="55" r="1.6"></circle><circle cx="287" cy="60" r="1.6"></circle><circle cx="286" cy="65" r="1.6"></circle><circle cx="284" cy="69" r="1.6"></circle><circle cx="258" cy="69" r="1.6"></circle><circle cx="256" cy="65" r="1.6"></circle><circle cx="255" cy="60" r="1.6"></circle><circle cx="256" cy="55" r="1.6"></circle><circle cx="258" cy="51" r="1.6"></circle></g>
+<!-- P3 large, uniform angles -->
+<g><circle cx="489" cy="60" r="1.6"></circle><circle cx="485" cy="74" r="1.6"></circle><circle cx="475" cy="84" r="1.6"></circle><circle cx="461" cy="88" r="1.6"></circle><circle cx="447" cy="84" r="1.6"></circle><circle cx="437" cy="74" r="1.6"></circle><circle cx="433" cy="60" r="1.6"></circle><circle cx="437" cy="46" r="1.6"></circle><circle cx="447" cy="36" r="1.6"></circle><circle cx="461" cy="32" r="1.6"></circle><circle cx="475" cy="36" r="1.6"></circle><circle cx="485" cy="46" r="1.6"></circle></g>
+<!-- P4 large, clustered angles (two arcs) -->
+<g><circle cx="654" cy="42" r="1.6"></circle><circle cx="659" cy="50" r="1.6"></circle><circle cx="661" cy="60" r="1.6"></circle><circle cx="659" cy="70" r="1.6"></circle><circle cx="654" cy="78" r="1.6"></circle><circle cx="612" cy="78" r="1.6"></circle><circle cx="607" cy="70" r="1.6"></circle><circle cx="605" cy="60" r="1.6"></circle><circle cx="607" cy="50" r="1.6"></circle><circle cx="612" cy="42" r="1.6"></circle></g>
+</g>
 <g fill="none" stroke="#c8b894" stroke-width="0.7"><rect x="34" y="20" width="130" height="86"></rect><rect x="206" y="20" width="130" height="86"></rect><rect x="396" y="20" width="130" height="86"></rect><rect x="568" y="20" width="130" height="86"></rect></g>
-<g fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1" text-anchor="middle">
-<text x="99" y="122">2 · TIGHT</text><text x="271" y="122">2 · SPREAD</text><text x="461" y="122">4 · TIGHT</text><text x="633" y="122">4 · SPREAD</text></g>
-<text x="360" y="144" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">count ∈ {2, 4} × intra-cluster diameter ∈ {tight, spread} = four classes</text>
+<g fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="8.5" letter-spacing="0.6" text-anchor="middle">
+<text x="99" y="122">SMALL · UNIFORM</text><text x="271" y="122">SMALL · CLUSTERED</text><text x="461" y="122">LARGE · UNIFORM</text><text x="633" y="122">LARGE · CLUSTERED</text></g>
+<text x="360" y="144" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">size ∈ {small, large} × angular density ∈ {uniform, clustered} = four classes</text>
 </svg>
 </div>
 <div class="dispatches fragment" data-fragment-index="2" data-title="The naive expectation" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.5rem auto 0.25rem;">
 <ul>
-<li><em>“<span class="math inline">H_0</span> just counts clusters; <span class="math inline">H_1</span> sees loops — and there are none.”</em> So the obvious topology resolves only the <strong>count</strong> axis — a <strong>50% ceiling</strong>.</li>
+<li><span class="math inline">H_1</span> sees the ring — its <strong>size</strong> — but is <em>invariant to the angular distribution</em>. So <span class="math inline">H_1</span>-only reasoning caps the <span class="math inline">4</span>-class accuracy at <strong>50%</strong> (chance <span class="math inline">25\%</span>, oracle <span class="math inline">100\%</span>).</li>
 </ul>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em>But <span class="math inline">H_0</span> is richer than its reputation.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The MST</span></p>
+<p><em>But <span class="math inline">H_0</span> sees the angular density that <span class="math inline">H_1</span> misses.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The MST</span></p>
 </div>
 <aside class="notes">
-<p>A controlled experiment. We build multi-cluster point clouds that vary along two independent axes: the number of clusters (two or four) and the intra-cluster diameter (tight or spread). Crossing them gives four classes.</p>
-<p>The naive expectation is the one most people in the room share: <span class="math inline">H_0</span> just counts connected components, and <span class="math inline">H_1</span> would see loops but there are none here. So the obvious topological reasoning resolves only the count axis — it can tell two-cluster from four-cluster, but not tight from spread — and tops out at 50% accuracy on the four-class task.</p>
+<p>A controlled experiment (Proposition + table in the paper). Four classes of noisy rings, 80 points each, <span class="math inline">\sigma = 0.05</span>: classes 0/1 are a small ring (radius 0.5), classes 2/3 a large ring (radius 1.0) — the <em>size</em> axis; classes 0/2 draw angles uniformly on the circle, classes 1/3 concentrate them in two opposing <span class="math inline">\pi/3</span> arcs — the <em>angular-density</em> axis. Sixty clouds per class, 240 total.</p>
+<p>The two axes are orthogonal: on each 2-class sub-task chance is 50% and the oracle 100%; on the full 4-class task chance is 25%, oracle 100%. An <span class="math inline">H_1</span>-only filtration sees the ring radius but is invariant to the angular distribution — so by the naive multiparameter argument any single-parameter <span class="math inline">H_1</span> embedding is capped at 50% on the 4-class task. The claim is that a single-parameter <span class="math inline">\alpha</span> filtration is <em>not</em> capped — because <span class="math inline">H_0</span> reads the angular density.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -798,13 +791,13 @@ Sushovan Majhi
 <line x1="410" y1="78" x2="458" y2="78" stroke="#2b211a" stroke-width="2"></line>
 <line x1="410" y1="88" x2="440" y2="88" stroke="#2b211a" stroke-width="2"></line>
 </g>
-<text x="700" y="40" fill="#6c1d1a" font-style="italic" font-size="10">count</text>
-<text x="470" y="75" fill="#2b211a" font-style="italic" font-size="10">diameter</text>
+<text x="700" y="40" fill="#6c1d1a" font-style="italic" font-size="10">coarse</text>
+<text x="466" y="75" fill="#2b211a" font-style="italic" font-size="10">local · angular</text>
 </svg>
 </div>
 <div class="dispatches fragment" data-fragment-index="2" data-title="Birth–merge" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.45rem auto 0.25rem;">
 <ul>
-<li><strong>Long bars</strong> — die at the between-cluster merge scales: the <strong>cluster count</strong>. <strong>Short bars</strong> — die at the within-cluster merges: the <strong>intra-cluster diameter</strong>. One <span class="math inline">H_0</span> diagram holds <em>both</em>.</li>
+<li><strong>Long bars</strong> — the few large merges: the <strong>coarse scale</strong> (ring size / cluster count). <strong>Short bars</strong> — the many local merges: the <strong>fine geometry</strong> <span class="math inline">H_1</span> cannot see — here, the <strong>angular density</strong>. One <span class="math inline">H_0</span> diagram holds <em>both</em>.</li>
 </ul>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="3">
@@ -812,7 +805,7 @@ Sushovan Majhi
 </div>
 <aside class="notes">
 <p><span class="math inline">H_0</span> reads more than the count. For a single-parameter filtration — here the <span class="math inline">\alpha</span>-complex — the degree-zero persistence is exactly the minimum spanning tree’s merge structure. Every point starts as its own component at birth <span class="math inline">0</span>; components die as edges of the MST are added, and the death value is the merge scale. So the <span class="math inline">H_0</span> barcode is the sorted list of MST edge lengths.</p>
-<p>Read it: the few long bars die at the large between-cluster merges — that is the cluster count, the feature everyone already uses. But the many short bars die at the small within-cluster merges — and those scales are precisely the intra-cluster diameter. Both axes of our experiment live in the same <span class="math inline">H_0</span> diagram. The naive view throws the short bars away as noise; the geometry says they are signal.</p>
+<p>Read it: the few long bars die at the largest merges — the coarse scale (ring size, or a cluster count). The many short bars die at the local merges — and their distribution is exactly the fine geometry <span class="math inline">H_1</span> is blind to: for our rings, the angular density. Both axes live in the same <span class="math inline">H_0</span> diagram. The naive view throws the short bars away as noise; the geometry says they are signal.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -828,7 +821,7 @@ Sushovan Majhi
 <section class="slide level2">
 <h2>The payoff: 98.3% vs the 50% ceiling</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
-<p>Single-parameter <span class="math inline">\alpha</span>-<strong>PALACE</strong>, on <span class="math inline">H_0</span> alone — and it reads <em>both</em> axes.</p>
+<p>Single-parameter <span class="math inline">\alpha</span>-<strong>PALACE</strong> (<span class="math inline">H_0{+}H_1</span>) — and <span class="math inline">H_0</span> reads the axis <span class="math inline">H_1</span> misses.</p>
 </div>
 <div class="plate fragment" data-fragment-index="1" style="max-width: 720px;">
 <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 600 130" style="max-height: 210px;" font-family="EB Garamond, Georgia, serif">
@@ -837,27 +830,27 @@ Sushovan Majhi
 <line x1="150" y1="64" x2="560" y2="64" stroke="#c8b894" stroke-width="0.5" stroke-dasharray="2 2"></line>
 <!-- PALACE H0 bar -->
 <rect x="150" y="30" width="386" height="22" fill="#6c1d1a" fill-opacity="0.85"></rect>
-<text x="146" y="45" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">α-PALACE · H₀</text>
-<text x="546" y="45" fill="#f5efde" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="end">98.3%</text>
+<text x="146" y="45" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">α (H₀+H₁)</text>
+<text x="546" y="45" fill="#f5efde" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="end">98.3 ± 2.0%</text>
 <!-- naive ceiling bar -->
 <rect x="150" y="76" width="196" height="22" fill="#57473a" fill-opacity="0.45"></rect>
-<text x="146" y="91" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">count / H₁-only</text>
+<text x="146" y="91" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">H₁-only</text>
 <text x="356" y="91" fill="#2b211a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="start">  50% ceiling</text>
-<text x="353" y="122" fill="#57473a" font-style="italic" font-size="10" text-anchor="middle">accuracy · controlled 4-class task</text>
+<text x="353" y="122" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="middle">4-class accuracy · rings, size × angular density · chance 25 · oracle 100</text>
 </svg>
 </div>
 <div class="dispatches fragment" data-fragment-index="2" data-title="Why it works — expressiveness" style="font-size: 0.78em; padding: 0.45rem 1.2rem 0.35rem; margin: 0.45rem auto 0.3rem;">
 <ul>
-<li>The lower bound <span class="math inline">\rho^{-}</span> <strong>refuses to collapse</strong> diagrams that differ only in the short bars — so the embedding keeps the intra-cluster diameter, not just the count. <em>Expressiveness is the reason <span class="math inline">H_0</span> stops being “just the count.”</em></li>
+<li>The lower bound <span class="math inline">\rho^{-}</span> <strong>refuses to collapse</strong> diagrams that differ only in the short bars — so PALACE keeps the local <span class="math inline">H_0</span> geometry that <span class="math inline">H_1</span> discards. <em>Expressiveness is why a single <span class="math inline">\alpha</span> filtration reads both axes.</em></li>
 </ul>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="3">
 <p><em>A richer invariant than its reputation — exactly the workshop’s question.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What’s left</span></p>
 </div>
 <aside class="notes">
-<p>The payoff. Single-parameter <span class="math inline">\alpha</span>-PALACE — <span class="math inline">H_0</span> only, one filtration — reaches 98.3% on the four-class task, while reasoning from the cluster count alone (or from <span class="math inline">H_1</span>, which is empty) caps at 50%.</p>
-<p>Why does it work? Because the embedding is expressive. The lower bound <span class="math inline">\rho^-</span> forbids two diagrams that differ in their short bars from landing on the same vector — so PALACE keeps the within-cluster merge scales, which are the intra-cluster diameter. A stability-only embedding would smear those short bars into noise and read only the count; the expressive one keeps them and reads both axes.</p>
-<p>This is the piece that travels: most people expect <span class="math inline">H_0</span> to be exhausted once you know the number of clusters. The geometric reason it isn’t — the MST’s short edges are a genuine invariant of within-cluster shape — is exactly the workshop’s conversation about complete, stable invariants.</p>
+<p>The payoff. Single-parameter <span class="math inline">\alpha</span>-PALACE (<span class="math inline">H_0+H_1</span>, one filtration) reaches <span class="math inline">98.3 \pm 2.0\%</span> on the four-class ring task, while <span class="math inline">H_1</span>-only reasoning caps at 50% (chance 25%, oracle 100%). For reference, DTM-density scores 62% and concatenating <span class="math inline">\alpha</span> with DTM-density reaches 99.2%.</p>
+<p>Why does it work? Because the embedding is expressive. The lower bound <span class="math inline">\rho^-</span> forbids two diagrams differing in their short bars from landing on the same vector — so PALACE keeps the local <span class="math inline">H_0</span> merge structure, which encodes the angular density. A stability-only embedding would smear those short bars into noise and see only the ring size; the expressive one keeps them and reads both axes from a single filtration.</p>
+<p>This is the piece that travels: most people expect a single-parameter filtration to be exhausted by its obvious feature. The geometric reason it isn’t — the MST’s short edges are a genuine invariant of fine shape — is exactly the workshop’s conversation about complete, stable invariants.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -873,21 +866,21 @@ Sushovan Majhi
 <section class="slide level2">
 <h2>The bridge: expressiveness <em>becomes</em> the guarantee</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
-<p>The same slope <span class="math inline">\lambda(\nu)</span> that lower-bounds distortion becomes the <strong>class margin <span class="math inline">\Delta</span></strong> — and <span class="math inline">\Delta</span> is the only knob the statistics turn on.</p>
+<p>The same slope <span class="math inline">\lambda(\nu)</span> that lower-bounds distortion becomes the <strong>class margin</strong> — and the margin is the only knob the statistics turn on.</p>
 </div>
 <div class="dispatches no-bullets fragment" data-fragment-index="1" data-title="Pointers — developed in the paper" style="font-size: 0.79em; padding: 0.55rem 1.3rem 0.45rem; margin: 0.7rem auto 0.4rem;">
 <ul>
-<li class="fragment"><strong>Generalization</strong> — for a linear classifier <span class="math inline">h</span> on <span class="math inline">\Phi</span>: <span class="math inline">\;\mathcal{R}(h) - \widehat{\mathcal{R}}_\rho(h) \leq O\!\bigl(R / (\Delta\sqrt{m})\bigr)</span> — the textbook <span class="math inline">1/\sqrt{m}</span> rate, with constant <span class="math inline">R/\Delta</span>.</li>
-<li class="fragment"><strong>Minimax — tight</strong> — for <span class="math inline">m \lesssim R/\Delta</span>, <em>no</em> persistence-diagram classifier beats chance; the upper and lower bounds share the same <span class="math inline">\Delta</span>.</li>
-<li class="fragment"><strong>Per-prediction certificate</strong> — <span class="math inline">r_m &lt; \tfrac{1}{2}\,\widehat{\Delta}_{\hat{c}}</span>: each prediction is certified at <em>training</em> time, with no held-out calibration split.</li>
+<li class="fragment"><strong>Kernel-RKHS rate</strong> — the additive <strong>landmark kernel</strong> lifts <span class="math inline">\Phi</span> into an RKHS; the excess-risk rate is <span class="math inline">O\!\bigl((k{-}1)\sqrt{K}/(\gamma\sqrt{m_{\min}})\bigr)</span> — the <span class="math inline">1/\sqrt{m}</span> rate in the margin <span class="math inline">\gamma</span>.</li>
+<li class="fragment"><strong>Minimax — matched</strong> — a <strong>Fano-packing</strong> lower bound closes the polynomial gap PLACE left open: the rate is tight.</li>
+<li class="fragment"><strong>Agreement diagnostic</strong> — <span class="math inline">r_m &lt; \widehat{\Delta}/4</span> at <em>training</em> time, no held-out split; it attests <strong>agreement</strong> of the empirical and population nearest-centroid rules on the coverage event — <em>not</em> per-prediction correctness (fires on 3 of 11 benchmarks).</li>
 </ul>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="2">
 <p><em>Expressiveness is not a side condition — it is the quantity the statistics run on.</em> <span class="followup-stamp tilt-d"><span class="manicule">☞</span>What’s left</span></p>
 </div>
 <aside class="notes">
-<p>The bridge. This is the one-slide pointer to everything I am <em>not</em> developing today. The slope <span class="math inline">\lambda(\nu)</span> — the expressiveness constant — reappears downstream as the class margin <span class="math inline">\Delta</span>: the geometric separation between classes, passed through <span class="math inline">\lambda</span>.</p>
-<p>Three consequences, all in the paper. One, a generalization bound for a linear classifier on <span class="math inline">\Phi</span>: the gap is <span class="math inline">O(R/(\Delta\sqrt m))</span> — the standard <span class="math inline">1/\sqrt m</span> rate, constant <span class="math inline">R/\Delta</span>. Two, a matching minimax lower bound: for <span class="math inline">m \lesssim R/\Delta</span>, no classifier on persistence diagrams beats chance — so the rate is tight, and upper and lower bounds share the same <span class="math inline">\Delta</span>. Three, a per-prediction certificate <span class="math inline">r_m &lt; \tfrac12 \widehat\Delta_{\hat c}</span>: each individual prediction is certified at training time, no held-out split, unlike conformal prediction.</p>
+<p>The bridge. This is the one-slide pointer to everything I am <em>not</em> developing today. The expressiveness constant reappears downstream as the classification margin — the geometric separation between classes, in the RKHS the additive landmark kernel builds.</p>
+<p>Three consequences, all in the paper. One, a kernel-RKHS excess-risk rate <span class="math inline">O((k-1)\sqrt K/(\gamma\sqrt{m_{\min}}))</span> — the standard <span class="math inline">1/\sqrt m</span> rate governed by the margin <span class="math inline">\gamma</span>. Two, a matching Fano-packing lower bound that closes the polynomial gap PLACE left open, so the rate is tight. Three, a training-time <em>agreement diagnostic</em> <span class="math inline">r_m &lt; \widehat\Delta/4</span>: computed with no held-out split, it attests agreement between the empirical and population nearest-centroid rules on the coverage event — not per-prediction correctness — and fires on 3 of 11 chemical-graph benchmarks.</p>
 <p>The message for this room: expressiveness — the lower bound — is not a technical nicety. It is literally the quantity the statistics are written in.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -910,7 +903,7 @@ Sushovan Majhi
 <ul>
 <li class="fragment"><strong>Completeness</strong> — how close is the landmark embedding to a <em>complete</em> invariant of <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span>? The rigidity question, asked of diagrams.</li>
 <li class="fragment"><strong>Beyond persistence</strong> — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?</li>
-<li class="fragment"><strong>Optimal placement</strong> — is class-aware FPS optimal, and what is the true <span class="math inline">(D/L)^2</span> frontier?</li>
+<li class="fragment"><strong>Optimal placement</strong> — FPS <span class="math inline">2</span>-approximates the <span class="math inline">k</span>-center radius; is the gap to <em>optimal</em> placement real, and what is the exact budget frontier?</li>
 <li class="fragment"><strong>Chemistry &amp; biology</strong> — which separations — conformers, polymorphs, fold states — does the <span class="math inline">H_0</span>-diameter signal actually unlock?</li>
 </ul>
 </div>
