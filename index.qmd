@@ -8,7 +8,7 @@ date-format: "MMMM YYYY"
 format:
   revealjs:
     theme: [default, theme.scss]
-footer: "Same or Different?  ·  S. Majhi  ·  ICERM · Rigidity meets Geometric Data Science  ·  July 2026"
+footer: "PALACE  ·  S. Majhi  ·  ICERM · Rigidity meets Geometric Data Science  ·  July 2026"
 ---
 
 

@@ -9,7 +9,8 @@
   var ARXIV_URL = 'https://arxiv.org/abs/2605.04046';
 
   // Eyebrow/kicker shown above the (long, registered) title — the human hook.
-  var KICKER = 'Same or Different?';
+  // Empty string disables it.
+  var KICKER = '';
 
   var GAZETTE = {
     volume:   'Vol. I',
