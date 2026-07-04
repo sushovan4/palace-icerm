@@ -8,6 +8,9 @@
   // ============================================================
   var ARXIV_URL = 'https://arxiv.org/abs/2605.04046';
 
+  // Eyebrow/kicker shown above the (long, registered) title — the human hook.
+  var KICKER = 'Same or Different?';
+
   var GAZETTE = {
     volume:   'Vol. I',
     issue:    'No. IV',
@@ -36,8 +39,8 @@
   // Inline `::: {.notes}` at the top of the .qmd would create a phantom
   // empty slide, so we inject the title's notes here instead.
   var TITLE_NOTES_HTML =
-    '<p>Thanks — and thanks to the organizers. The talk is <strong>Same or Different? A usable lower bound on distortion for persistence descriptors</strong>. ' +
-    'Joint work with Pramita Bagchi, Atish Mitra, and Žiga Virk.</p>' +
+    '<p>Thanks — and thanks to the organizers. The talk is <strong>PALACE: Closed-Form, Isometry-Invariant Certificates for Geometric Classification via Adaptive-Landmark Persistence Kernels</strong> — joint work with Pramita Bagchi, Atish Mitra, and Žiga Virk. ' +
+    'The abstract spans three parts — geometry, statistics, and expressiveness — but today I want to spend the time on <em>one</em> of them, the expressiveness half. So the frame for the talk is the simpler question: <em>same or different?</em></p>' +
     '<p>The workshop\'s question is exactly ours: when are two structures the same, and how much different? For molecules and materials — isomers, conformers, polymorphs, fold states — a useful descriptor must tell genuinely different shapes apart while ignoring rigid motion and atom labeling. ' +
     'Topological descriptors are coordinate-free and stable, but stability alone is blind to the fine geometric variation that matters. The load-bearing property is <em>expressiveness</em>: a usable lower bound on distortion.</p>' +
     '<p>Four parts: the expressiveness question; persistence diagrams and coarse embeddings; PALACE\'s lower distortion bound; and the H₀ surprise on multi-cluster point clouds. The certificate and the kernel rate stay as pointers — leaving room for definitions, pictures, and discussion.</p>';
@@ -150,6 +153,12 @@
 
     var text = document.createElement('div');
     text.className = 'masthead-text';
+    if (KICKER) {
+      var kicker = document.createElement('p');
+      kicker.className = 'masthead-kicker';
+      kicker.textContent = KICKER;
+      text.appendChild(kicker);
+    }
     if (titleEl)    text.appendChild(titleEl);
     if (subtitleEl) text.appendChild(subtitleEl);
 

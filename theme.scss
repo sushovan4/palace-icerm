@@ -865,14 +865,29 @@ html body div.reveal div.slides .qr-plate > svg {
   pointer-events: none;
 }
 
+// Eyebrow/kicker above the registered title — small-caps oxblood strip that
+// carries the human hook ("Same or Different?") over the long program title.
+.reveal .quarto-title-block .masthead .masthead-kicker {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.7vw, 1.3rem);
+  letter-spacing: 0.01em;
+  color: var(--oxblood);
+  text-align: center !important;
+  margin: 0 auto 0.28em !important;
+  padding: 0 !important;
+  line-height: 1.1;
+}
+
 // The title now sits inside .masthead-text — strip its border/rule chrome
 // since the masthead carries the rules.
 .reveal .quarto-title-block .masthead h1.title {
   border: none !important;
   padding: 0 !important;
   margin: 0 !important;
-  font-size: clamp(1.7rem, 3.5vw, 2.45rem);
-  line-height: 1.08;
+  font-size: clamp(1.4rem, 2.9vw, 2.0rem);
+  line-height: 1.1;
   white-space: normal;
   text-wrap: pretty;
 }

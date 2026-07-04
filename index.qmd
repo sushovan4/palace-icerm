@@ -1,9 +1,9 @@
 ---
-title: "Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors"
+title: "PALACE: Closed-Form, Isometry-Invariant Certificates for Geometric Classification via Adaptive-Landmark Persistence Kernels"
 description: "For molecular and structural data, a topological descriptor earns its place only if it can tell genuinely different shapes apart. Expressiveness — a usable lower bound on distortion — is that property."
 author:
   - "Sushovan Majhi"
-date: "2026-07-06"
+date: "2026-07-09"
 date-format: "MMMM YYYY"
 format:
   revealjs:
