@@ -1,6 +1,5 @@
 ---
 title: "Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors"
-subtitle: "*the expressiveness of topological descriptors — what stability alone cannot promise*"
 description: "For molecular and structural data, a topological descriptor earns its place only if it can tell genuinely different shapes apart. Expressiveness — a usable lower bound on distortion — is that property."
 author:
   - "Sushovan Majhi"
