@@ -759,7 +759,7 @@ The thread through all of it: a usable lower bound on distortion is what makes a
 ```
 
 ::: {.contact}
-[arXiv:2605.02836](https://arxiv.org/abs/2605.02836) · [smajhi.com](https://smajhi.com) · [s.majhi@email.gwu.edu](mailto:s.majhi@email.gwu.edu)
+[arXiv:2605.04046](https://arxiv.org/abs/2605.04046) · [smajhi.com](https://smajhi.com) · [s.majhi@email.gwu.edu](mailto:s.majhi@email.gwu.edu)
 :::
 
 ::: {.subscription}
