@@ -759,6 +759,43 @@ This is the piece that travels: most people expect a single-parameter filtration
 :::
 
 
+# § V.  Headline Results {.section-divider}
+
+::: {.plate}
+![](assets/section-v-plate.svg)
+:::
+
+::: {.notes}
+Section V — does it work. The expressiveness story pays off empirically. On Orbit5k, the canonical TDA point-cloud benchmark, PALACE reaches 91.3%, matching the strongest diagram-based method (Persformer, 91.2) and within half a point of the Euler-characteristic state of the art (ECS, 91.8) — and it is the only diagram-based method carrying a per-prediction certificate at that accuracy. On chemical graphs it leads the diagram-based competitors on COX2 and MUTAG. Where it trails — node-label-dominated sets like NCI1 — is the honest descriptor-blindness gap: topological shape alone does not see atom labels.
+:::
+
+
+## Headline accuracy
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
+PALACE **leads diagram-based methods** on Orbit5k — matching Persformer, within $0.5$ pp of the Euler-characteristic state of the art — and alone among them carries a **per-prediction certificate**.
+:::
+
+::: {.dispatches .fragment data-fragment-index="1" data-title="Accuracy (%)" style="font-size: 0.78em; padding: 0.5rem 1.15rem 0.4rem; margin: 0.4rem auto 0.45rem; max-width: 64em;"}
+
+| **Dataset** | **Diagram baselines** | **Best non-topo.** | [**PALACE**]{style="color:#6c1d1a"} |
+|:---|:---:|:---:|:---:|
+| [**Orbit5k**]{style="color:#6c1d1a"} | PersLay $87.7$ · Persformer $91.2$ | ECS $91.8$ | $\mathbf{91.3}_{\pm 1.0}$ |
+| [**COX2**]{style="color:#6c1d1a"} | PersLay $80.9$ · ECP $80.3$ | RetGK $81.4$ | $\mathbf{81.7}_{\pm 0.9}$ |
+| [**MUTAG**]{style="color:#6c1d1a"} | PersLay $89.8$ · ECP $90.0$ | RetGK $90.3$ | $\mathbf{90.9}_{\pm 1.2}$ |
+| [**NCI1**]{style="color:#6c1d1a"} | PersLay $73.5$ | WKPI $\mathbf{87.5}$ | $71.3_{\pm 0.5}$ |
+
+:::
+
+::: {.transition-line .fragment data-fragment-index="2" .fade-up style="font-size: 1.2rem; margin-top: 0.15rem; max-width: 60em;"}
+*Leads on shape; trails where **atom labels** rule (NCI1) — the honest descriptor-blindness gap.* [[☞]{.manicule}The bridge]{.followup-stamp .tilt-a}
+:::
+
+::: {.notes}
+Headline accuracy. Read the columns: the strongest diagram-based baselines, the best non-topological method, then PALACE. On Orbit5k, PALACE's 91.3% ties Persformer's 91.2 and sits within 0.5 pp of ECS's 91.8 — but PALACE is the only one that also returns a per-prediction certificate. On the chemical graphs COX2 and MUTAG, PALACE is best in the row, edging the strongest diagram and graph-kernel baselines. On NCI1 it trails WKPI's 87.5 — a node-label-aware kernel — by a wide margin: when the class signal lives in atom labels rather than shape, a purely topological descriptor cannot see it. That is the honest boundary of the method, and it is exactly why the guarantee — not just the accuracy — is the point.
+:::
+
+
 ## The bridge: expressiveness *becomes* the guarantee
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
