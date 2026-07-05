@@ -459,96 +459,141 @@ Section III — the construction that earns a lower bound. Mitra and Virk made t
 
 ## The landmark embedding
 
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.12rem;"}
-Make the embedding *explicit*: one coordinate per **landmark**, each a $1$-Lipschitz bump on the birth–death plane.
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
+PALACE's embedding is an adaptive **configuration** $\mathcal{L} = \{(p_k, r_k, w_k)\}_{k=1}^{K}$ — positions, radii, weights — read off the data, not a fixed grid.
 :::
 
-::: {.def-box .fragment data-fragment-index="1" data-title="Landmark coordinates · Φ_R" style="margin: 0.3rem auto 0.3rem; font-size: 0.84em;"}
-At scale $R$: ten landmarks $p$ on the Mitra–Virk lattice $\mathbb{G}_R^{+}$, each with a $1$-Lipschitz hat coordinate $\varphi_{R,p}$ peaking at $p$. A diagram sums:
-$$ \Phi_R(A) \;=\; \Bigl(\textstyle\sum_{a \in A} \varphi_{R,p}(a)\Bigr)_{p}. $$
+::: {.dataset-cards style="margin: 0.3rem auto 0.5rem; gap: 0.6rem;"}
+::: {.dataset-card .fragment data-fragment-index="1" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/construction-1-landmarks.svg)
+
+**ADAPTIVE LANDMARKS**
+:::
+::: {.dataset-card .fragment data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/construction-2-cover.svg)
+
+**NON-UNIFORM COVER**
+:::
+::: {.dataset-card .fragment data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/construction-3-hat.svg)
+
+**HAT COORDINATE**
+:::
+::: {.dataset-card .fragment data-fragment-index="4" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/construction-4-sum.svg)
+
+**SUM · Φ(A)**
+:::
 :::
 
-::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="The moves" style="font-size: 0.75em; padding: 0.35rem 1.2rem 0.25rem; margin: 0.35rem auto 0.2rem;"}
-- **Basis & cover** — lattice $(mR, nR)$ ($m$ odd, $n$ even, $n \geq m{+}3$) plus a diagonal landmark; each landmark's $3R$ square covers every single-point diagram.
-- **Coordinate & embedding** — $\varphi_{R,p}(a)$ is the pyramid's height at $a$; sum over the diagram's points.
-:::
-
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*One scale separates only at order $R$ — so stack scales, and bound from below.* [[☞]{.manicule}The lower bound]{.followup-stamp .tilt-a}
+::: {.transition-line .fragment data-fragment-index="5" .fade-up style="font-size: 1.2rem; margin-top: 0.15rem; max-width: 52em;"}
+*Landmark-specific radii $r_k$; equal weights $w_k = K^{-1/2}$ are optimal. First — where do the landmarks go?* [[☞]{.manicule}Farthest-point sampling]{.followup-stamp .tilt-a}
 :::
 
 ::: {.notes}
-The landmark embedding makes the Mitra–Virk coarse embedding explicit. At a scale $R$, ten landmarks sit on a lattice $\mathbb{G}_R^+$ (parity rule, plus one on the diagonal); each landmark $p$ has a coordinate $\varphi_{R,p}$ — a square-based pyramid of height $3R/2$ peaking at $p$, $1$-Lipschitz and compactly supported. A diagram's coordinate is the sum of pyramid heights over its points; the embedding stacks these across landmarks.
+PALACE makes the embedding explicit and adaptive. A landmark configuration is a finite set of triples $\mathcal{L} = \{(p_k, r_k, w_k)\}$: a position $p_k$ on the birth–death plane, a radius $r_k$, and a weight $w_k$ with $\sum_k w_k^2 = 1$. This generalizes the fixed Mitra–Virk grid — one uniform radius $3R/2$ everywhere — to landmark-specific radii and positions.
 
-A single scale only separates pairs at distance of order $R$ — the separation $R\sqrt2/8$ vanishes as $R\to 0$. So we combine scales $R_k$ with weights $w_k$, and that is where the lower bound comes from.
+Four steps. (1) Adaptive landmarks: $K$ positions placed where the diagrams live. (2) A non-uniform cover: each landmark carries a ball $B(p_k, r_k)$, and the radii vary. (3) The coordinate: $\varphi_{p,r}(x) = \max\{r - d_{\mathcal B}(p, x), 0\}$ — a $1$-Lipschitz hat that peaks at height $r$ at the landmark and vanishes outside its ball. (4) Sum-pool over the diagram's points, weighted: $\Phi_k(A; \mathcal L) = w_k \sum_{a \in A} \varphi_{p_k, r_k}(a)$, a vector in $\mathbb{R}^K$. Equal weights $w_k = K^{-1/2}$ maximize the certificate — the nested-scale weights of the uniform theory do not carry over.
 :::
 
 
-## The lower bound under $\nu$-coherence
+## Placing the landmarks: farthest-point sampling
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-Combine scales $R_k$ with weights $w_k$ ($\sum_k w_k^2 = 1$) — a **scale measure** $\nu$. The lower control is then *explicit and computable*.
+Put the landmarks **where the diagrams live** — greedily, by *farthest-point sampling* on the training diagram points.
 :::
 
-::: {.plate .fragment data-fragment-index="1" style="max-width: 360px;"}
+::: {.plate style="max-width: 600px;"}
+![](assets/fps-animation.svg)
+:::
+
+::: {.dispatches .tight .fragment .nonincremental data-fragment-index="6" data-title="Greedy k-center" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.35rem auto 0.2rem;"}
+- Each new landmark is the point **farthest from those already chosen** — $\;p_{t+1} = \arg\max_{q}\ \min_{k \leq t}\ d_{\mathcal B}(q, p_k)$ — a **$2$-approximation** to the optimal $k$-center covering radius.
+:::
+
+::: {.transition-line .fragment data-fragment-index="7" .fade-up style="font-size: 1.2rem; margin-top: 0.05rem; max-width: 54em;"}
+*Coverage where the data is — and, we will see, for far fewer coordinates.* [[☞]{.manicule}The certificate]{.followup-stamp .tilt-b}
+:::
+
+::: {.notes}
+Farthest-point sampling places the landmark positions greedily: start from one diagram point, and each subsequent landmark is the training-diagram point farthest from all landmarks chosen so far — $p_{t+1} = \arg\max_q \min_{k\le t} d_{\mathcal B}(q, p_k)$. This is the classic greedy $k$-center algorithm, with a guarantee: the resulting covering radius is within a factor $2$ of the optimal $K$-landmark covering radius. The animation shows the covering radius shrinking as landmarks are added — and, crucially, landmarks land where the diagrams actually are, so no coordinate is wasted on empty regions of the plane.
+:::
+
+
+## The certificate under $\nu$-coherence
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
+The cover certifies expressiveness *directly*: any two diagrams that are $\tau$-**separated** stay at least $\rho^{-}$ apart in the embedding — no matching, no training.
+:::
+
+::: {.plate .fragment data-fragment-index="1" style="max-width: 372px;"}
 
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" style="max-height: 196px;" font-family="EB Garamond, Georgia, serif">
-<line x1="38" y1="125" x2="178" y2="125" stroke="#2b211a" stroke-width="0.8"/>
-<line x1="38" y1="125" x2="38" y2="20" stroke="#2b211a" stroke-width="0.8"/>
-<path d="M 38 125 L 175 18 L 175 32 L 50 125 Z" fill="#6c1d1a" fill-opacity="0.10" stroke="none"/>
-<path d="M 38 125 L 175 18" stroke="#6c1d1a" stroke-width="1.6" fill="none"/>
-<path d="M 38 125 L 50 125 L 175 32" stroke="#2b211a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
-<line x1="50" y1="123" x2="50" y2="128" stroke="#2b211a" stroke-width="0.6"/>
-<text x="50" y="138" fill="#57473a" font-style="italic" font-size="9" text-anchor="middle">R<tspan baseline-shift="sub" font-size="0.65em">1</tspan></text>
-<text x="172" y="11" fill="#6c1d1a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
-<text x="172" y="56" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> : slope λ(ν)</text>
-<text x="42" y="29" fill="#57473a" font-style="italic" font-size="9.5">‖Φ(A)−Φ(B)‖</text>
-<text x="176" y="138" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="end">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan>(A,B)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 148" style="max-height: 196px;" font-family="EB Garamond, Georgia, serif">
+<!-- axes -->
+<line x1="40" y1="125" x2="184" y2="125" stroke="#2b211a" stroke-width="0.8"/>
+<line x1="40" y1="125" x2="40" y2="18" stroke="#2b211a" stroke-width="0.8"/>
+<!-- stability ceiling rho+ (faint) -->
+<line x1="40" y1="125" x2="178" y2="30" stroke="#2b211a" stroke-width="1.0" opacity="0.45"/>
+<text x="176" y="26" fill="#2b211a" font-style="italic" font-size="11" text-anchor="end" opacity="0.6">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<!-- guaranteed region: d >= tau AND ||dPhi|| >= rho- -->
+<rect x="86" y="30" width="98" height="61" fill="#6c1d1a" fill-opacity="0.09" stroke="none"/>
+<!-- tau vertical -->
+<line x1="86" y1="125" x2="86" y2="30" stroke="#57473a" stroke-width="0.7" stroke-dasharray="3 2"/>
+<line x1="86" y1="123" x2="86" y2="128" stroke="#2b211a" stroke-width="0.7"/>
+<text x="86" y="138" fill="#57473a" font-style="italic" font-size="10" text-anchor="middle">τ</text>
+<!-- rho- constant FLOOR for d >= tau -->
+<line x1="86" y1="91" x2="184" y2="91" stroke="#6c1d1a" stroke-width="2.0"/>
+<text x="182" y="87" fill="#6c1d1a" font-style="italic" font-size="11" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan></text>
+<line x1="38" y1="91" x2="42" y2="91" stroke="#6c1d1a" stroke-width="0.8"/>
+<text x="35" y="94" fill="#6c1d1a" font-style="italic" font-size="8" text-anchor="end">τ/4√K</text>
+<!-- embedded pairs sit above the floor for d >= tau -->
+<g fill="#6c1d1a" stroke="none"><circle cx="108" cy="74" r="2.1"/><circle cx="130" cy="60" r="2.1"/><circle cx="150" cy="66" r="2.1"/><circle cx="168" cy="48" r="2.1"/></g>
+<text x="44" y="27" fill="#57473a" font-style="italic" font-size="9.5">‖Φ(A)−Φ(B)‖</text>
+<text x="182" y="138" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="end">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan>(A,B)</text>
 </svg>
 ```
 
 :::
 
-::: {.def-box .fragment data-fragment-index="2" data-title="Lower bound · Mitra–Virk, Thm 5.1" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;"}
-For $d_{\mathcal{B}}(A,B) \geq R_1$, under $\nu$-coherence,
-$$ \rho_-(t;\nu) = \lambda(\nu)\,(t - R_1), \qquad \lambda(\nu) = \frac{1}{3\cdot 2^{\,n+3}}\ \min_{R_i > R_1}\ \frac{\sqrt{\nu\bigl([0,R_i)\bigr)}}{\,R_i - R_1\,}. $$
+::: {.def-box .fragment data-fragment-index="2" data-title="Non-uniform distortion certificate" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;"}
+For a $\tau$-admissible $\mathcal{L}$ (Lebesgue number $\lambda_0 \geq \tau/4$) and a $\nu$-**coherent** pair with $d_{\mathcal{B}}(A,B) \geq \tau$,
+$$ \bigl\| \Phi(A;\mathcal{L}) - \Phi(B;\mathcal{L}) \bigr\| \;\geq\; \rho_-(\tau;\mathcal{L}) \;=\; \tfrac{1}{4}\,\tau\, w_{\min} \;\xrightarrow{\;w_k = K^{-1/2}\;}\; \frac{\tau}{4\sqrt{K}}. $$
 :::
 
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*$\lambda(\nu) > 0$ is the **usable** lower bound — and the certificate-maximizing weights are simply $w_k = K^{-1/2}$.* [[☞]{.manicule}Adapt the landmarks]{.followup-stamp .tilt-b}
+::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.18rem; margin-top: 0.1rem; max-width: 56em;"}
+*A constant floor $\rho^{-} > 0$ — from the cover alone, no grid, no scale measure.* [[☞]{.manicule}The budget]{.followup-stamp .tilt-b}
 :::
 
 ::: {.notes}
-The lower bound. Combine scales $R_k$ with weights $w_k$, $\sum_k w_k^2 = 1$; this is a scale measure $\nu$ with $\nu(\{R_k\}) = w_k^2 R_k^2$. The picture is the band: the upper control $\rho^+$ is linear (stability); the lower control $\rho^-$ is flat up to $R_1$, then linear with slope $\lambda(\nu)$.
+The certificate. This is PALACE's own non-uniform distortion bound — not the affine Paper-I / Mitra–Virk form. The configuration is $\tau$-admissible when its Lebesgue number $\lambda_0(\mathcal{L}) = \inf_x \max_k \varphi_{p_k,r_k}(x)$ is at least $\tau/4$: every diagram point falls under some landmark's hat by a margin. $\nu$-coherence is now matching-free — a $\tau$-separated cross-class pair is coherent if *some* active landmark's coordinate actually separates $A$ from $B$ by $w_{k}\,\tau/4$.
 
-The slope is closed-form (Mitra–Virk, Theorem 5.1): $\lambda(\nu) = \frac{1}{3\cdot 2^{n+3}} \min_{R_i > R_1} \sqrt{\nu([0,R_i))}/(R_i - R_1)$, a nested minimum over the active scales. It is strictly positive — a usable lower bound, the expressiveness certificate. PALACE's certificate-maximizing weights are closed-form and simple: equal weights $w_k = K^{-1/2}$. $\nu$-coherence is the cross-diagram condition — the scales separate consistently across the diagrams — under which the certificate holds.
+Under those two conditions, Theorem (non-uniform certificate): $\|\Phi(A) - \Phi(B)\| \geq \rho_-(\tau;\mathcal{L}) = \tfrac14 \tau\, w_{\min}^{\geq}$, the minimum weight over active landmarks. It is a *constant floor* in $\tau$, not affine in $t$. With the optimal equal weights $w_k = K^{-1/2}$ it becomes $\tau/(4\sqrt{K})$ — strictly positive, computed from the cover alone, with no held-out data. That is the expressiveness guarantee, and it is what lets the classifier certify separation.
 :::
 
 
-## PALACE: put the landmarks where the data is
+## The budget: fewer coordinates, same guarantee
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-A uniform lattice spends coordinates on **empty space**. PALACE places them **adaptively** — on the data.
+Adaptive placement is not just tidy — it is a **theorem**. Concentrating the landmarks on the data cuts the coordinate budget while holding the *same* certificate $\rho^{-}$.
 :::
 
-::: {.dispatches .fragment .nonincremental data-fragment-index="1" data-title="Adaptive landmarks" style="font-size: 0.79em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.6rem auto 0.35rem;"}
-- **FPS placement** — *farthest-point sampling* on the training diagram points picks $K$ landmarks that **$2$-approximate the optimal $k$-center radius** — coverage where the diagrams actually live.
-- **Adaptive scale $\tau^{\ast}$** — the crossing of within- vs between-class bottleneck distances (median half-persistence as a proxy).
+::: {.def-box .fragment data-fragment-index="1" data-title="Budget reduction · Theorem" style="margin: 0.3rem auto 0.2rem; font-size: 0.8em; padding: 0.45rem 1.4rem 0.35rem;"}
+Covering extent $L$ at scale $\tau$ needs $\sim (L/\tau)^2$ landmarks; concentrated in diameter $D \leq L$, FPS needs only $\frac{K_{\text{adapt}}}{K_{\text{unif}}} \leq \frac{(4D/\tau)^2}{4\,(L/\tau)^2} = 4\bigl(\tfrac{D}{L}\bigr)^{2}$ — the *same* floor $\rho^{-} = \tau/(4\sqrt{K})$, far fewer coordinates.
 :::
 
-::: {.def-box .fragment data-fragment-index="2" data-title="Budget reduction · Theorem" style="margin: 0.5rem auto 0.35rem; font-size: 0.83em;"}
-Landmarks grow like $(\text{frame}/\text{scale})^2$. Concentrate the frame from $L$ to the data diameter $D$ and the budget falls by $(D/L)^2$ — the same $\lambda(\nu)$ for far fewer coordinates. *At $8\times$ domain inflation, adaptive holds $94\%$ while the uniform grid collapses to chance.*
+::: {.plate .fragment data-fragment-index="2" style="max-width: 288px;"}
+![](assets/domain-inflation.svg)
 :::
 
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*Adaptivity keeps the lower bound, and spends the coordinates where they separate.* [[☞]{.manicule}The H₀ surprise]{.followup-stamp .tilt-c}
+::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.16rem; margin-top: 0.05rem; max-width: 58em;"}
+*Inflate the domain $8\times$: adaptive holds $94\%$, the uniform grid collapses to chance.* [[☞]{.manicule}The H₀ surprise]{.followup-stamp .tilt-c}
 :::
 
 ::: {.notes}
-PALACE — Persistence Adaptive-Landmark Analytic Classification Engine — makes the placement adaptive. The uniform Mitra–Virk lattice is wasteful: most landmarks sit where no diagram has points. First, farthest-point sampling greedily picks $K$ landmarks on the union of training diagram points, $2$-approximating the optimal $k$-center radius, so the landmarks cover where the data lives. Second, an adaptive scale center $\tau^\ast$ — the crossing of within-class and between-class bottleneck distance distributions, with median half-persistence as a robust fallback.
+The budget reduction is a theorem (the $(D/L)^2$ comparison). Covering a domain of extent $L$ at admissibility scale $\tau$ needs on the order of $(L/\tau)^2$ landmarks. If the training diagrams concentrate in a region of diameter $D \le L$, FPS places only $K_{\text{adapt}} \lesssim (4D/\tau)^2$ landmarks, so the budget ratio is at most $4(D/L)^2$ — and the certificate is unchanged, still $\rho^- = \tau/(4\sqrt K)$, because the floor depends on $\tau$ and the weights, not on how wide the empty domain is.
 
-The budget reduction is a theorem. The landmarks needed to cover a frame of extent $L$ at scale $R$ grow like $(L/R)^2$; if the diagrams concentrate in a region of diameter $D \ll L$, adaptive placement covers only $D$, so the coordinate budget falls by $(D/L)^2$ while keeping the same lower-bound slope $\lambda(\nu)$. Empirically, at $8\times$ domain inflation adaptive placement holds $94\%$ while the uniform grid collapses to chance — adaptivity buys the expressiveness for far fewer coordinates.
+The picture is the domain-inflation experiment. As an outlier pushes the domain diameter $L$ out to $8\times$ the data diameter $D$ (so $(D/L)^2 \approx 1/64$), the uniform grid's accuracy falls from $95\%$ to exactly chance — $25\%$ on four classes — because its coordinates are spent tiling empty space. Adaptive placement is exactly invariant at $94\%$: the landmarks follow the data, so nothing is wasted. Same guarantee, a fraction of the coordinates.
 :::
 
 
