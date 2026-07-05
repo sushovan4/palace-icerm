@@ -51,23 +51,24 @@ Same or different, and how much. This is the workshop's organizing pair of quest
 
 ## Two lenses on one question
 
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.15rem;"}
 **Rigidity theory** and **geometric data science** chase the same prize: invariants that *tell structures apart* and *vary continuously*.
 :::
 
-::: {.dispatches .fragment data-title="Why a topological descriptor" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.35rem;"}
-- **Coordinate-free** — invariant to rigid motion and relabeling, by construction.
-- **Multi-scale** — persistence reads shape across *all* distance scales at once.
-- **Stable** — a small perturbation of the data moves the descriptor only a little.
+::: {.dispatches .fragment data-title="Why a topological descriptor" style="font-size: 0.8em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.35rem auto 0.2rem;"}
+- **Coordinate-free** (invariant to rigid motion & relabeling), **multi-scale** (all distance scales at once), and **stable** (small input change ⇒ small output).
 :::
 
-::: {.dispatches .fragment data-title="The rigidity parallel" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.55rem auto 0.35rem;"}
-- A bar-joint framework is *rigid* when its edge lengths pin the shape up to rigid motion — a **completeness** question: do the invariants determine the structure?
-- The descriptor question is the same in spirit: does $\Phi$ separate what is genuinely distinct? That is **expressiveness**.
+::: {.fragment style="margin: 0.3rem auto 0.05rem; width: 46%;"}
+![](assets/rigidity-bridge.svg)
 :::
 
-::: {.transition-line .fragment .fade-up}
-*Topology hands us invariance and stability for free. Expressiveness is the part we must earn.* [The four tests →]{.followup-stamp .tilt-b}
+::: {.dispatches .fragment data-title="The rigidity parallel" style="font-size: 0.78em; padding: 0.3rem 1.3rem 0.25rem; margin: 0.15rem auto 0.15rem;"}
+- A framework is **rigid** ⟺ its edge lengths determine the shape. A descriptor is **expressive** ⟺ $\Phi$ separates what is genuinely distinct — the same *completeness* question.
+:::
+
+::: {.transition-line .fragment .fade-up style="font-size: 1.2rem; margin-top: 0.03rem; max-width: 52em;"}
+*Invariance and stability come free — **expressiveness** must be earned.* [The four tests →]{.followup-stamp .tilt-b}
 :::
 
 ::: {.notes}
