@@ -1,64 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet">
-  <!--
-    BROADSHEET SECTION-DIVIDER PLATE — copy this file once per section
-    (e.g., motivation-plate.svg, theory-plate.svg). Replace masthead
-    title, italic deck, art content, and bottom caption stripe. Keep:
-      * inner frame rule (line 7)
-      * 4 corner fleurons (SVG paths, font-independent — never use Unicode ❦)
-      * horizontal hairline under the deck
-      * Alegreya SC + EB Garamond font stacks
-      * palette: oxblood #6c1d1a, ink #2b211a, sepia #57473a, parchment #c8b894
-  -->
-
-  <!-- inner frame rule -->
-  <rect x="36" y="36" width="648" height="328" fill="none" stroke="#c8b894" stroke-width="0.6"/>
-
-  <!-- title masthead — REPLACE -->
-  <text x="360" y="68" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="500" font-size="16" letter-spacing="4" text-anchor="middle">SECTION TITLE</text>
-
-  <!-- italic deck — REPLACE -->
-  <text x="360" y="92" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="13" text-anchor="middle">— one-line italic deck under the title —</text>
-
-  <!-- horizontal hairline -->
-  <line x1="120" y1="104" x2="600" y2="104" stroke="#c8b894" stroke-width="0.5"/>
-
-  <!-- ===========================================================
-       ART CONTENT GOES HERE — fill the region roughly y∈[110, 320]
-       Use the palette + line weights consistent with the frame.
-       =========================================================== -->
-
-  <!-- corner fleurons — house 4-petal florettes (font-independent SVG paths) -->
-  <g fill="#c8b894" stroke="none">
-    <g transform="translate(52, 52) scale(0.9)">
-      <path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/>
-      <path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
-      <path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/>
-      <path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
-      <circle cx="0" cy="0" r="2.0"/>
-    </g>
-    <g transform="translate(668, 52) scale(0.9)">
-      <path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/>
-      <path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
-      <path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/>
-      <path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
-      <circle cx="0" cy="0" r="2.0"/>
-    </g>
-    <g transform="translate(52, 348) scale(0.9)">
-      <path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/>
-      <path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
-      <path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/>
-      <path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
-      <circle cx="0" cy="0" r="2.0"/>
-    </g>
-    <g transform="translate(668, 348) scale(0.9)">
-      <path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/>
-      <path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
-      <path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/>
-      <path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
-      <circle cx="0" cy="0" r="2.0"/>
-    </g>
-  </g>
-
-  <!-- caption stripe at bottom — REPLACE -->
-  <text x="360" y="356" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="11" letter-spacing="3" text-anchor="middle">— SHORT CAPS-LOCK CAPTION —</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet"><rect x="36" y="36" width="648" height="328" fill="none" stroke="#c8b894" stroke-width="0.6"/><text x="360" y="68" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="500" font-size="16" letter-spacing="4" text-anchor="middle">DIAGRAMS INTO HILBERT SPACE</text><text x="360" y="92" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="13" text-anchor="middle">— a coarse embedding of (&#119967;, d<tspan font-size="0.68em" dy="2.5">&#8492;</tspan><tspan dy="-2.5">)</tspan>, honest on both sides —</text><line x1="120" y1="104" x2="600" y2="104" stroke="#c8b894" stroke-width="0.5"/><g stroke="#2b211a" stroke-width="1.0" fill="none"><line x1="120" y1="300" x2="272" y2="300"/><line x1="120" y1="300" x2="120" y2="150"/><path d="M 266 296 L 272 300 L 266 304"/><path d="M 116 156 L 120 150 L 124 156"/></g><line x1="120" y1="300" x2="270" y2="150" stroke="#2b211a" stroke-width="0.7" stroke-dasharray="5 3" opacity="0.7"/><g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="15" opacity="0.8"><text x="278" y="305">b</text><text x="112" y="148" text-anchor="end">d</text></g><g fill="#6c1d1a" stroke="none"><circle cx="150" cy="232" r="4.2"/><circle cx="174" cy="200" r="4.2"/><circle cx="205" cy="244" r="4.2"/><circle cx="232" cy="214" r="4.2"/></g><text x="196" y="330" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10.5" letter-spacing="1.6" text-anchor="middle">(&#119967;, d<tspan font-size="0.68em" dy="2.5">&#8492;</tspan><tspan dy="-2.5">)</tspan></text><g stroke="#6c1d1a" stroke-width="1.8" fill="none"><line x1="298" y1="228" x2="384" y2="228"/><path d="M 376 223 L 386 228 L 376 233 Z" fill="#6c1d1a"/></g><text x="341" y="216" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="19" text-anchor="middle">&#934;</text><ellipse cx="530" cy="230" rx="112" ry="78" fill="#6c1d1a" fill-opacity="0.05" stroke="#2b211a" stroke-width="0.9"/><text x="452" y="180" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="22" opacity="0.85">&#8459;</text><line x1="500" y1="255" x2="575" y2="210" stroke="#6c1d1a" stroke-width="1.4"/><g fill="#6c1d1a" stroke="#f5efde" stroke-width="0.8"><circle cx="500" cy="255" r="4.4"/><circle cx="575" cy="210" r="4.4"/></g><text x="494" y="271" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12">&#934;(x)</text><text x="581" y="206" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12">&#934;(y)</text><g fill="#c8b894" stroke="none"><g transform="translate(52, 52) scale(0.9)">
+<path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/><path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
+<path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/><path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
+<circle cx="0" cy="0" r="2.0"/></g><g transform="translate(668, 52) scale(0.9)">
+<path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/><path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
+<path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/><path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
+<circle cx="0" cy="0" r="2.0"/></g><g transform="translate(52, 348) scale(0.9)">
+<path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/><path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
+<path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/><path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
+<circle cx="0" cy="0" r="2.0"/></g><g transform="translate(668, 348) scale(0.9)">
+<path d="M 0 -8 Q 5 -3 0 0 Q -5 -3 0 -8 Z"/><path d="M 0 8  Q 5 3  0 0 Q -5 3  0 8  Z"/>
+<path d="M -8 0 Q -3 -5 0 0 Q -3 5 -8 0 Z"/><path d="M 8 0  Q 3 -5  0 0 Q 3 5  8 0  Z"/>
+<circle cx="0" cy="0" r="2.0"/></g></g><text x="360" y="356" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="11" letter-spacing="2.4" text-anchor="middle">&#961;&#8315; &#8804; &#8214;&#934;(x)&#8722;&#934;(y)&#8214; &#8804; &#961;&#8314;   &#183;   &#961;&#8315; IS EXPRESSIVENESS</text></svg>
