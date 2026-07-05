@@ -337,8 +337,8 @@ $$ \rho_-\bigl(d(x, y)\bigr) \;\leq\; \bigl\| \Phi(x) - \Phi(y) \bigr\|_{\mathca
 
 :::
 
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*$\rho^{-}$ blocks the false negatives — distinct molecules collapsing together.* **Mitra–Virk:** *exists* '21, *explicit* '24. [[☞]{.manicule}What others miss]{.followup-stamp .tilt-c}
+::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.16rem; margin-top: 0.1rem; max-width: 60em;"}
+*$\rho^{-}$ blocks the false negatives — distinct molecules collapsing together.* The coarse embedding is **Mitra–Virk** (*uniform*; *exists* '21, *explicit* '24); **PALACE** rests on a *non-uniform cover* theory, developed independently. [[☞]{.manicule}What others miss]{.followup-stamp .tilt-c}
 :::
 
 ::: {.notes}
