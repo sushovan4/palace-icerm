@@ -49,6 +49,47 @@ Same or different, and how much. This is the workshop's organizing pair of quest
 :::
 
 
+## The task: classification, at scale
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.4rem;"}
+"Same or different" *is* a classification problem — given a labeled corpus of **point clouds** or **molecular graphs**, predict the class of a new instance, telling genuinely different shapes apart.
+:::
+
+::: {.dataset-cards}
+::: {.dataset-card .fragment data-fragment-index="1"}
+![](assets/dataset-orbit5k.svg)
+
+**ORBIT5K**
+
+`‹5 000›` point clouds · five orbit-dynamics classes. *Canonical TDA point-cloud benchmark.*
+:::
+
+::: {.dataset-card .fragment data-fragment-index="2"}
+![](assets/dataset-mutag.svg)
+
+**MUTAG**
+
+`‹188›` molecular graphs · *mutagenic* vs. *non-mutagenic*. *Small, binary, clean.*
+:::
+
+::: {.dataset-card .fragment data-fragment-index="3"}
+![](assets/dataset-nci1.svg)
+
+**NCI1**
+
+`‹4 110›` compounds · active vs. inactive in a cancer-cell screen. *Node-label-dominated.*
+:::
+:::
+
+::: {.transition-line .fragment .fade-up data-fragment-index="4" style="font-size: 1.28rem; margin-top: 0.35rem; max-width: 52em;"}
+*Two disciplines have circled this exact problem.* [Two lenses →]{.followup-stamp .tilt-d}
+:::
+
+::: {.notes}
+The task, made concrete. "Same or different" is not a metaphor — it is the classification problem, and PALACE is a classifier. Three benchmarks anchor it: ORBIT5K, the canonical TDA point-cloud benchmark — 5 000 clouds in five orbit-dynamics classes; and two chemical graph datasets close to this workshop's applications — MUTAG (mutagenic vs. not) and NCI1 (active vs. inactive in a cancer-cell-line screen). Point clouds and molecules, and in every case the job is to tell genuinely different shapes apart while ignoring rigid motion and labeling. Keep these in mind — the H₀ result at the end is on exactly this kind of point-cloud task.
+:::
+
+
 ## Two lenses on one question
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.15rem;"}
