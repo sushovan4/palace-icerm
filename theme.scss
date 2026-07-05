@@ -1413,6 +1413,12 @@ html body div.reveal div.slides section.section-divider > h2 {
 .reveal .dispatches ol > li:last-child {
   border-bottom: none;
 }
+// Compact variant — denser rows for content-heavy dispatch boxes.
+.reveal .dispatches.tight ul > li,
+.reveal .dispatches.tight ol > li {
+  padding: 0.16rem 0;
+  line-height: 1.32;
+}
 .reveal .dispatches .dateline,
 .reveal .dispatches strong:first-child {
   font-family: var(--smallcaps);

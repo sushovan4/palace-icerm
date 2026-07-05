@@ -86,14 +86,18 @@ The rigidity parallel is worth dwelling on: a bar-joint framework is rigid exact
 A feature map $\Phi : \mathcal{D} \to \mathbb{R}^{\ell}$ turns a shape summary into a vector a classifier can use. Four tests decide whether it is *honest*.
 :::
 
-::: {.dispatches .fragment data-title="The band" style="font-size: 0.8em; padding: 0.55rem 1.3rem 0.4rem; margin: 0.8rem auto 0.4rem;"}
+::: {.dispatches .tight .fragment data-title="The band" style="font-size: 0.8em; padding: 0.35rem 1.3rem 0.3rem; margin: 0.5rem auto 0.3rem;"}
 - **Invariance** — $\Phi(X) = \Phi(g \cdot X)$ for every symmetry $g$ (relabeling; rigid motion).
-- **Stability** — $\|\Phi(X) - \Phi(X')\| \leq \rho^{+}\, d(X, X')$: close inputs ⇒ close outputs.
-- **Discriminability** — $\|\Phi(X) - \Phi(X')\| \geq \rho^{-}\, d(X, X')$: distant inputs ⇒ distant outputs.
+- **Stability** *(the ceiling)* — $\|\Delta\Phi\| \leq \rho^{+}\, d$.
+- **Discriminability** *(the floor)* — $\|\Delta\Phi\| \geq \rho^{-}\, d$.
 - **Sample-efficient** — informative even when training labels are scarce.
 :::
 
-::: {.transition-line .fragment .fade-up}
+::: {.fragment style="margin: 0.3rem auto 0.05rem; width: 52%;"}
+![](assets/honesty-band.svg)
+:::
+
+::: {.transition-line .fragment .fade-up style="font-size: 1.22rem; margin-top: 0.05rem; max-width: 52em;"}
 *Stability is the easy half. The load-bearing half is $\rho^{-}$ — **expressiveness**.* [Persistence, first →]{.followup-stamp .tilt-c}
 :::
 
