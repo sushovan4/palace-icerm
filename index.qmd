@@ -31,12 +31,16 @@ The workshop asks two things: when are two coordinate-given structures the *same
 For molecules and materials, the descriptors that earn their place tell apart shapes that genuinely differ — **isomers, conformers, polymorphs, fold states** — while ignoring what should not matter: **rigid motion** and **atom labeling**.
 :::
 
-::: {.dispatches .fragment data-title="The workshop's two questions" style="font-size: 0.82em; padding: 0.6rem 1.3rem 0.45rem; margin: 0.8rem auto 0.4rem;"}
+::: {.fragment style="margin: 0.15rem auto 0; width: 49%;"}
+![](assets/same-or-different.svg)
+:::
+
+::: {.dispatches .fragment data-title="The workshop's two questions" style="font-size: 0.8em; padding: 0.4rem 1.3rem 0.3rem; margin: 0.35rem auto 0.25rem;"}
 - **Same or different?** — when are two coordinate-given structures the *same* shape, up to the symmetries we choose to ignore?
 - **How much different?** — a *distance* on shape that stays stable under perturbation of the coordinates.
 :::
 
-::: {.transition-line .fragment .fade-up}
+::: {.transition-line .fragment .fade-up style="font-size: 1.35rem; margin-top: 0.1rem;"}
 *A good descriptor must answer **both** — and answer them faithfully.* [To follow →]{.followup-stamp .tilt-a}
 :::
 
