@@ -453,7 +453,7 @@ The plate is the failure mode the audience can verify: two structurally distinct
 :::
 
 ::: {.notes}
-Section III — the construction that earns a lower bound. Mitra and Virk made the coarse embedding explicit through landmark coordinates; PALACE makes the landmarks adaptive. We state the structural lower bound $\rho^-(t;\nu)=\lambda(\nu)(t-R_1)$ with its closed-form slope, and the budget that adaptivity buys when diagrams concentrate.
+Section III — the construction that earns a lower bound. Mitra and Virk made the coarse embedding explicit through a uniform grid; PALACE makes the landmarks adaptive, with its own non-uniform cover theory. We state PALACE's structural lower bound — the constant floor $\rho^-(\tau;\mathcal L)=\tfrac14\tau\,w_{\min}=\tau/(4\sqrt K)$ under $\tau$-admissibility and $\nu$-coherence — and the $(D/L)^2$ budget that adaptivity buys when diagrams concentrate.
 :::
 
 
@@ -796,28 +796,51 @@ Headline accuracy. Read the columns: the strongest diagram-based baselines, the 
 :::
 
 
-## The bridge: expressiveness *becomes* the guarantee
+## The engine: closed-form, no cross-validation
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-The same slope $\lambda(\nu)$ that lower-bounds distortion becomes the **class margin** — and the margin is the only knob the statistics turn on.
+Every knob is read off the training diagrams in **closed form** — *including which filtration to use*. No held-out split, anywhere.
 :::
 
-::: {.dispatches .no-bullets .fragment data-fragment-index="1" data-title="Pointers — developed in the paper" style="font-size: 0.79em; padding: 0.55rem 1.3rem 0.45rem; margin: 0.7rem auto 0.4rem;"}
-- **Kernel-RKHS rate** — the additive **landmark kernel** lifts $\Phi$ into an RKHS; the excess-risk rate is $O\!\bigl((k{-}1)\sqrt{K}/(\gamma\sqrt{m_{\min}})\bigr)$ — the $1/\sqrt{m}$ rate in the margin $\gamma$.
-- **Minimax — matched** — a **Fano-packing** lower bound closes the polynomial gap PLACE left open: the rate is tight.
-- **Agreement diagnostic** — $r_m < \widehat{\Delta}/4$ at *training* time, no held-out split; it attests **agreement** of the empirical and population nearest-centroid rules on the coverage event — *not* per-prediction correctness (fires on 3 of 11 benchmarks).
+::: {.dispatches .tight .fragment data-fragment-index="1" data-title="The closed-form choices" style="font-size: 0.79em; padding: 0.45rem 1.3rem 0.35rem; margin: 0.55rem auto 0.35rem;"}
+- **Filtration $f^{\ast}$** — pick the descriptor maximizing the kernel–Mahalanobis margin $\widehat{\rho}_{\mathrm{Mah}}$ (surrogate $\widehat{\gamma}/\sqrt{K}$, $\widehat{\gamma} = \tfrac12\min_{c\neq c'}\lVert\widehat{\mu}_c - \widehat{\mu}_{c'}\rVert$) over a candidate pool — **no cross-validation**.
+- **Scale $\tau$** — mean half-persistence of the strongest $H_1$ feature.  **Radii** $r_k = \alpha\,d_{\mathrm{NN}}(p_k)$, clipped to $[\tau/2,\,4\tau]$.
+- **Weights** $w_k = K^{-1/2}$ (certificate-optimal) · **Landmarks** by farthest-point sampling.
 :::
 
-::: {.transition-line .fragment data-fragment-index="2" .fade-up}
-*Expressiveness is not a side condition — it is the quantity the statistics run on.* [[☞]{.manicule}What's left]{.followup-stamp .tilt-d}
+::: {.transition-line .fragment data-fragment-index="2" .fade-up style="font-size: 1.2rem; margin-top: 0.1rem; max-width: 56em;"}
+*Selection without a held-out split — the margin is **estimated**, not tuned.* [[☞]{.manicule}The bound]{.followup-stamp .tilt-d}
 :::
 
 ::: {.notes}
-The bridge. This is the one-slide pointer to everything I am *not* developing today. The expressiveness constant reappears downstream as the classification margin — the geometric separation between classes, in the RKHS the additive landmark kernel builds.
+The engine. Everything in the PALACE pipeline is closed-form and read from the training diagrams — there is no cross-validation loop anywhere, including the choice of filtration. The filtration $f^\ast$ is chosen from a candidate pool by maximizing a closed-form kernel–Mahalanobis margin $\widehat\rho_{\mathrm{Mah}}$ (or its scalar surrogate $\widehat\gamma/\sqrt K$, where $\widehat\gamma$ is the empirical centroid margin — half the minimum distance between class centroids in the landmark-kernel RKHS). The scale $\tau$ is the mean half-persistence of the strongest $H_1$ feature; the radii are nearest-neighbor scaled and clipped; the weights are the certificate-optimal $K^{-1/2}$; the landmarks come from farthest-point sampling. The point for a statistics-minded audience: the margin $\gamma$ that will control the risk bound is *estimated* from data, not tuned on a held-out split — $\widehat\gamma$ is consistent, $|\widehat\gamma-\gamma| = O_P(\sqrt{K/m_{\min}})$.
+:::
 
-Three consequences, all in the paper. One, a kernel-RKHS excess-risk rate $O((k-1)\sqrt K/(\gamma\sqrt{m_{\min}}))$ — the standard $1/\sqrt m$ rate governed by the margin $\gamma$. Two, a matching Fano-packing lower bound that closes the polynomial gap PLACE left open, so the rate is tight. Three, a training-time *agreement diagnostic* $r_m < \widehat\Delta/4$: computed with no held-out split, it attests agreement between the empirical and population nearest-centroid rules on the coverage event — not per-prediction correctness — and fires on 3 of 11 chemical-graph benchmarks.
 
-The message for this room: expressiveness — the lower bound — is not a technical nicety. It is literally the quantity the statistics are written in.
+## The generalization bound
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
+The expressiveness floor $\rho^{-}$ lower-bounds the class **margin** $\gamma$ — and $\gamma$ is the only quantity the statistics turn on.
+:::
+
+::: {.def-box .fragment data-fragment-index="1" data-title="Excess-risk bound · RKHS" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;"}
+The additive **landmark kernel** lifts $\Phi$ into an RKHS; with $k$ classes, $K$ landmarks, and margin $\gamma$,
+$$ \mathcal{R}(\hat{f}) \;\leq\; \widehat{\mathcal{R}}_{\rho}(\hat{f}) \;+\; \frac{4(k-1)\sqrt{K}}{\gamma\,\sqrt{m_{\min}}} \;+\; O\!\Bigl(\sqrt{\tfrac{\log(k/\delta)}{m_{\min}}}\Bigr). $$
+:::
+
+::: {.dispatches .tight .fragment data-fragment-index="2" data-title="Matched · and certified" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.3rem auto 0.3rem;"}
+- **Minimax — matched** — a **Fano-packing** lower bound $\gtrsim \sqrt{K}/(\gamma\sqrt{m})$ meets the rate, closing the polynomial gap PLACE left open.
+- **Certified prediction** *(pointer)* — nearest-centroid with a *training-time* agreement diagnostic $r_m < \widehat{\Delta}/4$: attests empirical–population **agreement**, not per-prediction correctness (fires 3/11).
+:::
+
+::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.2rem; margin-top: 0.1rem; max-width: 58em;"}
+*Expressiveness is not a side condition — it is the quantity the statistics run on.* [[☞]{.manicule}What's left]{.followup-stamp .tilt-c}
+:::
+
+::: {.notes}
+The generalization bound. The bridge from the geometry to the statistics is the margin. PALACE's expressiveness floor $\rho^-(\tau;\mathcal L) = \tau/(4\sqrt K)$ lower-bounds the class margin $\gamma$ (up to the empirical centroid dispersion): the more expressive the embedding, the wider the margin.
+
+The additive landmark kernel lifts $\Phi$ into an RKHS with $\sup_A\lVert\Phi\rVert = \sqrt K$; the excess-risk bound is $\mathcal R(\hat f) \le \widehat{\mathcal R}_\rho(\hat f) + 4(k-1)\sqrt K/(\gamma\sqrt{m_{\min}}) + O(\sqrt{\log(k/\delta)/m_{\min}})$ — the standard $1/\sqrt m$ rate, governed by the margin. A matching Fano-packing lower bound of order $\sqrt K/(\gamma\sqrt m)$ meets it, closing the polynomial gap Paper I left open (the lower-bound proof is flagged provisional in the manuscript). And the per-prediction side is a certified nearest-centroid classifier: a training-time agreement diagnostic $r_m < \widehat\Delta/4$, computed with no held-out split, attests agreement of the empirical and population nearest-centroid rules — not per-prediction correctness — and fires on 3 of 11 benchmarks. The message for this room: expressiveness is not a technical nicety; it is literally the quantity the statistics are written in.
 :::
 
 
