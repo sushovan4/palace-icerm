@@ -19,9 +19,7 @@ footer: "PALACE  ·  S. Majhi  ·  ICERM · Rigidity meets Geometric Data Scienc
 :::
 
 ::: {.notes}
-Section I — the question.
-
-The workshop asks two things: when are two coordinate-given structures the *same* shape, and *how much* do they differ? For molecules and materials, a useful descriptor must separate shapes that genuinely differ — isomers, conformers, polymorphs, fold states — while ignoring rigid motion and atom labeling. Topological descriptors are coordinate-free and stable, which is why they are appealing; but stability alone is blind to the fine geometric variation that distinguishes these objects. The load-bearing property is *expressiveness* — a usable lower bound on distortion.
+So — Section One: the expressiveness question. This whole workshop turns on two questions. When are two structures the same shape? And when they differ, how much? For molecules and materials — isomers, conformers, polymorphs, fold states — a useful descriptor has to separate the shapes that genuinely differ, while ignoring rigid motion and how we happen to label the atoms. Topological descriptors are appealing precisely because they're coordinate-free and stable. But stability alone is blind to the fine geometric variation that tells these objects apart. The property that does the real work — the one I'll spend the talk on — is expressiveness: a usable lower bound on distortion.
 :::
 
 
@@ -45,14 +43,14 @@ For molecules and materials, the descriptors that earn their place tell apart sh
 :::
 
 ::: {.notes}
-Same or different, and how much. This is the workshop's organizing pair of questions, and it is exactly the classification problem in chemistry and biology. Two molecules with the same connectivity but different geometry — isomers — should read as different. Conformers, polymorphs, fold states — same story. But the descriptor must not be fooled by rigid motion or by how we happen to label the atoms. So we need a map that is invariant to the nuisance symmetries, yet still separates what is genuinely distinct, and varies continuously so that "how much different" makes sense.
+Let me make that concrete. "Same or different" is exactly the classification problem in chemistry and biology. Take two molecules built from the same atoms but wired into a different structure — isomers. They should read as different. Conformers, polymorphs, fold states — same story. But the descriptor must not be fooled by rigid motion, or by the arbitrary labels we happen to put on the atoms. So we need a map that is invariant to those nuisance symmetries, yet still separates what is genuinely distinct — and that varies continuously, so that "how much different" even makes sense. Two questions; a good descriptor has to answer both, and answer them faithfully.
 :::
 
 
 ## The task: classification, at scale
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.4rem;"}
-"Same or different" *is* a classification problem — given a labeled corpus of **point clouds** or **molecular graphs**, predict the class of a new instance, telling genuinely different shapes apart.
+The same question at scale: given a labeled corpus of **point clouds** or **molecular graphs**, predict the class of a new instance. Three benchmarks anchor the talk.
 :::
 
 ::: {.dataset-cards}
@@ -86,7 +84,7 @@ Same or different, and how much. This is the workshop's organizing pair of quest
 :::
 
 ::: {.notes}
-The task, made concrete. "Same or different" is not a metaphor — it is the classification problem, and PALACE is a classifier. Three benchmarks anchor it: ORBIT5K, the canonical TDA point-cloud benchmark — 5 000 clouds in five orbit-dynamics classes; and two chemical graph datasets close to this workshop's applications — MUTAG (mutagenic vs. not) and NCI1 (active vs. inactive in a cancer-cell-line screen). Point clouds and molecules, and in every case the job is to tell genuinely different shapes apart while ignoring rigid motion and labeling. Keep these in mind — the H₀ result at the end is on exactly this kind of point-cloud task.
+And this is not a metaphor — it is a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. Hold on to these — the H₀ surprise at the very end is on exactly this kind of point-cloud task. And notice: two very different communities have circled this same problem.
 :::
 
 
@@ -113,11 +111,7 @@ The task, made concrete. "Same or different" is not a metaphor — it is the cla
 :::
 
 ::: {.notes}
-Two lenses on one question. Rigidity theory and geometric data science sit on either side of this workshop, and they are after the same thing: invariants that distinguish structures (completeness) and that behave continuously (stability / bi-Lipschitz). That is why topological descriptors belong in this conversation.
-
-Why topology in particular: persistence is coordinate-free — invariant to rigid motion and relabeling by construction; multi-scale — it reads geometry across all scales at once; and stable — the stability theorem guarantees small input changes give small descriptor changes.
-
-The rigidity parallel is worth dwelling on: a bar-joint framework is rigid exactly when its edge-length invariants determine the shape up to rigid motion — a completeness question. Our descriptor question is the same in spirit: does the feature map separate genuinely-distinct shapes? That separating power is what I am calling expressiveness, and it is the part topology does not hand us for free.
+Two lenses on one question. Rigidity theory and geometric data science sit on either side of this workshop, and they are after the same prize: invariants that distinguish structures, and that vary continuously. That is exactly why topological descriptors belong in this conversation. Why topology in particular? Persistence is coordinate-free — invariant to rigid motion and relabeling by construction. It is multi-scale — it reads geometry across all distance scales at once. And it is stable — small changes in, small changes out. Now, the rigidity parallel is worth dwelling on, because it is the bridge to this room. A bar-joint framework is rigid exactly when its edge lengths determine the shape, up to rigid motion — that is a completeness question. Our question is the same in spirit: does the feature map separate genuinely distinct shapes? That separating power is what I am calling expressiveness — and it is the one thing topology does not hand us for free.
 :::
 
 
@@ -143,14 +137,7 @@ A feature map $\Phi : \mathcal{D} \to \mathbb{R}^{\ell}$ turns a shape summary i
 :::
 
 ::: {.notes}
-Four tests for an honest feature map. The pipeline is standard: a shape goes in, $\Phi$ produces a vector in $\mathbb{R}^\ell$, a classifier separates classes.
-
-- Invariance: $\Phi$ is unchanged by the nuisance symmetries.
-- Stability: close inputs give close outputs — the upper constant $\rho^+$.
-- Discriminability: distant inputs give distant outputs — the lower constant $\rho^-$. Together, stability and discriminability sandwich the descriptor in a *band*: $\rho^- d \le \|\Delta\Phi\| \le \rho^+ d$.
-- Sample-efficiency: informative when labels are scarce — the regime for molecular datasets.
-
-The whole talk lives on the lower half of the band. Stability — the upper bound — is classical and easy to get. The lower bound $\rho^-$ is what certifies that the descriptor can still tell molecules apart. That is expressiveness, and it is what we spend the rest of the time on.
+So here are four tests for an honest feature map. The pipeline is standard — a shape goes in, Phi produces a vector, a classifier separates the classes. First, invariance: Phi is unchanged by the nuisance symmetries. Second, stability: close inputs give close outputs — that is the upper constant, rho-plus, the ceiling. Third, discriminability: distant inputs give distant outputs — the lower constant, rho-minus, the floor. Together they sandwich the descriptor in a band: rho-minus times the distance below, rho-plus times the distance above. And fourth, sample-efficiency: it has to stay informative when labels are scarce — which is exactly the regime for molecular datasets. Here is the whole point. Stability, the upper half, is classical and easy to get. The load-bearing half is rho-minus — the guarantee that the descriptor can still tell genuinely different molecules apart. That is expressiveness, and it is what the rest of the talk is about.
 :::
 
 
