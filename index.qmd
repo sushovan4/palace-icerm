@@ -80,11 +80,11 @@ The same question at scale: given a labeled corpus of **point clouds** or **mole
 :::
 
 ::: {.transition-line .fragment .fade-up data-fragment-index="4" style="font-size: 1.28rem; margin-top: 0.35rem; max-width: 52em;"}
-*Two disciplines have circled this exact problem.* [Two lenses →]{.followup-stamp .tilt-d}
+*Two disciplines have been circling this same question.* [Two lenses →]{.followup-stamp .tilt-d}
 :::
 
 ::: {.notes}
-And this is not a metaphor — it is a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. Hold on to these — the H₀ surprise at the very end is on exactly this kind of point-cloud task. And notice: two very different communities have circled this same problem.
+And this is not a metaphor — it is a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. Hold on to these point clouds — the most surprising result in the talk comes straight back to this kind of data. And here is the deeper point: telling structures apart, and measuring how much they differ, is a question two very different communities have each been circling — rigidity theory, and geometric data science. That is where we go next.
 :::
 
 
