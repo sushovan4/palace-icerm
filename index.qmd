@@ -80,38 +80,36 @@ The same question at scale: given a labeled corpus of **point clouds** or **mole
 :::
 
 ::: {.transition-line .fragment .fade-up data-fragment-index="4" style="font-size: 1.28rem; margin-top: 0.35rem; max-width: 52em;"}
-*Two disciplines have been circling this same question.* [Two lenses →]{.followup-stamp .tilt-d}
+*A classifier is only as strong as the descriptor beneath it.* [Why topology →]{.followup-stamp .tilt-d}
 :::
 
 ::: {.notes}
-And this is not a metaphor — it is a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. Hold on to these point clouds — the most surprising result in the talk comes straight back to this kind of data. And here is the deeper point: telling structures apart, and measuring how much they differ, is a question two very different communities have each been circling — rigidity theory, and geometric data science. That is where we go next.
+And this is not a metaphor — it is a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. Hold on to these point clouds — the most surprising result in the talk comes straight back to this kind of data. So the real question now is a practical one: what makes a topological descriptor good enough to tell these classes apart? That is where we turn next.
 :::
 
 
-## Two lenses on one question
+## Why a topological descriptor?
 
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.15rem;"}
-**Rigidity theory** and **geometric data science** chase the same prize: invariants that *tell structures apart* and *vary continuously*.
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.35rem;"}
+We want an invariant that **tells structures apart** and **varies continuously**. Persistence is a strong candidate — for three reasons.
 :::
 
-::: {.dispatches .fragment data-title="Why a topological descriptor" style="font-size: 0.8em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.35rem auto 0.2rem;"}
-- **Coordinate-free** (invariant to rigid motion & relabeling), **multi-scale** (all distance scales at once), and **stable** (small input change ⇒ small output).
+::: {.dispatches .fragment data-title="What topology gives us" style="font-size: 0.82em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;"}
+- **Coordinate-free** — invariant to rigid motion and relabeling, by construction.
+- **Multi-scale** — persistence reads shape across *all* distance scales at once.
+- **Stable** — a small perturbation of the data moves the descriptor only a little.
 :::
 
-::: {.fragment style="margin: 0.3rem auto 0.05rem; width: 46%;"}
-![](assets/rigidity-bridge.svg)
+::: {.dispatches .fragment data-title="What it doesn't give us" style="font-size: 0.82em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.55rem auto 0.35rem;"}
+- Invariance and stability come *for free*. The one thing topology does **not** hand us is the power to tell genuinely different shapes apart — **expressiveness**. Closing that gap, with a computable lower bound, is what PALACE is built to do.
 :::
 
-::: {.dispatches .fragment data-title="The rigidity parallel" style="font-size: 0.78em; padding: 0.3rem 1.3rem 0.25rem; margin: 0.15rem auto 0.15rem;"}
-- A framework is **rigid** ⟺ its edge lengths determine the shape. A descriptor is **expressive** ⟺ $\Phi$ separates what is genuinely distinct — the same *completeness* question.
-:::
-
-::: {.transition-line .fragment .fade-up style="font-size: 1.2rem; margin-top: 0.03rem; max-width: 52em;"}
+::: {.transition-line .fragment .fade-up style="font-size: 1.2rem; margin-top: 0.1rem; max-width: 52em;"}
 *Invariance and stability come free — **expressiveness** must be earned.* [The four tests →]{.followup-stamp .tilt-b}
 :::
 
 ::: {.notes}
-Two lenses on one question. Rigidity theory and geometric data science sit on either side of this workshop, and they are after the same prize: invariants that distinguish structures, and that vary continuously. That is exactly why topological descriptors belong in this conversation. Why topology in particular? Persistence is coordinate-free — invariant to rigid motion and relabeling by construction. It is multi-scale — it reads geometry across all distance scales at once. And it is stable — small changes in, small changes out. Now, the rigidity parallel is worth dwelling on, because it is the bridge to this room. A bar-joint framework is rigid exactly when its edge lengths determine the shape, up to rigid motion — that is a completeness question. Our question is the same in spirit: does the feature map separate genuinely distinct shapes? That separating power is what I am calling expressiveness — and it is the one thing topology does not hand us for free.
+Why a topological descriptor at all? We want a map that tells structures apart and varies continuously — and persistence is a strong candidate, for three reasons. It is coordinate-free: invariant to rigid motion and to how we label the atoms, by construction, so it never sees the nuisance symmetries. It is multi-scale: it reads geometry across all distance scales at once. And it is stable: a small change in the input moves the descriptor only a little. Those first two — invariance and stability — come essentially for free. The one thing topology does not give us for free is the ability to tell genuinely different shapes apart: to guarantee that two distinct structures land far apart in the descriptor. That separating power is what I am calling expressiveness, and closing that gap with a computable lower bound is exactly what PALACE is built to do. That is the thread of the whole talk.
 :::
 
 
@@ -866,11 +864,11 @@ The additive landmark kernel lifts $\Phi$ into an RKHS with $\sup_A\lVert\Phi\rV
 ## What's still open
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-Four questions for the room — and several touch **rigidity** directly.
+Four questions for the room — where I would most value your input.
 :::
 
 ::: {.dispatches .fragment data-fragment-index="1" data-title="Open problems" style="font-size: 0.78em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;"}
-- **Completeness** — how close is the landmark embedding to a *complete* invariant of $(\mathcal{D}, d_{\mathcal{B}})$? The rigidity question, asked of diagrams.
+- **Completeness** — how close is the landmark embedding to a *complete* (injective) invariant of $(\mathcal{D}, d_{\mathcal{B}})$? When does the descriptor determine the diagram?
 - **Beyond persistence** — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?
 - **Optimal placement** — FPS $2$-approximates the $k$-center radius; is the gap to *optimal* placement real, and what is the exact budget frontier?
 - **Chemistry & biology** — which separations — conformers, polymorphs, fold states — does the $H_0$-diameter signal actually unlock?
@@ -883,7 +881,7 @@ Four questions for the room — and several touch **rigidity** directly.
 ::: {.notes}
 Four open problems, chosen for this audience.
 
-One — completeness: our embedding has a positive lower bound, but how close is it to a *complete* invariant — injective on $(\mathcal D, d_{\mathcal B})$? That is the rigidity question, asked of persistence diagrams, and I would love to talk about it.
+One — completeness: our embedding has a positive lower bound, but how close is it to a *complete* invariant — injective on $(\mathcal D, d_{\mathcal B})$? In other words, when does the descriptor determine the diagram? I would love to talk about it.
 
 Two — beyond persistence: the program is "find a feature map with a computable lower distortion bound." Does it transfer to the point-cloud and graph invariants other speakers here study?
 
