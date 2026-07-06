@@ -167,6 +167,21 @@ Before we go further, let me build a persistence diagram from scratch — it is 
 :::
 
 
+## ... and on a molecule, via curvature
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.15rem;"}
+Graphs work the same way. Score each bond by its **Ollivier–Ricci curvature** — strongly negative on bridges, neutral on ring edges — then filter. The molecule's **rings** are its persistent loops.
+:::
+
+::: {style="width: 66%; margin: 0.3rem auto 0;"}
+![](assets/mol-diagram.svg)
+:::
+
+::: {.notes}
+And it is not just point clouds — a molecule is a graph, and we can do exactly the same thing. Instead of growing balls, we score each bond by a notion of curvature: Ollivier–Ricci curvature, which comes from optimal transport between the neighborhoods of the two atoms. Bonds on a bridge or a tree-like branch come out strongly negative; bonds sitting inside a ring come out neutral — I have computed the actual values here and coloured the bonds by them. Now filter the molecule by that curvature and read off the persistence. Here is the nice part, and the contrast with the previous slide: a graph's cycles are exact. This molecule has two rings, and they show up as exactly two persistent points — its H-one — with no near-diagonal noise, because unlike a sampled point cloud the loops of a graph are unambiguous. So the same descriptor, persistence, reads point clouds and molecules alike; in the graph case it hands you the ring structure cleanly. This curvature filtration — "degree plus Ricci" — is exactly what sits behind the chemical-benchmark numbers later in the talk.
+:::
+
+
 ## The descriptor: persistence diagrams
 
 ::: {.standfirst}
