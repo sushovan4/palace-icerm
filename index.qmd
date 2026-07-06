@@ -764,7 +764,7 @@ Single-parameter $\alpha$-**PALACE** ($H_0{+}H_1$) — and $H_0$ reads the axis 
 :::
 
 ::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*A richer invariant than its reputation — exactly the workshop's question.* [[☞]{.manicule}What's left]{.followup-stamp .tilt-c}
+*A richer invariant than its reputation — $H_0$ carries real geometric signal.* [[☞]{.manicule}Does it work?]{.followup-stamp .tilt-c}
 :::
 
 ::: {.notes}
@@ -805,7 +805,7 @@ PALACE **leads diagram-based methods** on Orbit5k — matching Persformer, withi
 :::
 
 ::: {.transition-line .fragment data-fragment-index="2" .fade-up style="font-size: 1.2rem; margin-top: 0.15rem; max-width: 60em;"}
-*Leads on shape; trails where **atom labels** rule (NCI1) — the honest descriptor-blindness gap.* [[☞]{.manicule}The bridge]{.followup-stamp .tilt-a}
+*Leads on shape; trails where **atom labels** rule (NCI1) — the honest descriptor-blindness gap.* [[☞]{.manicule}Under the hood]{.followup-stamp .tilt-a}
 :::
 
 ::: {.notes}
