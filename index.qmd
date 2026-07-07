@@ -537,8 +537,8 @@ PALACE's embedding is an adaptive **configuration** $\mathcal{L} = \{(p_k, r_k, 
 :::
 :::
 
-::: {.transition-line .fragment data-fragment-index="5" .fade-up style="font-size: 1.2rem; margin-top: 0.15rem; max-width: 52em;"}
-*Equal weights $w_k = K^{-1/2}$ are optimal — but where do the landmarks go?* [[☞]{.manicule}Farthest-point sampling]{.followup-stamp .tilt-a}
+::: {.transition-line .fragment data-fragment-index="5" .fade-up style="font-size: 1.12rem; margin-top: 2.2rem; max-width: 66em;"}
+*Radii cover the data at scale $\tau$, equal weights maximize the certificate — but where do the landmarks go?* [[☞]{.manicule}Farthest-point sampling]{.followup-stamp .tilt-a}
 :::
 
 ::: {.notes}
