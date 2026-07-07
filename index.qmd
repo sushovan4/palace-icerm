@@ -91,7 +91,7 @@ The same question at scale: given a labeled corpus of **point clouds** or **mole
 :::
 
 ::: {.notes}
-"Same or different" isn't just a framing device — it *is* a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. Hold on to these point clouds — the most surprising result in the talk comes straight back to this kind of data. So the real question now is a practical one: what makes a topological descriptor good enough to tell these classes apart? That is where we turn next.
+"Same or different" isn't just a framing device — it *is* a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. So the real question now is a practical one: what makes a topological descriptor good enough to tell these classes apart? That is where we turn next.
 :::
 
 
@@ -504,7 +504,7 @@ The plate is the failure mode the audience can verify: two structurally distinct
 :::
 
 ::: {.notes}
-Section Three — the construction that earns a lower bound. PALACE makes the landmarks adaptive and delivers a constant-floor certificate $\rho^-=\tau/(4\sqrt K)$, plus the $(D/L)^2$ budget adaptivity buys when diagrams concentrate.
+Section Three — the construction that earns a lower bound. PALACE makes the landmarks adaptive and delivers a constant-floor certificate $\rho^-=\tau/(4\sqrt K)$ from an admissible cover that farthest-point sampling places right where the data is.
 :::
 
 
@@ -585,12 +585,12 @@ The cover certifies expressiveness *directly*: any two diagrams that are $\tau$-
 
 :::
 
-::: {.def-box .fragment data-fragment-index="2" data-title="Non-uniform distortion certificate" style="margin: 0.9rem auto 0.3rem; font-size: 0.82em;"}
+::: {.def-box .fragment data-fragment-index="2" data-title="Non-uniform distortion certificate" style="margin: 1.9rem auto 0.3rem; font-size: 0.82em;"}
 For a $\tau$-admissible $\mathcal{L}$ (Lebesgue number $\lambda_0 \geq \tau/4$) and a $\nu$-**coherent** pair with $d_{\mathcal{B}}(A,B) \geq \tau$,
 $$ \bigl\| \Phi(A;\mathcal{L}) - \Phi(B;\mathcal{L}) \bigr\| \;\geq\; \rho_-(\tau;\mathcal{L}) \;=\; \tfrac{1}{4}\,\tau\, w_{\min} \;\xrightarrow{\;w_k = K^{-1/2}\;}\; \frac{\tau}{4\sqrt{K}}. $$
 :::
 
-::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.18rem; margin-top: 0.1rem; max-width: 56em;"}
+::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.18rem; margin-top: 1.3rem; max-width: 56em;"}
 *A constant floor $\rho^{-} > 0$ — but it needs a $\tau$-**admissible** cover. Where do the landmarks go?* [[☞]{.manicule}Farthest-point sampling]{.followup-stamp .tilt-b}
 :::
 
@@ -607,18 +607,18 @@ Under those two conditions, Theorem (non-uniform certificate): $\|\Phi(A) - \Phi
 The certificate needs a $\tau$-**admissible** cover — *farthest-point sampling* builds one, greedily placing landmarks **where the diagrams live** so no diagram point sits far from a landmark.
 :::
 
-::: {.plate style="max-width: 600px;"}
+::: {.plate style="max-width: 480px;"}
 ```{=html}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" preserveAspectRatio="xMidYMid meet" style="max-height:400px;width:100%;" font-family="EB Garamond, Georgia, serif"><g stroke="#2b211a" stroke-width="1.0" fill="none"><line x1="70" y1="330" x2="640" y2="330"/><line x1="70" y1="330" x2="70" y2="30"/><path d="M 633 325 L 641 330 L 633 335"/><path d="M 65 37 L 70 29 L 75 37"/></g><line x1="70" y1="330" x2="360" y2="40" stroke="#2b211a" stroke-width="0.7" stroke-dasharray="5 3" opacity="0.55"/><text x="644" y="335" fill="#57473a" font-style="italic" font-size="15">b</text><text x="60" y="38" fill="#57473a" font-style="italic" font-size="15" text-anchor="end">d</text><g fill="#2b211a" stroke="none" opacity="0.5"><circle cx="153.3" cy="158.0" r="3.0"/><circle cx="219.8" cy="139.6" r="3.0"/><circle cx="150.1" cy="153.0" r="3.0"/><circle cx="153.5" cy="116.2" r="3.0"/><circle cx="211.2" cy="169.2" r="3.0"/><circle cx="186.9" cy="146.8" r="3.0"/><circle cx="166.5" cy="120.8" r="3.0"/><circle cx="192.9" cy="159.4" r="3.0"/><circle cx="179.7" cy="153.1" r="3.0"/><circle cx="198.2" cy="175.8" r="3.0"/><circle cx="222.9" cy="161.3" r="3.0"/><circle cx="136.3" cy="179.0" r="3.0"/><circle cx="238.1" cy="90.5" r="3.0"/><circle cx="236.7" cy="95.1" r="3.0"/><circle cx="254.8" cy="100.6" r="3.0"/><circle cx="296.9" cy="60.6" r="3.0"/><circle cx="267.5" cy="112.2" r="3.0"/><circle cx="272.6" cy="104.6" r="3.0"/><circle cx="277.7" cy="68.8" r="3.0"/><circle cx="289.7" cy="73.9" r="3.0"/><circle cx="292.8" cy="95.1" r="3.0"/><circle cx="161.0" cy="196.8" r="3.0"/><circle cx="162.0" cy="207.3" r="3.0"/><circle cx="167.8" cy="223.7" r="3.0"/><circle cx="143.1" cy="192.8" r="3.0"/><circle cx="156.9" cy="220.3" r="3.0"/><circle cx="176.1" cy="201.7" r="3.0"/></g><text x="502" y="292" fill="#57473a" font-style="italic" font-size="16" text-anchor="middle">uniform cover radius  r = &#964;/2</text><g class="fragment fade-in" data-fragment-index="1"><rect x="252.9" y="16.6" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"/><circle cx="296.9" cy="60.6" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"/><text x="305.9" y="53.6" fill="#6c1d1a" font-style="italic" font-size="14">&#8467;<tspan font-size="10" dy="3">1</tspan></text></g><g class="fragment fade-in" data-fragment-index="2"><line x1="156.9" y1="220.3" x2="296.9" y2="60.6" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="112.9" y="176.3" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"/><circle cx="156.9" cy="220.3" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"/><text x="165.9" y="213.3" fill="#6c1d1a" font-style="italic" font-size="14">&#8467;<tspan font-size="10" dy="3">2</tspan></text></g><g class="fragment fade-in" data-fragment-index="3"><line x1="153.5" y1="116.2" x2="156.9" y2="220.3" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="109.5" y="72.2" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"/><circle cx="153.5" cy="116.2" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"/><text x="162.5" y="109.2" fill="#6c1d1a" font-style="italic" font-size="14">&#8467;<tspan font-size="10" dy="3">3</tspan></text></g><g class="fragment fade-in" data-fragment-index="4"><line x1="222.9" y1="161.3" x2="153.5" y2="116.2" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="178.9" y="117.3" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"/><circle cx="222.9" cy="161.3" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"/><text x="231.9" y="154.3" fill="#6c1d1a" font-style="italic" font-size="14">&#8467;<tspan font-size="10" dy="3">4</tspan></text></g><g class="fragment fade-in" data-fragment-index="5"><line x1="236.7" y1="95.1" x2="222.9" y2="161.3" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="192.7" y="51.1" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"/><circle cx="236.7" cy="95.1" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"/><text x="245.7" y="88.1" fill="#6c1d1a" font-style="italic" font-size="14">&#8467;<tspan font-size="10" dy="3">5</tspan></text></g></svg>
 ```
 :::
 
-::: {.dispatches .tight .fragment .nonincremental data-fragment-index="6" data-title="Greedy k-center" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.35rem auto 0.2rem;"}
+::: {.dispatches .tight .fragment .nonincremental data-fragment-index="6" data-title="Greedy k-center" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 1.2rem auto 0.2rem;"}
 - Each new landmark is **farthest from those already chosen** — $p_{t+1} = \arg\max_{q}\ \min_{k \leq t}\ d_{\mathcal B}(q, p_k)$ — a **$2$-approximation of the covering radius**, $\delta_K \leq 2\,\delta_K^{\ast}$.
 :::
 
-::: {.transition-line .fragment data-fragment-index="7" .fade-up style="font-size: 1.2rem; margin-top: 0.05rem; max-width: 54em;"}
-*An admissible cover, right where the data is — and for far fewer coordinates.* [[☞]{.manicule}The budget]{.followup-stamp .tilt-b}
+::: {.transition-line .fragment data-fragment-index="7" .fade-up style="font-size: 1.2rem; margin-top: 0.7rem; max-width: 54em;"}
+*Closed-form all the way — positions by FPS, radii and weights fixed. So: does it work?* [[☞]{.manicule}Headline results]{.followup-stamp .tilt-b}
 :::
 
 ::: {.notes}
@@ -626,201 +626,14 @@ The certificate on the last slide assumed a $\tau$-admissible cover — this is 
 :::
 
 
-## The budget: fewer coordinates, same guarantee
-
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-Adaptive placement is not just tidy — it is a **theorem**. Concentrating the landmarks on the data cuts the coordinate budget while holding the *same* certificate $\rho^{-}$.
-:::
-
-::: {.def-box .fragment data-fragment-index="1" data-title="Budget reduction · Theorem" style="margin: 0.3rem auto 0.2rem; font-size: 0.8em; padding: 0.45rem 1.4rem 0.35rem;"}
-Covering extent $L$ at scale $\tau$ needs $\sim (L/\tau)^2$ landmarks; concentrated in diameter $D \leq L$, FPS needs only $\frac{K_{\text{adapt}}}{K_{\text{unif}}} \leq \frac{(4D/\tau)^2}{4\,(L/\tau)^2} = 4\bigl(\tfrac{D}{L}\bigr)^{2}$ — the *same* floor $\rho^{-} = \tau/(4\sqrt{K})$, far fewer coordinates.
-:::
-
-::: {.plate .fragment data-fragment-index="2" style="max-width: 288px;"}
-![](assets/domain-inflation.svg)
-:::
-
-::: {.transition-line .fragment data-fragment-index="3" .fade-up style="font-size: 1.16rem; margin-top: 0.05rem; max-width: 58em;"}
-*Inflate the domain $8\times$: adaptive holds $94\%$, the uniform grid collapses to chance.* [[☞]{.manicule}The H₀ surprise]{.followup-stamp .tilt-c}
-:::
-
-::: {.notes}
-The budget reduction is a theorem (the $(D/L)^2$ comparison). Covering a domain of extent $L$ at admissibility scale $\tau$ needs on the order of $(L/\tau)^2$ landmarks. If the training diagrams concentrate in a region of diameter $D \le L$, FPS places only $K_{\text{adapt}} \lesssim (4D/\tau)^2$ landmarks, so the budget ratio is at most $4(D/L)^2$ — and the certificate is unchanged, still $\rho^- = \tau/(4\sqrt K)$, because the floor depends on $\tau$ and the weights, not on how wide the empty domain is.
-
-The picture is the domain-inflation experiment. As an outlier pushes the domain diameter $L$ out to $8\times$ the data diameter $D$ (so $(D/L)^2 \approx 1/64$), the uniform grid's accuracy falls from $95\%$ to exactly chance — $25\%$ on four classes — because its coordinates are spent tiling empty space. Adaptive placement is exactly invariant at $94\%$: the landmarks follow the data, so nothing is wasted. Same guarantee, a fraction of the coordinates.
-:::
-
-
-# § IV.  Expressiveness in Action: The $H_0$ Surprise {.section-divider}
-
-::: {.plate}
-![](assets/section-iv-plate.svg)
-:::
-
-::: {.notes}
-Section Four — the payoff. On a controlled four-class ring task, $H_1$ alone tops out at 50%, while single-parameter $\alpha$-PALACE hits $98.3\%$ — because $H_0$'s MST bars carry the angular density $H_1$ can't see.
-:::
-
-
-## A controlled experiment: four classes
-
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
-Four classes of **noisy rings**, varying along **two** orthogonal axes — *ring size* and *angular density*.
-:::
-
-::: {.plate .fragment data-fragment-index="1" style="max-width: 800px;"}
-
-```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
-<g fill="none" stroke="#c8b894" stroke-width="0.6" opacity="0.55">
-<circle cx="99" cy="60" r="16"/><circle cx="271" cy="60" r="16"/><circle cx="461" cy="60" r="28"/><circle cx="633" cy="60" r="28"/>
-</g>
-<g fill="#6c1d1a" stroke="none">
-<!-- P1 small, uniform angles -->
-<g><circle cx="115" cy="60" r="1.6"/><circle cx="112" cy="69" r="1.6"/><circle cx="104" cy="75" r="1.6"/><circle cx="94" cy="75" r="1.6"/><circle cx="86" cy="69" r="1.6"/><circle cx="83" cy="60" r="1.6"/><circle cx="86" cy="51" r="1.6"/><circle cx="94" cy="45" r="1.6"/><circle cx="104" cy="45" r="1.6"/><circle cx="112" cy="51" r="1.6"/></g>
-<!-- P2 small, clustered angles (two arcs) -->
-<g><circle cx="284" cy="51" r="1.6"/><circle cx="286" cy="55" r="1.6"/><circle cx="287" cy="60" r="1.6"/><circle cx="286" cy="65" r="1.6"/><circle cx="284" cy="69" r="1.6"/><circle cx="258" cy="69" r="1.6"/><circle cx="256" cy="65" r="1.6"/><circle cx="255" cy="60" r="1.6"/><circle cx="256" cy="55" r="1.6"/><circle cx="258" cy="51" r="1.6"/></g>
-<!-- P3 large, uniform angles -->
-<g><circle cx="489" cy="60" r="1.6"/><circle cx="485" cy="74" r="1.6"/><circle cx="475" cy="84" r="1.6"/><circle cx="461" cy="88" r="1.6"/><circle cx="447" cy="84" r="1.6"/><circle cx="437" cy="74" r="1.6"/><circle cx="433" cy="60" r="1.6"/><circle cx="437" cy="46" r="1.6"/><circle cx="447" cy="36" r="1.6"/><circle cx="461" cy="32" r="1.6"/><circle cx="475" cy="36" r="1.6"/><circle cx="485" cy="46" r="1.6"/></g>
-<!-- P4 large, clustered angles (two arcs) -->
-<g><circle cx="654" cy="42" r="1.6"/><circle cx="659" cy="50" r="1.6"/><circle cx="661" cy="60" r="1.6"/><circle cx="659" cy="70" r="1.6"/><circle cx="654" cy="78" r="1.6"/><circle cx="612" cy="78" r="1.6"/><circle cx="607" cy="70" r="1.6"/><circle cx="605" cy="60" r="1.6"/><circle cx="607" cy="50" r="1.6"/><circle cx="612" cy="42" r="1.6"/></g>
-</g>
-<g fill="none" stroke="#c8b894" stroke-width="0.7"><rect x="34" y="20" width="130" height="86"/><rect x="206" y="20" width="130" height="86"/><rect x="396" y="20" width="130" height="86"/><rect x="568" y="20" width="130" height="86"/></g>
-<g fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="8.5" letter-spacing="0.6" text-anchor="middle">
-<text x="99" y="122">SMALL · UNIFORM</text><text x="271" y="122">SMALL · CLUSTERED</text><text x="461" y="122">LARGE · UNIFORM</text><text x="633" y="122">LARGE · CLUSTERED</text></g>
-<text x="360" y="144" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">size ∈ {small, large} × angular density ∈ {uniform, clustered} = four classes</text>
-</svg>
-```
-
-:::
-
-::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="The naive expectation" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.5rem auto 0.25rem;"}
-- $H_1$ sees the ring — its **size** — but is *invariant to the angular distribution*. So $H_1$-only reasoning caps the $4$-class accuracy at **50%** (chance $25\%$, oracle $100\%$).
-:::
-
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*But $H_0$ sees the angular density that $H_1$ misses.* [[☞]{.manicule}The MST]{.followup-stamp .tilt-a}
-:::
-
-::: {.notes}
-A controlled experiment (Proposition + table in the paper). Four classes of noisy rings, 80 points each, $\sigma = 0.05$: classes 0/1 are a small ring (radius 0.5), classes 2/3 a large ring (radius 1.0) — the *size* axis; classes 0/2 draw angles uniformly on the circle, classes 1/3 concentrate them in two opposing $\pi/3$ arcs — the *angular-density* axis. Sixty clouds per class, 240 total.
-
-The two axes are orthogonal: on each 2-class sub-task chance is 50% and the oracle 100%; on the full 4-class task chance is 25%, oracle 100%. An $H_1$-only filtration sees the ring radius but is invariant to the angular distribution — so by the naive multiparameter argument any single-parameter $H_1$ embedding is capped at 50% on the 4-class task. The claim is that a single-parameter $\alpha$ filtration is *not* capped — because $H_0$ reads the angular density.
-:::
-
-
-## $H_0$ reads more than the count: the MST
-
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
-The $H_0$ persistence of a single-parameter ($\alpha$) filtration **is** the minimum spanning tree's merge structure.
-:::
-
-::: {.plate .fragment data-fragment-index="1" style="max-width: 840px;"}
-
-```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
-<!-- LEFT: point cloud + MST -->
-<g stroke="#2b211a" stroke-width="0.8" fill="none">
-<!-- within-cluster (short) edges -->
-<line x1="80" y1="50" x2="92" y2="44"/><line x1="92" y1="44" x2="86" y2="60"/><line x1="86" y1="60" x2="74" y2="58"/>
-<line x1="220" y1="86" x2="232" y2="80"/><line x1="232" y1="80" x2="226" y2="96"/><line x1="226" y1="96" x2="214" y2="94"/>
-</g>
-<!-- between-cluster (long) MST edge, highlighted -->
-<line x1="92" y1="44" x2="220" y2="86" stroke="#6c1d1a" stroke-width="1.3" stroke-dasharray="4 3"/>
-<g fill="#6c1d1a" stroke="#f5efde" stroke-width="0.8">
-<circle cx="80" cy="50" r="3"/><circle cx="92" cy="44" r="3"/><circle cx="86" cy="60" r="3"/><circle cx="74" cy="58" r="3"/>
-<circle cx="220" cy="86" r="3"/><circle cx="232" cy="80" r="3"/><circle cx="226" cy="96" r="3"/><circle cx="214" cy="94" r="3"/>
-</g>
-<text x="156" y="68" fill="#6c1d1a" font-style="italic" font-size="10">long merge</text>
-<text x="150" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">POINT CLOUD + MST</text>
-<!-- arrow -->
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="320" y1="70" x2="372" y2="70"/><path d="M 364 65 L 372 70 L 364 75"/></g>
-<!-- RIGHT: H0 barcode -->
-<text x="560" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">H₀ BARCODE  (= merge scales)</text>
-<g stroke-linecap="round">
-<!-- long bars = number of clusters -->
-<line x1="410" y1="30" x2="690" y2="30" stroke="#6c1d1a" stroke-width="3"/>
-<line x1="410" y1="42" x2="560" y2="42" stroke="#6c1d1a" stroke-width="3"/>
-<!-- short bars = intra-cluster merges (diameter) -->
-<line x1="410" y1="58" x2="452" y2="58" stroke="#2b211a" stroke-width="2"/>
-<line x1="410" y1="68" x2="446" y2="68" stroke="#2b211a" stroke-width="2"/>
-<line x1="410" y1="78" x2="458" y2="78" stroke="#2b211a" stroke-width="2"/>
-<line x1="410" y1="88" x2="440" y2="88" stroke="#2b211a" stroke-width="2"/>
-</g>
-<text x="700" y="40" fill="#6c1d1a" font-style="italic" font-size="10">coarse</text>
-<text x="466" y="75" fill="#2b211a" font-style="italic" font-size="10">local · angular</text>
-</svg>
-```
-
-:::
-
-::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="Birth–merge" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.45rem auto 0.25rem;"}
-- **Long bars** — the few large merges: the **coarse scale** (ring size / cluster count). **Short bars** — the many local merges: the **fine geometry** $H_1$ cannot see — here, the **angular density**. One $H_0$ diagram holds *both*.
-:::
-
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*The second axis was never hidden — only discarded.* [[☞]{.manicule}The payoff]{.followup-stamp .tilt-b}
-:::
-
-::: {.notes}
-$H_0$ reads more than the count. For a single-parameter filtration — here the $\alpha$-complex — the degree-zero persistence is exactly the minimum spanning tree's merge structure. Every point starts as its own component at birth $0$; components die as edges of the MST are added, and the death value is the merge scale. So the $H_0$ barcode is the sorted list of MST edge lengths.
-
-Read it: the few long bars die at the largest merges — the coarse scale (ring size, or a cluster count). The many short bars die at the local merges — and their distribution is exactly the fine geometry $H_1$ is blind to: for our rings, the angular density. Both axes live in the same $H_0$ diagram. The naive view throws the short bars away as noise; the geometry says they are signal.
-:::
-
-
-## The payoff: 98.3% vs the 50% ceiling
-
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;"}
-Single-parameter $\alpha$-**PALACE** ($H_0{+}H_1$) — and $H_0$ reads the axis $H_1$ misses.
-:::
-
-::: {.plate .fragment data-fragment-index="1" style="max-width: 720px;"}
-
-```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" style="max-height: 210px;" font-family="EB Garamond, Georgia, serif">
-<!-- baseline ticks -->
-<line x1="150" y1="20" x2="150" y2="110" stroke="#c8b894" stroke-width="0.6"/>
-<line x1="150" y1="64" x2="560" y2="64" stroke="#c8b894" stroke-width="0.5" stroke-dasharray="2 2"/>
-<!-- PALACE H0 bar -->
-<rect x="150" y="30" width="386" height="22" fill="#6c1d1a" fill-opacity="0.85"/>
-<text x="146" y="45" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">α (H₀+H₁)</text>
-<text x="546" y="45" fill="#f5efde" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="end">98.3 ± 2.0%</text>
-<!-- naive ceiling bar -->
-<rect x="150" y="76" width="196" height="22" fill="#57473a" fill-opacity="0.45"/>
-<text x="146" y="91" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">H₁-only</text>
-<text x="356" y="91" fill="#2b211a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="start">  50% ceiling</text>
-<text x="353" y="122" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="middle">4-class accuracy · rings, size × angular density · chance 25 · oracle 100</text>
-</svg>
-```
-
-:::
-
-::: {.dispatches .fragment .nonincremental data-fragment-index="2" data-title="Why it works — expressiveness" style="font-size: 0.78em; padding: 0.45rem 1.2rem 0.35rem; margin: 0.45rem auto 0.3rem;"}
-- The lower bound $\rho^{-}$ **refuses to collapse** diagrams that differ only in the short bars — so PALACE keeps the local $H_0$ geometry that $H_1$ discards. *Expressiveness is why a single $\alpha$ filtration reads both axes.*
-:::
-
-::: {.transition-line .fragment data-fragment-index="3" .fade-up}
-*A richer invariant than its reputation — $H_0$ carries real geometric signal.* [[☞]{.manicule}Does it work?]{.followup-stamp .tilt-c}
-:::
-
-::: {.notes}
-The payoff. Single-parameter $\alpha$-PALACE ($H_0+H_1$, one filtration) reaches $98.3 \pm 2.0\%$ on the four-class ring task, while $H_1$-only reasoning caps at 50% (chance 25%, oracle 100%). For reference, DTM-density scores 62% and concatenating $\alpha$ with DTM-density reaches 99.2%.
-
-Why does it work? Because the embedding is expressive. The lower bound $\rho^-$ forbids two diagrams differing in their short bars from landing on the same vector — so PALACE keeps the local $H_0$ merge structure, which encodes the angular density. A stability-only embedding would smear those short bars into noise and see only the ring size; the expressive one keeps them and reads both axes from a single filtration.
-
-This is the piece that travels: most people expect a single-parameter filtration to be exhausted by its obvious feature. The geometric reason it isn't — the MST's short edges are a genuine invariant of fine shape — is exactly the workshop's conversation about complete, stable invariants.
-:::
-
-
-# § V.  Headline Results {.section-divider}
+# § IV.  Headline Results {.section-divider}
 
 ::: {.plate}
 ![](assets/section-v-plate.svg)
 :::
 
 ::: {.notes}
-Section Five — does it work. On Orbit5k, PALACE matches the strongest diagram-based method and is the only one carrying a per-prediction certificate at that accuracy; it leads on MUTAG and COX2, and trails only on node-label-dominated sets like NCI1 — the honest limit, since topological shape alone does not see atom labels.
+Section Four — does it work. On Orbit5k, PALACE matches the strongest diagram-based method and is the only one carrying a per-prediction certificate at that accuracy; it leads on MUTAG and COX2, and trails only on node-label-dominated sets like NCI1 — the honest limit, since topological shape alone does not see atom labels.
 :::
 
 
@@ -908,7 +721,7 @@ Four questions for the room — where I would most value your input.
 - **Completeness** — how close is the landmark embedding to a *complete* (injective) invariant of $(\mathcal{D}, d_{\mathcal{B}})$? When does the descriptor determine the diagram?
 - **Beyond persistence** — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?
 - **Optimal placement** — FPS $2$-approximates the $k$-center radius; is the gap to *optimal* placement real, and what is the exact budget frontier?
-- **Chemistry & biology** — which separations — conformers, polymorphs — does the $H_0$-diameter signal actually unlock?
+- **Chemistry & biology** — which concrete separations — conformers, polymorphs — can the descriptor actually unlock?
 :::
 
 ::: {.transition-line .fragment data-fragment-index="2" .fade-up}
@@ -922,9 +735,9 @@ One — completeness: our embedding has a positive lower bound, but how close is
 
 Two — beyond persistence: the program is "find a feature map with a computable lower distortion bound." Does it transfer to the point-cloud and graph invariants other speakers here study?
 
-Three — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier — the $(D/L)^2$ I flagged earlier?
+Three — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier?
 
-Four — the applications: which concrete chemical and biological separations does the $H_0$-diameter signal unlock? That is where I would most like the discussion to go.
+Four — the applications: which concrete chemical and biological separations can the descriptor unlock? That is where I would most like the discussion to go.
 
 The thread through all of it: a usable lower bound on distortion is what makes a topological descriptor honest — able to tell genuinely different structures apart.
 :::
