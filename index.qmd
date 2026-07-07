@@ -618,7 +618,7 @@ The certificate needs a $\tau$-**admissible** cover — *farthest-point sampling
 :::
 
 ::: {.transition-line .fragment data-fragment-index="7" .fade-up style="font-size: 1.2rem; margin-top: 0.7rem; max-width: 54em;"}
-*Closed-form all the way — positions by FPS, radii and weights fixed. So: does it work?* [[☞]{.manicule}Headline results]{.followup-stamp .tilt-b}
+*Closed-form all the way — positions by FPS, radii and weights fixed. So what runs the whole pipeline?* [[☞]{.manicule}The engine]{.followup-stamp .tilt-b}
 :::
 
 ::: {.notes}
@@ -626,14 +626,56 @@ The certificate on the last slide assumed a $\tau$-admissible cover — this is 
 :::
 
 
-# § IV.  Headline Results {.section-divider}
+# § IV.  The Engine & the Evidence {.section-divider}
 
 ::: {.plate}
 ![](assets/section-v-plate.svg)
 :::
 
 ::: {.notes}
-Section Four — does it work. On Orbit5k, PALACE matches the strongest diagram-based method and is the only one carrying a per-prediction certificate at that accuracy; it leads on MUTAG and COX2, and trails only on node-label-dominated sets like NCI1 — the honest limit, since topological shape alone does not see atom labels.
+Section Four — the machine, then the numbers. First: every knob in PALACE is read off the training diagrams in closed form, with no cross-validation anywhere. Then: does it work.
+:::
+
+
+## The engine: closed-form, no cross-validation
+
+::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.35rem;"}
+Every knob is read off the training diagrams in **closed form** — *including which filtration to use*. No held-out split, anywhere.
+:::
+
+::: {.dataset-cards style="margin: 0.3rem auto 0.5rem; gap: 0.6rem;"}
+::: {.dataset-card .fragment data-fragment-index="1" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/engine-1-filtration.svg)
+
+::: {.card-stamp}
+[☞]{.manicule}margin in the paper
+:::
+
+**FILTRATION · f\***
+:::
+::: {.dataset-card .fragment data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/engine-2-scale.svg)
+
+**SCALE · [τ]{style="font-family:'EB Garamond',Georgia,serif;font-style:italic;letter-spacing:0;font-size:1.3em;text-transform:none"}**
+:::
+::: {.dataset-card .fragment data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/engine-3-fps.svg)
+
+**LANDMARKS · FPS**
+:::
+::: {.dataset-card .fragment data-fragment-index="4" style="padding: 0.25rem 0.3rem 0.3rem;"}
+![](assets/engine-4-weights.svg)
+
+**RADII & WEIGHTS**
+:::
+:::
+
+::: {.transition-line .fragment data-fragment-index="5" .fade-up style="font-size: 1.2rem; margin-top: 2.0rem; max-width: 62em;"}
+*No cross-validation loop anywhere — the margin is **estimated**, not tuned. So: does it work?* [[☞]{.manicule}Headline results]{.followup-stamp .tilt-a}
+:::
+
+::: {.notes}
+The engine. Everything that builds the embedding $\Phi$ is closed-form and read from the training diagrams — no cross-validation loop anywhere, including the choice of filtration. Four knobs, left to right. The **filtration** $f^\ast$ is chosen from a candidate pool by maximizing a closed-form kernel–Mahalanobis margin — the card shows candidate margins, we take the largest. The **scale** $\tau$ is the mean half-persistence of the strongest $H_1$ feature. The **landmark positions** come from farthest-point sampling — that is where the adaptivity lives, in the *placement*. And the cover is completed with a **uniform radius** $r = \tau/2$ and the certificate-optimal **equal weights** $w_k = K^{-1/2}$ — the config that carries the $\tau/(4\sqrt K)$ floor. (One honest footnote if asked: the experiments do squeeze a little more from data-adaptive radii $r_k = \alpha\, d_{\mathrm{NN}}(p_k)$, and $\alpha$ together with $K$ and the kernel bandwidth $\sigma$ are the one small tuned tier — $\leq 5$ choices each — the price PALACE pays for adaptivity. The *provable*, no-CV config shown here is uniform.) The point for a statistics-minded audience: the margin $\gamma$ that will control the risk bound is *estimated* from data, not tuned on a held-out split — $\widehat\gamma$ is consistent, $|\widehat\gamma-\gamma| = O_P(\sqrt{K/m_{\min}})$.
 :::
 
 
@@ -645,57 +687,40 @@ PALACE **leads diagram-based methods** on Orbit5k — matching Persformer, withi
 
 ::: {.dispatches .fragment data-fragment-index="1" data-title="Accuracy (%)" style="font-size: 0.78em; padding: 0.5rem 1.15rem 0.4rem; margin: 0.4rem auto 0.45rem; max-width: 64em;"}
 
-| **Dataset** | **Diagram baselines** | **Best non-topo.** | [**PALACE**]{style="color:#6c1d1a"} |
+| **Dataset** | **Diagram baselines** | **Best non-diagram** | [**PALACE**]{style="color:#6c1d1a"} |
 |:---|:---:|:---:|:---:|
 | [**Orbit5k**]{style="color:#6c1d1a"} | PersLay $87.7$ · Persformer $91.2$ | ECS $91.8$ | $\mathbf{91.3}_{\pm 1.0}$ |
-| [**COX2**]{style="color:#6c1d1a"} | PersLay $80.9$ · ECP $80.3$ | RetGK $81.4$ | $\mathbf{81.7}_{\pm 0.9}$ |
-| [**MUTAG**]{style="color:#6c1d1a"} | PersLay $89.8$ · ECP $90.0$ | RetGK $90.3$ | $\mathbf{90.9}_{\pm 1.2}$ |
+| [**COX2**]{style="color:#6c1d1a"} | PersLay $80.9$ | RetGK $81.4$ | $\mathbf{81.7}_{\pm 0.9}$ |
+| [**MUTAG**]{style="color:#6c1d1a"} | PersLay $89.8$ | RetGK $90.3$ | $\mathbf{90.9}_{\pm 1.2}$ |
 | [**NCI1**]{style="color:#6c1d1a"} | PersLay $73.5$ | WKPI $\mathbf{87.5}$ | $71.3_{\pm 0.5}$ |
 
 :::
 
 ::: {.transition-line .fragment data-fragment-index="2" .fade-up style="font-size: 1.2rem; margin-top: 0.15rem; max-width: 60em;"}
-*Leads on shape; trails where **atom labels** rule (NCI1) — the honest descriptor-blindness gap.* [[☞]{.manicule}Under the hood]{.followup-stamp .tilt-a}
+*Leads on shape; trails where **atom labels** rule (NCI1) — the honest descriptor-blindness gap.* [[☞]{.manicule}The bound]{.followup-stamp .tilt-c}
 :::
 
 ::: {.notes}
-Headline accuracy. Read the columns: the strongest diagram-based baselines, the best non-topological method, then PALACE. On Orbit5k, PALACE's 91.3% ties Persformer's 91.2 and sits within 0.5 pp of ECS's 91.8 — but PALACE is the only one that also returns a per-prediction certificate. On the chemical graphs COX2 and MUTAG, PALACE is best in the row, edging the strongest diagram and graph-kernel baselines. On NCI1 it trails WKPI's 87.5 — a node-label-aware kernel — by a wide margin: when the class signal lives in atom labels rather than shape, a purely topological descriptor cannot see it. That is the honest boundary of the method, and it is exactly why the guarantee — not just the accuracy — is the point.
-:::
-
-
-## The engine: closed-form, no cross-validation
-
-::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-Every knob is read off the training diagrams in **closed form** — *including which filtration to use*. No held-out split, anywhere.
-:::
-
-::: {.dispatches .tight .fragment data-fragment-index="1" data-title="The closed-form choices" style="font-size: 0.79em; padding: 0.45rem 1.3rem 0.35rem; margin: 0.55rem auto 0.35rem;"}
-- **Filtration $f^{\ast}$** — pick the descriptor maximizing the kernel–Mahalanobis margin $\widehat{\rho}_{\mathrm{Mah}}$ (surrogate $\widehat{\gamma}/\sqrt{K}$, $\widehat{\gamma} = \tfrac12\min_{c\neq c'}\lVert\widehat{\mu}_c - \widehat{\mu}_{c'}\rVert$) over a candidate pool — **no cross-validation**.
-- **Scale $\tau$** — mean half-persistence of the strongest $H_1$ feature.  **Radii** $r_k = \alpha\,d_{\mathrm{NN}}(p_k)$, clipped to $[\tau/2,\,4\tau]$.
-- **Weights** $w_k = K^{-1/2}$ (certificate-optimal) · **Landmarks** by farthest-point sampling.
-:::
-
-::: {.transition-line .fragment data-fragment-index="2" .fade-up style="font-size: 1.2rem; margin-top: 0.1rem; max-width: 56em;"}
-*Selection without a held-out split — the margin is **estimated**, not tuned.* [[☞]{.manicule}The bound]{.followup-stamp .tilt-d}
-:::
-
-::: {.notes}
-The engine. Everything in the PALACE pipeline is closed-form and read from the training diagrams — there is no cross-validation loop anywhere, including the choice of filtration. The filtration $f^\ast$ is chosen from a candidate pool by maximizing a closed-form kernel–Mahalanobis margin $\widehat\rho_{\mathrm{Mah}}$ (or its scalar surrogate $\widehat\gamma/\sqrt K$, where $\widehat\gamma$ is the empirical centroid margin — half the minimum distance between class centroids in the landmark-kernel RKHS). The scale $\tau$ is the mean half-persistence of the strongest $H_1$ feature; the radii are nearest-neighbor scaled and clipped; the weights are the certificate-optimal $K^{-1/2}$; the landmarks come from farthest-point sampling. The point for a statistics-minded audience: the margin $\gamma$ that will control the risk bound is *estimated* from data, not tuned on a held-out split — $\widehat\gamma$ is consistent, $|\widehat\gamma-\gamma| = O_P(\sqrt{K/m_{\min}})$.
+Headline accuracy. Read the columns: the strongest diagram-based baselines, the best non-diagram method — Euler-characteristic surfaces (ECS) or graph kernels (RetGK, WKPI) — then PALACE. Note Euler-characteristic methods like ECS/ECP are topological but *not* diagram-based, so they sit in the non-diagram column, not with the diagram vectorizations. On Orbit5k, PALACE's 91.3% ties Persformer's 91.2 and sits within 0.5 pp of ECS's 91.8 — but PALACE is the only one that also returns a per-prediction certificate. On the chemical graphs COX2 and MUTAG, PALACE is best in the row, edging both the strongest diagram baseline and the best graph kernel. On NCI1 it trails WKPI's 87.5 — a node-label-aware kernel — by a wide margin: when the class signal lives in atom labels rather than shape, a purely topological descriptor cannot see it. That is the honest boundary of the method, and it is exactly why the guarantee — not just the accuracy — is the point.
 :::
 
 
 ## The generalization bound
+
+::: {.paper-stamp}
+Full statistical treatment in the paper
+:::
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
 The expressiveness floor $\rho^{-}$ lower-bounds the class **margin** $\gamma$ — and $\gamma$ is the only quantity the statistics turn on.
 :::
 
 ::: {.def-box .fragment data-fragment-index="1" data-title="Excess-risk bound · RKHS" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;"}
-The additive **landmark kernel** lifts $\Phi$ into an RKHS; with $k$ classes, $K$ landmarks, and margin $\gamma$,
+The additive **landmark kernel** $k_{\mathcal{L}}(A,B) = \sum_{k} \exp\!\bigl(-(\Phi_k(A)-\Phi_k(B))^2/2\sigma^2\bigr)$ — one Gaussian per coordinate — lifts $\Phi$ into an RKHS with $k_{\mathcal{L}}(A,A)=K$, so $\lVert\Phi\rVert=\sqrt{K}$. With $k$ classes, $K$ landmarks, and margin $\gamma$,
 $$ \mathcal{R}(\hat{f}) \;\leq\; \widehat{\mathcal{R}}_{\rho}(\hat{f}) \;+\; \frac{4(k-1)\sqrt{K}}{\gamma\,\sqrt{m_{\min}}} \;+\; O\!\Bigl(\sqrt{\tfrac{\log(k/\delta)}{m_{\min}}}\Bigr). $$
 :::
 
-::: {.dispatches .tight .fragment data-fragment-index="2" data-title="Matched · and certified" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.3rem auto 0.3rem;"}
+::: {.dispatches .tight .fragment .nonincremental data-fragment-index="2" data-title="Matched · and certified" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.3rem auto 0.3rem;"}
 - **Minimax — matched** — a **Fano-packing** lower bound $\gtrsim \sqrt{K}/(\gamma\sqrt{m})$ meets the rate, closing the polynomial gap PLACE left open.
 - **Certified prediction** *(pointer)* — nearest-centroid with a *training-time* agreement diagnostic $r_m < \widehat{\Delta}/4$: attests empirical–population **agreement**, not per-prediction correctness (fires 3/11).
 :::
@@ -714,17 +739,18 @@ The additive landmark kernel lifts $\Phi$ into an RKHS with $\sup_A\lVert\Phi\rV
 ## What's still open
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;"}
-Four questions for the room — where I would most value your input.
+Five questions for the room — where I would most value your input.
 :::
 
-::: {.dispatches .fragment data-fragment-index="1" data-title="Open problems" style="font-size: 0.78em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;"}
-- **Completeness** — how close is the landmark embedding to a *complete* (injective) invariant of $(\mathcal{D}, d_{\mathcal{B}})$? When does the descriptor determine the diagram?
-- **Beyond persistence** — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?
-- **Optimal placement** — FPS $2$-approximates the $k$-center radius; is the gap to *optimal* placement real, and what is the exact budget frontier?
-- **Chemistry & biology** — which concrete separations — conformers, polymorphs — can the descriptor actually unlock?
+::: {.dispatches .tight .fragment .nonincremental data-fragment-index="1" data-title="Open problems" style="font-size: 0.75em; padding: 0.4rem 1.3rem 0.3rem; margin: 0.5rem auto 0.3rem;"}
+- **Completeness** — how close is the descriptor to a *complete* (injective) invariant of $(\mathcal{D}, d_{\mathcal{B}})$?
+- **Beyond persistence** — does the lower-bound program transfer to other point-cloud / graph invariants?
+- **Multiparameter persistence** — no complete invariant, no canonical bottleneck metric: can the program yield an *expressive* descriptor there at all?
+- **Optimal placement** — FPS is a $2$-approximation; is the gap to *optimal* placement real, and what is the budget frontier?
+- **Chemistry & biology** — which concrete separations — conformers, polymorphs — can the descriptor unlock?
 :::
 
-::: {.transition-line .fragment data-fragment-index="2" .fade-up}
+::: {.transition-line .fragment data-fragment-index="2" .fade-up style="margin-top: 0.15rem;"}
 *The thread: a **usable lower bound** is what makes a descriptor honest.* [[☞]{.manicule}Thank you]{.followup-stamp .tilt-b}
 :::
 
@@ -735,9 +761,11 @@ One — completeness: our embedding has a positive lower bound, but how close is
 
 Two — beyond persistence: the program is "find a feature map with a computable lower distortion bound." Does it transfer to the point-cloud and graph invariants other speakers here study?
 
-Three — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier?
+Three — multiparameter persistence: this is the hard one. Multiparameter modules have no complete discrete invariant and no canonical bottleneck-type metric, so even *stating* an expressiveness bound is open. Can the landmark / lower-bound program be set up there at all?
 
-Four — the applications: which concrete chemical and biological separations can the descriptor unlock? That is where I would most like the discussion to go.
+Four — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier?
+
+Five — the applications: which concrete chemical and biological separations can the descriptor unlock? That is where I would most like the discussion to go.
 
 The thread through all of it: a usable lower bound on distortion is what makes a topological descriptor honest — able to tell genuinely different structures apart.
 :::
