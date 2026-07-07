@@ -1175,18 +1175,20 @@ html body div.reveal div.slides section.section-divider > h2 {
 }
 // Section-divider plates should dominate the slide visually.
 .reveal section.section-divider .plate {
-  width: 58% !important;
-  max-width: 760px !important;
-  margin: 0.8rem auto 0.3rem !important;
+  width: fit-content !important;
+  max-width: 90% !important;
+  margin: 0.5rem auto 0.2rem !important;
   padding: 0.6rem !important;
 }
+// Drive size by height and let the frame shrink-wrap the art, so there is
+// no interior pillarbox — the double-rule hugs the drawing at full size.
 .reveal section.section-divider .plate img,
 .reveal section.section-divider .plate svg {
   display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  max-height: 30vh !important;
+  width: auto !important;
+  height: 44vh !important;
+  max-width: 88vw !important;
+  max-height: 44vh !important;
 }
 .reveal section.section-divider .plate-caption {
   font-size: 0.95rem;
