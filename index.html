@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.7.29">
 
   <meta name="author" content="Sushovan Majhi">
-  <title>Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors</title>
+  <title>PALACE: Closed-Form, Isometry-Invariant Certificates for Geometric Classification via Adaptive-Landmark Persistence Kernels</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-f05e4ef8da2fff9370a29599298d1009.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-6367144b4552252685a7ef2460c37465.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -143,8 +143,7 @@
     <div class="slides">
 
 <section class="quarto-title-block center">
-  <h1 class="title">Same or Different? A Usable Lower Bound on Distortion for Persistence Descriptors</h1>
-  <p class="subtitle"><em>the expressiveness of topological descriptors — what stability alone cannot promise</em></p>
+  <h1 class="title">PALACE: Closed-Form, Isometry-Invariant Certificates for Geometric Classification via Adaptive-Landmark Persistence Kernels</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -163,8 +162,7 @@ Sushovan Majhi
 <p><img data-src="assets/section-i-plate.svg"></p>
 </div>
 <aside class="notes">
-<p>Section I — the question.</p>
-<p>The workshop asks two things: when are two coordinate-given structures the <em>same</em> shape, and <em>how much</em> do they differ? For molecules and materials, a useful descriptor must separate shapes that genuinely differ — isomers, conformers, polymorphs, fold states — while ignoring rigid motion and atom labeling. Topological descriptors are coordinate-free and stable, which is why they are appealing; but stability alone is blind to the fine geometric variation that distinguishes these objects. The load-bearing property is <em>expressiveness</em> — a usable lower bound on distortion.</p>
+<p>Section One — the expressiveness question: when are two shapes the same, and when they differ, how much? The property that does the real work is expressiveness — a usable lower bound on distortion.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -180,19 +178,22 @@ Sushovan Majhi
 <section class="slide level2">
 <h2>Same or different — and how much?</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
-<p>For molecules and materials, the descriptors that earn their place tell apart shapes that genuinely differ — <strong>isomers, conformers, polymorphs, fold states</strong> — while ignoring what should not matter: <strong>rigid motion</strong> and <strong>atom labeling</strong>.</p>
+<p>For molecules and materials, the descriptors that earn their place tell apart shapes that genuinely differ — <strong>isomers, conformers, polymorphs</strong> — while ignoring what should not matter: <strong>rigid motion</strong> and <strong>atom labeling</strong>.</p>
 </div>
-<div class="dispatches fragment" data-title="The workshop's two questions" style="font-size: 0.82em; padding: 0.6rem 1.3rem 0.45rem; margin: 0.8rem auto 0.4rem;">
+<div class="fragment" style="margin: 0.1rem auto 0; width: 43%;">
+<p><img data-src="assets/same-or-different.svg"></p>
+</div>
+<div class="dispatches fragment" data-title="The workshop's two questions" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.25rem; margin: 0.3rem auto 0.2rem;">
 <ul>
 <li class="fragment"><strong>Same or different?</strong> — when are two coordinate-given structures the <em>same</em> shape, up to the symmetries we choose to ignore?</li>
 <li class="fragment"><strong>How much different?</strong> — a <em>distance</em> on shape that stays stable under perturbation of the coordinates.</li>
 </ul>
 </div>
-<div class="transition-line fragment fade-up">
+<div class="transition-line fragment fade-up" style="font-size: 1.18rem; margin-top: 0; padding: 0.12em 1em 0.02em;">
 <p><em>A good descriptor must answer <strong>both</strong> — and answer them faithfully.</em> <span class="followup-stamp tilt-a">To follow →</span></p>
 </div>
 <aside class="notes">
-<p>Same or different, and how much. This is the workshop’s organizing pair of questions, and it is exactly the classification problem in chemistry and biology. Two molecules with the same connectivity but different geometry — isomers — should read as different. Conformers, polymorphs, fold states — same story. But the descriptor must not be fooled by rigid motion or by how we happen to label the atoms. So we need a map that is invariant to the nuisance symmetries, yet still separates what is genuinely distinct, and varies continuously so that “how much different” makes sense.</p>
+<p>Let me make that concrete. “Same or different” is exactly the classification problem in chemistry and biology. Take two molecules built from the same atoms but wired into a different structure — isomers. They should read as different. Conformers, polymorphs — same story. But the descriptor must not be fooled by rigid motion, or by the arbitrary labels we happen to put on the atoms. So we need a map that is invariant to those nuisance symmetries, yet still separates what is genuinely distinct — and that varies continuously, so that “how much different” even makes sense. Two questions; a good descriptor has to answer both, and answer them faithfully.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -206,30 +207,69 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Two lenses on one question</h2>
+<h2>The task: classification, at scale</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
-<p><strong>Rigidity theory</strong> and <strong>geometric data science</strong> chase the same prize: invariants that <em>tell structures apart</em> and <em>vary continuously</em>.</p>
+<p>The same question at scale: given a labeled corpus of <strong>point clouds</strong> or <strong>molecular graphs</strong>, predict the class of a new instance. Standard benchmarks anchor the talk.</p>
 </div>
-<div class="dispatches fragment" data-title="Why a topological descriptor" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.35rem;">
+<div style="width:fit-content; max-width:56em; margin:0.15rem auto 0.4rem; padding:0.26rem 1.4rem 0.3rem; background:var(--paper-soft); border-top:2px solid var(--oxblood); border-bottom:2px solid var(--oxblood); text-align:center; line-height:1.35;">
+<p><span style="font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:1.4rem; color:var(--oxblood); vertical-align:-0.12em;">☞</span> <span style="font-family:var(--smallcaps); font-size:0.72rem; letter-spacing:0.2em; color:var(--oxblood); margin:0 0.55em;">Notice to the reader</span> <span style="font-family:var(--display); font-style:italic; font-size:1.14rem; color:var(--ink);">— no machine-learning background is needed to follow this talk.</span> <span style="font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:1.4rem; color:var(--oxblood); vertical-align:-0.12em; margin-left:0.55em;">☜</span></p>
+</div>
+<div class="dataset-cards">
+<div class="dataset-card fragment" data-fragment-index="1">
+<p><img data-src="assets/dataset-orbit5k.svg"></p>
+<p><strong>ORBIT5K</strong></p>
+<p><code>‹5 000›</code> point clouds · five orbit-dynamics classes. <em>Canonical TDA point-cloud benchmark.</em></p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="2">
+<p><img data-src="assets/dataset-mutag.svg"></p>
+<p><strong>MUTAG</strong></p>
+<p><code>‹188›</code> molecular graphs · <em>mutagenic</em> vs.&nbsp;<em>non-mutagenic</em>. <em>Small, binary, clean.</em></p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="3">
+<p><img data-src="assets/dataset-nci1.svg"></p>
+<p><strong>NCI1</strong></p>
+<p><code>‹4 110›</code> compounds · active vs.&nbsp;inactive in a cancer-cell screen. <em>Node-label-dominated.</em></p>
+</div>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="4" style="font-size: 1.28rem; margin-top: 0.35rem; max-width: 52em;">
+<p><em>A classifier is only as strong as the descriptor beneath it.</em> <span class="followup-stamp tilt-d">Why topology →</span></p>
+</div>
+<aside class="notes">
+<p>“Same or different” isn’t just a framing device — it <em>is</em> a classification task, and PALACE is a classifier. Standard benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And chemical graph datasets close to this workshop’s applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen (a further chemical set, COX2, joins them in the results table). Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. So the real question now is a practical one: what makes a topological descriptor good enough to tell these classes apart? That is where we turn next.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Why a topological descriptor?</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.35rem;">
+<p>We want an invariant that <strong>tells structures apart</strong> and <strong>varies continuously</strong>. Persistence is a strong candidate — for three reasons.</p>
+</div>
+<div class="dispatches fragment" data-title="What topology gives us" style="font-size: 0.82em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;">
 <ul>
 <li class="fragment"><strong>Coordinate-free</strong> — invariant to rigid motion and relabeling, by construction.</li>
 <li class="fragment"><strong>Multi-scale</strong> — persistence reads shape across <em>all</em> distance scales at once.</li>
 <li class="fragment"><strong>Stable</strong> — a small perturbation of the data moves the descriptor only a little.</li>
 </ul>
 </div>
-<div class="dispatches fragment" data-title="The rigidity parallel" style="font-size: 0.8em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.55rem auto 0.35rem;">
+<div class="dispatches fragment" data-title="What it doesn't give us" style="font-size: 0.82em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.55rem auto 0.35rem;">
 <ul>
-<li class="fragment">A bar-joint framework is <em>rigid</em> when its edge lengths pin the shape up to rigid motion — a <strong>completeness</strong> question: do the invariants determine the structure?</li>
-<li class="fragment">The descriptor question is the same in spirit: does <span class="math inline">\Phi</span> separate what is genuinely distinct? That is <strong>expressiveness</strong>.</li>
+<li class="fragment">Invariance and stability come <em>for free</em>. The one thing topology does <strong>not</strong> hand us is the power to tell genuinely different shapes apart — <strong>expressiveness</strong>. Closing that gap, with a computable lower bound, is what PALACE is built to do.</li>
 </ul>
 </div>
-<div class="transition-line fragment fade-up">
-<p><em>Topology hands us invariance and stability for free. Expressiveness is the part we must earn.</em> <span class="followup-stamp tilt-b">The four tests →</span></p>
+<div class="transition-line fragment fade-up" style="font-size: 1.2rem; margin-top: 0.1rem; max-width: 52em;">
+<p><em>Invariance and stability come free — <strong>expressiveness</strong> must be earned.</em> <span class="followup-stamp tilt-b">The four tests →</span></p>
 </div>
 <aside class="notes">
-<p>Two lenses on one question. Rigidity theory and geometric data science sit on either side of this workshop, and they are after the same thing: invariants that distinguish structures (completeness) and that behave continuously (stability / bi-Lipschitz). That is why topological descriptors belong in this conversation.</p>
-<p>Why topology in particular: persistence is coordinate-free — invariant to rigid motion and relabeling by construction; multi-scale — it reads geometry across all scales at once; and stable — the stability theorem guarantees small input changes give small descriptor changes.</p>
-<p>The rigidity parallel is worth dwelling on: a bar-joint framework is rigid exactly when its edge-length invariants determine the shape up to rigid motion — a completeness question. Our descriptor question is the same in spirit: does the feature map separate genuinely-distinct shapes? That separating power is what I am calling expressiveness, and it is the part topology does not hand us for free.</p>
+<p>Why a topological descriptor at all? We want a map that tells structures apart and varies continuously — and persistence is a strong candidate, for three reasons. It is coordinate-free: invariant to rigid motion and to how we label the atoms, by construction. It is multi-scale: it reads geometry across all distance scales at once. And it is stable: a small change in the input moves the descriptor only a little. Here is the catch: those first two — invariance and stability — come essentially for free. The one thing topology does not hand us is the power to tell genuinely different shapes apart — to guarantee that two distinct structures land far apart in the descriptor. That separating power is expressiveness, and closing that gap with a computable lower bound is what PALACE is built to do.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -247,26 +287,102 @@ Sushovan Majhi
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
 <p>A feature map <span class="math inline">\Phi : \mathcal{D} \to \mathbb{R}^{\ell}</span> turns a shape summary into a vector a classifier can use. Four tests decide whether it is <em>honest</em>.</p>
 </div>
-<div class="dispatches fragment" data-title="The band" style="font-size: 0.8em; padding: 0.55rem 1.3rem 0.4rem; margin: 0.8rem auto 0.4rem;">
+<div class="plate" style="max-width: 980px; margin: 0.35rem auto 1.1rem;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 762 110">
+<g>
+<line x1="64" y1="48" x2="126" y2="48" stroke="#c8b894" stroke-width="0.8" stroke-dasharray="2.5 2.5" opacity="0.75"></line>
+<g fill="#6c1d1a" stroke="none">
+<circle cx="67" cy="30" r="2.2"></circle><circle cx="74" cy="25" r="2.2"></circle><circle cx="82" cy="29" r="2.2"></circle>
+<circle cx="88" cy="35" r="2.2"></circle><circle cx="81" cy="40" r="2.2"></circle><circle cx="71" cy="40" r="2.2"></circle>
+<circle cx="65" cy="36" r="2.2"></circle><circle cx="77" cy="33" r="2.2"></circle>
+</g>
+<g fill="#2b211a" stroke="none">
+<circle cx="102" cy="30" r="2.2"></circle><circle cx="109" cy="25" r="2.2"></circle><circle cx="117" cy="29" r="2.2"></circle>
+<circle cx="123" cy="35" r="2.2"></circle><circle cx="116" cy="40" r="2.2"></circle><circle cx="106" cy="40" r="2.2"></circle>
+<circle cx="100" cy="36" r="2.2"></circle><circle cx="112" cy="33" r="2.2"></circle>
+</g>
+<g stroke="#6c1d1a" stroke-width="1.1" stroke-linecap="round" fill="none">
+<line x1="67" y1="58" x2="83" y2="54"></line>
+<line x1="83" y1="54" x2="89" y2="67"></line>
+<line x1="67" y1="58" x2="75" y2="72"></line>
+<line x1="75" y1="72" x2="89" y2="67"></line>
+<line x1="83" y1="54" x2="75" y2="72"></line>
+</g>
+<g fill="#f5efde" stroke="#6c1d1a" stroke-width="1.1">
+<circle cx="67" cy="58" r="3.0"></circle><circle cx="83" cy="54" r="3.0"></circle>
+<circle cx="89" cy="67" r="3.0"></circle><circle cx="75" cy="72" r="3.0"></circle>
+</g>
+<g stroke="#2b211a" stroke-width="1.1" stroke-linecap="round" fill="none">
+<line x1="103" y1="58" x2="119" y2="54"></line>
+<line x1="119" y1="54" x2="125" y2="67"></line>
+<line x1="103" y1="58" x2="111" y2="72"></line>
+<line x1="111" y1="72" x2="125" y2="67"></line>
+<line x1="119" y1="54" x2="111" y2="72"></line>
+</g>
+<g fill="#f5efde" stroke="#2b211a" stroke-width="1.1">
+<circle cx="103" cy="58" r="3.0"></circle><circle cx="119" cy="54" r="3.0"></circle>
+<circle cx="125" cy="67" r="3.0"></circle><circle cx="111" cy="72" r="3.0"></circle>
+</g>
+<text x="95" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">LABELED SHAPES</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9">
+<line x1="145" y1="48" x2="205" y2="48"></line>
+<path d="M 197 43 L 205 48 L 197 53"></path>
+</g>
+<rect x="238" y="26" width="44" height="44" rx="2" fill="none" stroke="#2b211a" stroke-width="1.2"></rect>
+<text x="260" y="56" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="24" text-anchor="middle">Φ</text>
+<text x="260" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">FEATURE MAP</text>
+</g>
+<g class="fragment" data-fragment-index="3">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9">
+<line x1="315" y1="48" x2="375" y2="48"></line>
+<path d="M 367 43 L 375 48 L 367 53"></path>
+</g>
+<g stroke="#2b211a" fill="none" stroke-width="1.0">
+<path d="M 435 28 L 428 28 L 428 68 L 435 68"></path>
+<path d="M 465 28 L 472 28 L 472 68 L 465 68"></path>
+</g>
+<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="11" text-anchor="middle">
+<text x="450" y="42">v₁</text>
+<text x="450" y="52">v₂</text>
+<text x="450" y="62">⋮</text>
+</g>
+<text x="450" y="88" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12" text-anchor="middle">ℝ<tspan baseline-shift="super" font-size="0.7em" dx="1">ℓ</tspan></text>
+</g>
+<g class="fragment" data-fragment-index="4">
+<g stroke="#6c1d1a" fill="none" stroke-width="0.9">
+<line x1="495" y1="48" x2="555" y2="48"></line>
+<path d="M 547 43 L 555 48 L 547 53"></path>
+</g>
+<polygon points="587,24 643,24 643,34 587,62" fill="#6c1d1a" fill-opacity="0.10" stroke="none"></polygon>
+<polygon points="587,62 643,34 643,72 587,72" fill="#2b211a" fill-opacity="0.07" stroke="none"></polygon>
+<rect x="587" y="24" width="56" height="48" fill="none" stroke="#c8b894" stroke-width="0.6" stroke-dasharray="2 2"></rect>
+<line x1="587" y1="62" x2="643" y2="34" stroke="#2b211a" stroke-width="1.0" stroke-dasharray="3 2"></line>
+<g fill="#6c1d1a" stroke="none">
+<circle cx="598" cy="35" r="1.9"></circle><circle cx="604" cy="42" r="1.9"></circle><circle cx="609" cy="34" r="1.9"></circle><circle cx="602" cy="46" r="1.9"></circle><circle cx="608" cy="48" r="1.9"></circle>
+</g>
+<g fill="#2b211a" stroke="none">
+<circle cx="619" cy="52" r="1.9"></circle><circle cx="626" cy="50" r="1.9"></circle><circle cx="632" cy="57" r="1.9"></circle><circle cx="622" cy="59" r="1.9"></circle><circle cx="629" cy="61" r="1.9"></circle>
+</g>
+<text x="615" y="80" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="8" letter-spacing="0.6" text-anchor="middle">CLASSIFIER IN</text>
+<text x="615" y="89" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="8" letter-spacing="0.6" text-anchor="middle">HILBERT SPACE</text>
+</g>
+</svg>
+</div>
+<div class="dispatches tight fragment" data-fragment-index="5" data-title="The band" style="font-size: 0.8em; padding: 0.4rem 1.35rem 0.35rem; margin: 0.75rem auto 0.35rem;">
 <ul>
 <li class="fragment"><strong>Invariance</strong> — <span class="math inline">\Phi(X) = \Phi(g \cdot X)</span> for every symmetry <span class="math inline">g</span> (relabeling; rigid motion).</li>
-<li class="fragment"><strong>Stability</strong> — <span class="math inline">\|\Phi(X) - \Phi(X')\| \leq \rho^{+}\, d(X, X')</span>: close inputs ⇒ close outputs.</li>
-<li class="fragment"><strong>Discriminability</strong> — <span class="math inline">\|\Phi(X) - \Phi(X')\| \geq \rho^{-}\, d(X, X')</span>: distant inputs ⇒ distant outputs.</li>
+<li class="fragment"><strong>Stability</strong> <em>(the ceiling)</em> — <span class="math inline">\|\Delta\Phi\| \leq \rho^{+}\, d</span>.</li>
+<li class="fragment"><strong>Discriminability</strong> <em>(the floor)</em> — <span class="math inline">\|\Delta\Phi\| \geq \rho^{-}\, d</span>.</li>
 <li class="fragment"><strong>Sample-efficient</strong> — informative even when training labels are scarce.</li>
 </ul>
 </div>
-<div class="transition-line fragment fade-up">
+<div class="transition-line fragment fade-up" data-fragment-index="6" style="font-size: 1.22rem; margin-top: 0.2rem; max-width: 52em;">
 <p><em>Stability is the easy half. The load-bearing half is <span class="math inline">\rho^{-}</span> — <strong>expressiveness</strong>.</em> <span class="followup-stamp tilt-c">Persistence, first →</span></p>
 </div>
 <aside class="notes">
-<p>Four tests for an honest feature map. The pipeline is standard: a shape goes in, <span class="math inline">\Phi</span> produces a vector in <span class="math inline">\mathbb{R}^\ell</span>, a classifier separates classes.</p>
-<ul>
-<li>Invariance: <span class="math inline">\Phi</span> is unchanged by the nuisance symmetries.</li>
-<li>Stability: close inputs give close outputs — the upper constant <span class="math inline">\rho^+</span>.</li>
-<li>Discriminability: distant inputs give distant outputs — the lower constant <span class="math inline">\rho^-</span>. Together, stability and discriminability sandwich the descriptor in a <em>band</em>: <span class="math inline">\rho^- d \le \|\Delta\Phi\| \le \rho^+ d</span>.</li>
-<li>Sample-efficiency: informative when labels are scarce — the regime for molecular datasets.</li>
-</ul>
-<p>The whole talk lives on the lower half of the band. Stability — the upper bound — is classical and easy to get. The lower bound <span class="math inline">\rho^-</span> is what certifies that the descriptor can still tell molecules apart. That is expressiveness, and it is what we spend the rest of the time on.</p>
+<p>So here are four tests for an honest feature map. The pipeline is standard — a shape goes in, Phi produces a vector, a classifier separates the classes. First, invariance: Phi is unchanged by the nuisance symmetries. Second, stability: close inputs give close outputs — that is the upper constant, rho-plus, the ceiling. Third, discriminability: distant inputs give distant outputs — the lower constant, rho-minus, the floor. Together they sandwich the descriptor in a band: rho-minus times the distance below, rho-plus times the distance above. And fourth, sample-efficiency: it has to stay informative when labels are scarce — which is exactly the regime for molecular datasets. Here is the whole point. Stability, the upper half, is classical and easy to get. The load-bearing half is rho-minus — the guarantee that the descriptor can still tell genuinely different molecules apart. That is expressiveness, and it is what the rest of the talk is about.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -286,7 +402,7 @@ Sushovan Majhi
 <p><img data-src="assets/section-ii-plate.svg"></p>
 </div>
 <aside class="notes">
-<p>Section II — the objects and the right notion of a faithful embedding. We define the persistence diagram and the bottleneck distance with small examples, then the notion that captures expressiveness: a coarse embedding into Hilbert space, with its lower control function <span class="math inline">\rho^-</span>. Finally, why the standard vectorizations only ever bound one side.</p>
+<p>Section Two — the objects and the right notion of a faithful embedding: the persistence diagram, the bottleneck distance, and a coarse embedding into Hilbert space whose lower control function <span class="math inline">\rho^-</span> is exactly expressiveness.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -300,63 +416,35 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>The descriptor: persistence diagrams</h2>
-<div class="standfirst">
-<p><strong>Persistence diagrams</strong>: the multi-scale shape summary — <em>invariant</em>, <em>stable</em>, <em>dimension-aware</em>. But they live in the <em>wrong space</em>.</p>
+<h2>What <em>is</em> a persistence diagram?</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
+<p>Grow a ball around every point and <strong>watch the loops</strong> (<span class="math inline">H_1</span>) open and close. Each loop is one point in the diagram — its distance from the diagonal is how long it lasts.</p>
 </div>
-<div class="plate fragment" data-fragment-index="1">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 95">
-<g>
-<g fill="#6c1d1a" stroke="none">
-<circle cx="116" cy="48" r="2.2"></circle><circle cx="113" cy="56" r="2.2"></circle><circle cx="106" cy="61" r="2.2"></circle><circle cx="98" cy="61" r="2.2"></circle><circle cx="91" cy="56" r="2.2"></circle><circle cx="88" cy="48" r="2.2"></circle><circle cx="91" cy="40" r="2.2"></circle><circle cx="98" cy="35" r="2.2"></circle><circle cx="106" cy="35" r="2.2"></circle><circle cx="113" cy="40" r="2.2"></circle>
-</g>
-<text x="102" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">POINT CLOUD</text>
-</g>
-<g class="fragment" data-fragment-index="2">
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="138" y1="48" x2="198" y2="48"></line><path d="M 190 43 L 198 48 L 190 53"></path></g>
-<g fill="#6c1d1a" fill-opacity="0.13" stroke="none">
-<circle cx="258" cy="48" r="5"></circle><circle cx="255" cy="56" r="5"></circle><circle cx="248" cy="61" r="5"></circle><circle cx="240" cy="61" r="5"></circle><circle cx="233" cy="56" r="5"></circle><circle cx="230" cy="48" r="5"></circle><circle cx="233" cy="40" r="5"></circle><circle cx="240" cy="35" r="5"></circle><circle cx="248" cy="35" r="5"></circle><circle cx="255" cy="40" r="5"></circle>
-</g>
-<g stroke="#6c1d1a" stroke-width="0.7" fill="none">
-<line x1="258" y1="48" x2="255" y2="56"></line><line x1="255" y1="56" x2="248" y2="61"></line><line x1="248" y1="61" x2="240" y2="61"></line><line x1="240" y1="61" x2="233" y2="56"></line><line x1="233" y1="56" x2="230" y2="48"></line><line x1="230" y1="48" x2="233" y2="40"></line><line x1="233" y1="40" x2="240" y2="35"></line><line x1="240" y1="35" x2="248" y2="35"></line><line x1="248" y1="35" x2="255" y2="40"></line><line x1="255" y1="40" x2="258" y2="48"></line>
-</g>
-<g fill="#6c1d1a" stroke="none">
-<circle cx="258" cy="48" r="2.2"></circle><circle cx="255" cy="56" r="2.2"></circle><circle cx="248" cy="61" r="2.2"></circle><circle cx="240" cy="61" r="2.2"></circle><circle cx="233" cy="56" r="2.2"></circle><circle cx="230" cy="48" r="2.2"></circle><circle cx="233" cy="40" r="2.2"></circle><circle cx="240" cy="35" r="2.2"></circle><circle cx="248" cy="35" r="2.2"></circle><circle cx="255" cy="40" r="2.2"></circle>
-</g>
-<text x="244" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">FILTRATION</text>
-</g>
-<g class="fragment" data-fragment-index="3">
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="290" y1="48" x2="350" y2="48"></line><path d="M 342 43 L 350 48 L 342 53"></path></g>
-<g stroke-linecap="round">
-<line x1="356" y1="30" x2="456" y2="30" stroke="#2b211a" stroke-width="1.8"></line><line x1="356" y1="38" x2="366" y2="38" stroke="#2b211a" stroke-width="1.5"></line><line x1="356" y1="44" x2="371" y2="44" stroke="#2b211a" stroke-width="1.5"></line><line x1="356" y1="50" x2="364" y2="50" stroke="#2b211a" stroke-width="1.5"></line><line x1="356" y1="56" x2="369" y2="56" stroke="#2b211a" stroke-width="1.5"></line><line x1="380" y1="64" x2="440" y2="64" stroke="#6c1d1a" stroke-width="2.2"></line>
-</g>
-<text x="406" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">BARCODE</text>
-</g>
-<g class="fragment" data-fragment-index="4">
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="462" y1="48" x2="522" y2="48"></line><path d="M 514 43 L 522 48 L 514 53"></path></g>
-<g stroke="#2b211a" fill="none" stroke-width="0.8"><line x1="540" y1="68" x2="640" y2="68"></line><line x1="540" y1="68" x2="540" y2="26"></line></g>
-<line x1="540" y1="68" x2="582" y2="26" stroke="#57473a" stroke-width="0.6" stroke-dasharray="2 2" fill="none"></line>
-<circle cx="548" cy="40" r="2.4" fill="#6c1d1a" stroke="none"></circle>
-<circle cx="560" cy="52" r="2.4" fill="#6c1d1a" stroke="none"></circle>
-<text x="644" y="71" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9">b</text>
-<text x="537" y="24" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9">d</text>
-<text x="588" y="88" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.3" text-anchor="middle">DIAGRAM</text>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 388" preserveaspectratio="xMidYMid meet" style="max-height:430px;width:100%;" font-family="EB Garamond, Georgia, serif"><line x1="378" y1="40" x2="378" y2="336" stroke="#c8b894" stroke-width="0.8"></line><g stroke="#2b211a" stroke-width="0.9" fill="none"><line x1="430" y1="318" x2="668.4" y2="318"></line><line x1="430" y1="318" x2="430" y2="79.6"></line><path d="M 662.4 314 L 668.4 318 L 662.4 322"></path><path d="M 426 85.6 L 430 79.6 L 434 85.6"></path></g><line x1="430" y1="318" x2="660" y2="88" stroke="#2b211a" stroke-width="0.7" stroke-dasharray="5 3" opacity="0.55"></line><text x="660.4" y="334" fill="#57473a" font-style="italic" font-size="12" text-anchor="end">birth (ε)</text><text x="424" y="89.6" fill="#57473a" font-style="italic" font-size="12" text-anchor="end">death (ε)</text><text x="654.4" y="121.6" fill="#57473a" font-style="italic" font-size="12" text-anchor="end">only H<tspan baseline-shift="sub" font-size="0.68em">1</tspan> (loops)</text><g fill="#2b211a" stroke="#f5efde" stroke-width="0.6"><circle cx="178.5" cy="184.8" r="2.5"></circle><circle cx="178.9" cy="209.4" r="2.5"></circle><circle cx="159.6" cy="226.3" r="2.5"></circle><circle cx="131.8" cy="231.8" r="2.5"></circle><circle cx="108.8" cy="234.8" r="2.5"></circle><circle cx="91.7" cy="220.2" r="2.5"></circle><circle cx="77.8" cy="196.3" r="2.5"></circle><circle cx="81.8" cy="172.5" r="2.5"></circle><circle cx="91.8" cy="154.6" r="2.5"></circle><circle cx="107.8" cy="131.6" r="2.5"></circle><circle cx="135.2" cy="130.2" r="2.5"></circle><circle cx="158.7" cy="139.4" r="2.5"></circle><circle cx="170.9" cy="160.3" r="2.5"></circle><circle cx="311.7" cy="172.6" r="2.5"></circle><circle cx="297.1" cy="188.9" r="2.5"></circle><circle cx="280.6" cy="197.5" r="2.5"></circle><circle cx="257.4" cy="195.6" r="2.5"></circle><circle cx="246.4" cy="173.0" r="2.5"></circle><circle cx="263.9" cy="154.6" r="2.5"></circle><circle cx="279.6" cy="143.1" r="2.5"></circle><circle cx="298.9" cy="151.2" r="2.5"></circle><circle cx="253.0" cy="267.0" r="2.5"></circle><circle cx="264.0" cy="278.0" r="2.5"></circle><circle cx="253.0" cy="289.0" r="2.5"></circle><circle cx="242.0" cy="278.0" r="2.5"></circle></g><g class="fragment current-visible" data-fragment-index="2"><circle cx="178.5" cy="184.8" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="178.9" cy="209.4" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="159.6" cy="226.3" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="131.8" cy="231.8" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="108.8" cy="234.8" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.7" cy="220.2" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="77.8" cy="196.3" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="81.8" cy="172.5" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.8" cy="154.6" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="107.8" cy="131.6" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="135.2" cy="130.2" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="158.7" cy="139.4" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="170.9" cy="160.3" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="311.7" cy="172.6" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="297.1" cy="188.9" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="280.6" cy="197.5" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="257.4" cy="195.6" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="246.4" cy="173.0" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="263.9" cy="154.6" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="279.6" cy="143.1" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="298.9" cy="151.2" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="267.0" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="264.0" cy="278.0" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="289.0" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="242.0" cy="278.0" r="8" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="278.0" r="13" fill="none" stroke="#6c1d1a" stroke-width="1.4" stroke-dasharray="4 3"></circle></g><g class="fragment current-visible" data-fragment-index="3"><circle cx="178.5" cy="184.8" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="178.9" cy="209.4" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="159.6" cy="226.3" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="131.8" cy="231.8" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="108.8" cy="234.8" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.7" cy="220.2" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="77.8" cy="196.3" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="81.8" cy="172.5" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.8" cy="154.6" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="107.8" cy="131.6" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="135.2" cy="130.2" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="158.7" cy="139.4" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="170.9" cy="160.3" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="311.7" cy="172.6" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="297.1" cy="188.9" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="280.6" cy="197.5" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="257.4" cy="195.6" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="246.4" cy="173.0" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="263.9" cy="154.6" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="279.6" cy="143.1" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="298.9" cy="151.2" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="267.0" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="264.0" cy="278.0" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="289.0" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="242.0" cy="278.0" r="12" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle></g><g class="fragment current-visible" data-fragment-index="4"><circle cx="178.5" cy="184.8" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="178.9" cy="209.4" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="159.6" cy="226.3" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="131.8" cy="231.8" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="108.8" cy="234.8" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.7" cy="220.2" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="77.8" cy="196.3" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="81.8" cy="172.5" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.8" cy="154.6" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="107.8" cy="131.6" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="135.2" cy="130.2" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="158.7" cy="139.4" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="170.9" cy="160.3" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="311.7" cy="172.6" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="297.1" cy="188.9" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="280.6" cy="197.5" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="257.4" cy="195.6" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="246.4" cy="173.0" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="263.9" cy="154.6" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="279.6" cy="143.1" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="298.9" cy="151.2" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="267.0" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="264.0" cy="278.0" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="289.0" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="242.0" cy="278.0" r="14" fill="#6c1d1a" fill-opacity="0.1" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="128.7" cy="184.0" r="54" fill="none" stroke="#6c1d1a" stroke-width="1.4" stroke-dasharray="4 3"></circle><circle cx="279.4" cy="172.1" r="34" fill="none" stroke="#6c1d1a" stroke-width="1.4" stroke-dasharray="4 3"></circle></g><g class="fragment current-visible" data-fragment-index="5"><circle cx="178.5" cy="184.8" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="178.9" cy="209.4" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="159.6" cy="226.3" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="131.8" cy="231.8" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="108.8" cy="234.8" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.7" cy="220.2" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="77.8" cy="196.3" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="81.8" cy="172.5" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.8" cy="154.6" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="107.8" cy="131.6" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="135.2" cy="130.2" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="158.7" cy="139.4" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="170.9" cy="160.3" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="311.7" cy="172.6" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="297.1" cy="188.9" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="280.6" cy="197.5" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="257.4" cy="195.6" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="246.4" cy="173.0" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="263.9" cy="154.6" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="279.6" cy="143.1" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="298.9" cy="151.2" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="267.0" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="264.0" cy="278.0" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="289.0" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="242.0" cy="278.0" r="30" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="128.7" cy="184.0" r="54" fill="none" stroke="#6c1d1a" stroke-width="1.4" stroke-dasharray="4 3"></circle></g><g class="fragment current-visible" data-fragment-index="6"><circle cx="178.5" cy="184.8" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="178.9" cy="209.4" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="159.6" cy="226.3" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="131.8" cy="231.8" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="108.8" cy="234.8" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.7" cy="220.2" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="77.8" cy="196.3" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="81.8" cy="172.5" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="91.8" cy="154.6" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="107.8" cy="131.6" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="135.2" cy="130.2" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="158.7" cy="139.4" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="170.9" cy="160.3" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="311.7" cy="172.6" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="297.1" cy="188.9" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="280.6" cy="197.5" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="257.4" cy="195.6" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="246.4" cy="173.0" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="263.9" cy="154.6" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="279.6" cy="143.1" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="298.9" cy="151.2" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="267.0" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="264.0" cy="278.0" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="253.0" cy="289.0" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle><circle cx="242.0" cy="278.0" r="55" fill="#6c1d1a" fill-opacity="0.13" stroke="#6c1d1a" stroke-width="0.4" stroke-opacity="0.35"></circle></g><g class="fragment current-visible" data-fragment-index="2"><circle cx="461.7" cy="287.3" r="4.2" fill="none" stroke="#2b211a" stroke-width="1.3"></circle></g><g class="fragment" data-fragment-index="3"><circle cx="461.7" cy="272.0" r="3.0" fill="#2b211a" opacity="0.62"></circle><text x="469.7" y="290.0" fill="#57473a" font-style="italic" font-size="11">noise loop</text></g><g class="fragment current-visible" data-fragment-index="4"><circle cx="481.6" cy="268.2" r="4.2" fill="none" stroke="#6c1d1a" stroke-width="1.3"></circle><circle cx="489.5" cy="260.5" r="4.2" fill="none" stroke="#6c1d1a" stroke-width="1.3"></circle></g><g class="fragment current-visible" data-fragment-index="5"><circle cx="481.6" cy="268.2" r="4.2" fill="none" stroke="#6c1d1a" stroke-width="1.3"></circle></g><g class="fragment" data-fragment-index="5"><circle cx="489.5" cy="203.0" r="4.2" fill="#6c1d1a" opacity="1"></circle><text x="499.5" y="207.0" fill="#6c1d1a" font-style="italic" font-size="11">a real loop</text></g><g class="fragment" data-fragment-index="6"><circle cx="481.6" cy="107.2" r="5.5" fill="#6c1d1a" opacity="1"></circle><circle cx="481.6" cy="107.2" r="9" fill="none" stroke="#6c1d1a" stroke-width="1.1" stroke-dasharray="2.5 2"></circle><text x="494.6" y="111.2" fill="#6c1d1a" font-style="italic" font-size="12">most persistent</text></g><g class="fragment current-visible" data-fragment-index="1"><text x="360" y="372" fill="#2b211a" font-family="EB Garamond,Georgia,serif" font-size="14.5" text-anchor="middle">① a point cloud — a couple of loops, plus noise</text></g><g class="fragment current-visible" data-fragment-index="2"><text x="360" y="372" fill="#2b211a" font-family="EB Garamond,Georgia,serif" font-size="14.5" text-anchor="middle">② grow ε-balls · a tiny noise loop is born on the diagonal</text></g><g class="fragment current-visible" data-fragment-index="3"><text x="360" y="372" fill="#2b211a" font-family="EB Garamond,Georgia,serif" font-size="14.5" text-anchor="middle">③ it fills at once — born ≈ died → a near-diagonal point</text></g><g class="fragment current-visible" data-fragment-index="4"><text x="360" y="372" fill="#2b211a" font-family="EB Garamond,Georgia,serif" font-size="14.5" text-anchor="middle">④ two real loops close — each born on the diagonal</text></g><g class="fragment current-visible" data-fragment-index="5"><text x="360" y="372" fill="#2b211a" font-family="EB Garamond,Georgia,serif" font-size="14.5" text-anchor="middle">⑤ the smaller loop fills — its point rises to (birth, death)</text></g><g class="fragment current-visible" data-fragment-index="6"><text x="360" y="372" fill="#2b211a" font-family="EB Garamond,Georgia,serif" font-size="14.5" text-anchor="middle">⑥ the largest loop fills last — the most persistent H₁</text></g></svg>
+<aside class="notes">
+<p>Before we go further, let me build a persistence diagram from scratch — it is the object the whole talk rests on, and I do not want to assume it. Start with a point cloud. Grow a ball of radius epsilon around every point, and slowly turn epsilon up. Watch for loops — one-dimensional holes. When the balls close into a ring, a loop is <em>born</em> — and I drop a marker on the diagonal, because at birth its birth and death scales are equal. When the balls fill that ring in, the loop <em>dies</em>, and the marker rises off the diagonal to its death height, freezing at the point (birth, death). Its distance above the diagonal is the lifetime it just lived. Watch it happen. First the tiny noise loop is born and fills almost at once, so its point barely leaves the diagonal — born and died at nearly the same scale. Then two genuine loops close, each dropping onto the diagonal. The smaller fills first and its marker rises a good way up; the largest, most robust loop is the last to fill, and its marker climbs highest of all — the most persistent point. That is the whole idea: persistence is the vertical rise from birth to death. Points hugging the diagonal are noise; points far from it are real structure. The same bookkeeping runs in every dimension at once, but the loops already tell the story.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>… and on a molecule, via curvature</h2>
+<div class="standfirst" style="font-size: 0.93em; margin: -0.35rem 0 0.1rem;">
+<p>Graphs filter the same way. Score each bond by its <strong>Ollivier–Ricci curvature</strong> — an optimal-transport comparison of the endpoints’ neighborhoods — then <strong>sweep a threshold</strong>. On <strong>biphenyl</strong> the bridge enters first, the two rings close last; a molecule’s <strong>rings</strong> are its persistent loops.</p>
 </div>
-<div class="dispatches fragment" data-fragment-index="5" data-title="The catch" style="font-size: 0.78em; padding: 0.5rem 1.2rem 0.4rem; margin: 0.9rem auto 0.3rem;">
-<ul>
-<li><strong>What it is.</strong> A diagram <span class="math inline">A \in \mathcal{D}</span> is a multiset of points <span class="math inline">(b, d)</span> in the birth–death plane — one per topological feature, persistence <span class="math inline">d - b</span>.</li>
-<li><strong>The space.</strong> <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span> is a <em>metric</em> space — not Hilbert. Machine learning wants vectors.</li>
-<li><strong>The question.</strong> Which map <span class="math inline">\Phi \colon (\mathcal{D}, d_{\mathcal{B}}) \to \mathbb{R}^{\ell}</span> (or Hilbert) is <em>good enough</em>?</li>
-</ul>
-</div>
-<div class="transition-line fragment fade-up" data-fragment-index="6">
-<p><em>First, the metric we must respect.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>Bottleneck</span></p>
+<div style="width: 90%; margin: 0.15rem auto 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 730 400" preserveaspectratio="xMidYMid meet" style="max-height:430px;width:100%;" font-family="EB Garamond, Georgia, serif"><text x="218" y="34" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="12" letter-spacing="1.5" text-anchor="middle">biphenyl, filtered by its curvature</text><text x="585" y="34" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="12" letter-spacing="1.5" text-anchor="middle">persistence · H₁ (loops)</text><line x1="415" y1="46" x2="415" y2="360" stroke="#c8b894" stroke-width="0.8"></line><g stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round" fill="none"><line x1="190.0" y1="188.0" x2="160.0" y2="136.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="160.0" y1="136.0" x2="100.0" y2="136.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="100.0" y1="136.0" x2="70.0" y2="188.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="70.0" y1="188.0" x2="100.0" y2="240.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="100.0" y1="240.0" x2="160.0" y2="240.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="160.0" y1="240.0" x2="190.0" y2="188.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="246.0" y1="188.0" x2="276.0" y2="136.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="276.0" y1="136.0" x2="336.0" y2="136.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="336.0" y1="136.0" x2="366.0" y2="188.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="366.0" y1="188.0" x2="336.0" y2="240.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="336.0" y1="240.0" x2="276.0" y2="240.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="276.0" y1="240.0" x2="246.0" y2="188.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line><line x1="190.0" y1="188.0" x2="246.0" y2="188.0" stroke="#d3c6ab" stroke-width="1.6" stroke-linecap="round"></line></g><g fill="#f5efde" stroke="#2b211a" stroke-width="1.4"><circle cx="190.0" cy="188.0" r="4.5"></circle><circle cx="160.0" cy="136.0" r="4.5"></circle><circle cx="100.0" cy="136.0" r="4.5"></circle><circle cx="70.0" cy="188.0" r="4.5"></circle><circle cx="100.0" cy="240.0" r="4.5"></circle><circle cx="160.0" cy="240.0" r="4.5"></circle><circle cx="246.0" cy="188.0" r="4.5"></circle><circle cx="276.0" cy="136.0" r="4.5"></circle><circle cx="336.0" cy="136.0" r="4.5"></circle><circle cx="366.0" cy="188.0" r="4.5"></circle><circle cx="336.0" cy="240.0" r="4.5"></circle><circle cx="276.0" cy="240.0" r="4.5"></circle></g><g fill="#2b211a" font-size="13.5" font-weight="600" font-style="italic" text-anchor="middle"><text x="190.0" y="176.0">x</text><text x="246.0" y="176.0">y</text></g><g stroke="#2b211a" stroke-width="0.9" fill="none"><line x1="460" y1="300" x2="705" y2="300"></line><line x1="460" y1="300" x2="460" y2="66"></line><path d="M 699 296 L 705 300 L 699 304"></path><path d="M 456 72 L 460 66 L 464 72"></path></g><line x1="460" y1="300" x2="690" y2="70" stroke="#2b211a" stroke-width="0.7" stroke-dasharray="5 3" opacity="0.55"></line><line x1="460" y1="80" x2="690" y2="80" stroke="#57473a" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.6"></line><text x="686" y="76" fill="#57473a" font-style="italic" font-size="10" text-anchor="end">essential (∞)</text><text x="701" y="315" fill="#57473a" font-style="italic" font-size="11" text-anchor="end">birth (κ)</text><text x="454" y="74" fill="#57473a" font-style="italic" font-size="11" text-anchor="end">death (κ)</text><text x="430" y="352" fill="#57473a" font-style="italic" font-size="10.5">κ per bond:</text><line x1="500" y1="349" x2="520" y2="349" stroke="#6c1d1a" stroke-width="3"></line><text x="524" y="352" fill="#57473a" font-style="italic" font-size="10">−⅔ bridge</text><line x1="583" y1="349" x2="603" y2="349" stroke="#8a4a3a" stroke-width="3"></line><text x="607" y="352" fill="#57473a" font-style="italic" font-size="10">−⅓ junction</text><line x1="668" y1="349" x2="688" y2="349" stroke="#57473a" stroke-width="3"></line><text x="692" y="352" fill="#57473a" font-style="italic" font-size="10">0 ring</text><g class="fragment current-visible" data-fragment-index="1"><line x1="190.0" y1="188.0" x2="246.0" y2="188.0" stroke="#6c1d1a" stroke-width="4" stroke-linecap="round"></line><circle cx="218.0" cy="188.0" r="12" fill="none" stroke="#6c1d1a" stroke-width="1.1" stroke-dasharray="2.5 2"></circle><line x1="254.0" y1="188.0" x2="376" y2="168" stroke="#6c1d1a" stroke-width="0.8" stroke-dasharray="3 2"></line><rect x="376" y="104" width="342" height="272" rx="6" fill="#f5efde" stroke="#2b211a" stroke-width="1.1"></rect><text x="547" y="132" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="14" letter-spacing="1.4" text-anchor="middle">scoring the bridge bond x–y</text><circle cx="497" cy="200" r="7" fill="#f5efde" stroke="#2b211a" stroke-width="1.5"></circle><text x="497" y="182" fill="#2b211a" font-style="italic" font-size="14" text-anchor="middle">x</text><circle cx="617" cy="200" r="7" fill="#f5efde" stroke="#2b211a" stroke-width="1.5"></circle><text x="617" y="182" fill="#2b211a" font-style="italic" font-size="14" text-anchor="middle">y</text><line x1="504" y1="200" x2="610" y2="200" stroke="#2b211a" stroke-width="1.8"></line><g fill="#6c1d1a"><circle cx="447" cy="180" r="3.4"></circle><circle cx="439" cy="202" r="3.4"></circle><circle cx="451" cy="224" r="3.4"></circle></g><ellipse cx="446" cy="202" rx="23" ry="33" fill="none" stroke="#6c1d1a" stroke-width="0.8" stroke-dasharray="2.5 2"></ellipse><text x="446" y="250" fill="#6c1d1a" font-style="italic" font-size="13" text-anchor="middle">μ<tspan baseline-shift="sub" font-size="0.7em">x</tspan></text><g fill="#8a4a3a"><circle cx="667" cy="182" r="3.4"></circle><circle cx="673" cy="204" r="3.4"></circle><circle cx="665" cy="226" r="3.4"></circle></g><ellipse cx="668" cy="204" rx="21" ry="31" fill="none" stroke="#8a4a3a" stroke-width="0.8" stroke-dasharray="2.5 2"></ellipse><text x="668" y="250" fill="#8a4a3a" font-style="italic" font-size="13" text-anchor="middle">μ<tspan baseline-shift="sub" font-size="0.7em">y</tspan></text><path d="M 469 190 Q 547 166 645 190" fill="none" stroke="#2b211a" stroke-width="0.9" stroke-dasharray="3 2"></path><path d="M 467 216 Q 547 240 647 216" fill="none" stroke="#2b211a" stroke-width="0.9" stroke-dasharray="3 2"></path><text x="547" y="170" fill="#2b211a" font-style="italic" font-size="12" text-anchor="middle">W₁ transport</text><text x="547" y="304" fill="#2b211a" font-style="italic" font-size="16" text-anchor="middle">κ(x,y) = 1 − W₁(μ<tspan baseline-shift="sub" font-size="0.7em">x</tspan>, μ<tspan baseline-shift="sub" font-size="0.7em">y</tspan>) ⁄ d(x,y)</text><text x="547" y="334" fill="#6c1d1a" font-style="italic" font-size="12" text-anchor="middle">bridge — mass must cross the ring: W₁ = 5/3, d = 1 ⇒ κ = −⅔</text><text x="547" y="356" fill="#57473a" font-style="italic" font-size="12" text-anchor="middle">ring bond — neighbours already overlap ⇒ κ = 0</text></g><g class="fragment" data-fragment-index="2" font-style="italic" font-size="10.5"><text x="185.4" y="159.0" fill="#8a4a3a" text-anchor="middle">−⅓</text><text x="130.0" y="127.0" fill="#57473a" text-anchor="middle">0</text><text x="74.6" y="159.0" fill="#57473a" text-anchor="middle">0</text><text x="74.6" y="223.0" fill="#57473a" text-anchor="middle">0</text><text x="130.0" y="255.0" fill="#57473a" text-anchor="middle">0</text><text x="185.4" y="223.0" fill="#8a4a3a" text-anchor="middle">−⅓</text><text x="250.6" y="159.0" fill="#8a4a3a" text-anchor="middle">−⅓</text><text x="306.0" y="127.0" fill="#57473a" text-anchor="middle">0</text><text x="361.4" y="159.0" fill="#57473a" text-anchor="middle">0</text><text x="361.4" y="223.0" fill="#57473a" text-anchor="middle">0</text><text x="306.0" y="255.0" fill="#57473a" text-anchor="middle">0</text><text x="250.6" y="223.0" fill="#8a4a3a" text-anchor="middle">−⅓</text><text x="218.0" y="207.0" fill="#6c1d1a" text-anchor="middle">−⅔</text></g><g class="fragment current-visible" data-fragment-index="2"><line x1="190.0" y1="188.0" x2="246.0" y2="188.0" stroke="#6c1d1a" stroke-width="3" stroke-linecap="round"></line><text x="218" y="300" fill="#2b211a" font-style="italic" font-size="12.5" text-anchor="middle">κ ≤ −⅔ — the bridge bond enters</text></g><g class="fragment current-visible" data-fragment-index="3"><line x1="190.0" y1="188.0" x2="160.0" y2="136.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="160.0" y1="240.0" x2="190.0" y2="188.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="246.0" y1="188.0" x2="276.0" y2="136.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="276.0" y1="240.0" x2="246.0" y2="188.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="190.0" y1="188.0" x2="246.0" y2="188.0" stroke="#6c1d1a" stroke-width="3" stroke-linecap="round"></line><text x="218" y="300" fill="#2b211a" font-style="italic" font-size="12.5" text-anchor="middle">κ ≤ −⅓ — the four junction bonds enter</text></g><g class="fragment current-visible" data-fragment-index="4"><polygon points="190.0,188.0 160.0,136.0 100.0,136.0 70.0,188.0 100.0,240.0 160.0,240.0" fill="#6c1d1a" fill-opacity="0.12" stroke="none"></polygon><polygon points="246.0,188.0 276.0,136.0 336.0,136.0 366.0,188.0 336.0,240.0 276.0,240.0" fill="#6c1d1a" fill-opacity="0.12" stroke="none"></polygon><line x1="190.0" y1="188.0" x2="160.0" y2="136.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="160.0" y1="136.0" x2="100.0" y2="136.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="100.0" y1="136.0" x2="70.0" y2="188.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="70.0" y1="188.0" x2="100.0" y2="240.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="100.0" y1="240.0" x2="160.0" y2="240.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="160.0" y1="240.0" x2="190.0" y2="188.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="246.0" y1="188.0" x2="276.0" y2="136.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="276.0" y1="136.0" x2="336.0" y2="136.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="336.0" y1="136.0" x2="366.0" y2="188.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="366.0" y1="188.0" x2="336.0" y2="240.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="336.0" y1="240.0" x2="276.0" y2="240.0" stroke="#57473a" stroke-width="2.6" stroke-linecap="round"></line><line x1="276.0" y1="240.0" x2="246.0" y2="188.0" stroke="#8a4a3a" stroke-width="2.6" stroke-linecap="round"></line><line x1="190.0" y1="188.0" x2="246.0" y2="188.0" stroke="#6c1d1a" stroke-width="3" stroke-linecap="round"></line><text x="218" y="300" fill="#2b211a" font-style="italic" font-size="12.5" text-anchor="middle">κ ≤ 0 — ring bonds enter, both rings close</text></g><g class="fragment" data-fragment-index="4"><circle cx="586" cy="80" r="5.5" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.1"></circle><circle cx="602" cy="80" r="5.5" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.1"></circle><text x="594" y="64" fill="#6c1d1a" font-style="italic" font-size="11" text-anchor="middle">ring ① , ②</text><text x="580" y="250" fill="#2b211a" font-size="12.5" text-anchor="middle">2 rings → 2 persistent H₁ points</text><text x="580" y="270" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">both born at κ = 0 · exact cycles</text></g></svg>
 </div>
 <aside class="notes">
-<p>The descriptor. The pipeline is canonical for this audience: a point cloud, a growing (Vietoris–Rips) filtration, the barcode of feature lifetimes, and finally the persistence diagram in the birth–death plane. A diagram is a multiset of points <span class="math inline">(b,d)</span>, one per feature, with persistence <span class="math inline">d-b</span>.</p>
-<p>Persistence diagrams are invariant, stable, and dimension-aware — the natural descriptor. The catch is that they live in a metric space <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> that is not Hilbert, and learning wants vectors. So the question is which feature map <span class="math inline">\Phi</span> is good enough — and “good enough” is exactly the expressiveness band.</p>
+<p>A molecule is a graph, and the same descriptor applies — but first we need a filtration. Take <strong>biphenyl</strong>: two rings joined by a single bond. <strong>[fragment 1]</strong> We score each bond by Ollivier–Ricci curvature: put a probability mass on each endpoint’s neighbours, <span class="math inline">\mu_x</span> and <span class="math inline">\mu_y</span>, and compare the two by optimal transport — <span class="math inline">\kappa = 1 - W_1(\mu_x,\mu_y)/d(x,y)</span>, with <span class="math inline">d = 1</span> on a bond. For the <strong>bridge</strong>, the two neighbourhoods sit in <em>different</em> rings, so all the mass has to be dragged across: <span class="math inline">W_1 = 5/3</span>, giving <span class="math inline">\kappa = 1 - 5/3 = -\tfrac23</span>. A ring bond’s neighbours already overlap, so <span class="math inline">W_1 = 1</span> and <span class="math inline">\kappa = 0</span>; the two ring bonds <em>at</em> the junction come out in between, at <span class="math inline">-\tfrac13</span>. These are the real numbers — no hand-waving. <strong>[fragments 2–4]</strong> Now sweep the threshold up from <span class="math inline">-\tfrac23</span>. The bridge enters first (no loop); then the four junction bonds at <span class="math inline">-\tfrac13</span> (still no loop); then at <span class="math inline">\kappa = 0</span> the remaining ring bonds enter and <em>both</em> rings close at once — two persistent <span class="math inline">H_1</span> points, both born at <span class="math inline">0</span>, essential. Unlike a sampled point cloud there is no near-diagonal noise, because a graph’s cycles are exact. This curvature filtration is what sits behind the chemical-benchmark numbers later.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -370,47 +458,50 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>How far apart? The bottleneck distance</h2>
-<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
-<p>The metric on diagrams: an <strong>optimal partial matching</strong>, where unmatched mass is sent to the <strong>diagonal</strong> (noise is cheap).</p>
+<h2>Diagrams &amp; the bottleneck metric</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
+<p><strong>Persistence diagrams</strong> are our descriptor — <em>invariant, stable, dimension-aware</em> — but they live in a <strong>metric space</strong> <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span>, <strong>not</strong> Hilbert. The metric is an <strong>optimal partial matching</strong>: unmatched mass is sent to the <strong>diagonal</strong>, so noise is cheap.</p>
 </div>
-<div class="def-box fragment" data-fragment-index="1" data-title="Bottleneck distance" style="margin: 0.4rem auto 0.3rem; font-size: 0.86em;">
+<div class="def-box fragment" data-fragment-index="1" data-title="Bottleneck distance" style="margin: 0.35rem auto 0.25rem; font-size: 0.86em;">
 <p><span class="math display"> d_{\mathcal{B}}(A, B) \;=\; \inf_{\gamma \,:\, A \,\to\, B}\ \sup_{a \in A}\ \bigl\| a - \gamma(a) \bigr\|_{\infty}, </span> over bijections <span class="math inline">\gamma</span> between <span class="math inline">A</span> and <span class="math inline">B</span> that may match any point to the <strong>diagonal</strong> <span class="math inline">\Delta = \{b = d\}</span>.</p>
 </div>
-<div class="plate fragment" data-fragment-index="2" style="max-width: 470px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 360 200" style="max-height: 250px;" font-family="EB Garamond, Georgia, serif">
-<!-- axes -->
-<line x1="58" y1="170" x2="330" y2="170" stroke="#2b211a" stroke-width="1"></line>
-<line x1="58" y1="170" x2="58" y2="22" stroke="#2b211a" stroke-width="1"></line>
-<text x="333" y="184" fill="#57473a" font-style="italic" font-size="12">b</text>
-<text x="44" y="26" fill="#57473a" font-style="italic" font-size="12">d</text>
-<!-- diagonal -->
-<line x1="58" y1="170" x2="200" y2="28" stroke="#57473a" stroke-width="0.8" stroke-dasharray="3 2"></line>
-<text x="196" y="40" fill="#57473a" font-style="italic" font-size="11">Δ</text>
-<!-- A points (oxblood): a1=(1,5) -->
-<circle cx="92" cy="58" r="4.4" fill="#6c1d1a" stroke="#f5efde" stroke-width="1"></circle>
-<text x="82" y="52" fill="#6c1d1a" font-style="italic" font-size="11" text-anchor="end">a</text>
-<!-- B points (ink): b1=(1,4) close to a; b2=(3.4,4.0) near diagonal -->
-<circle cx="92" cy="88" r="4.4" fill="#2b211a" stroke="#f5efde" stroke-width="1"></circle>
-<text x="82" y="92" fill="#2b211a" font-style="italic" font-size="11" text-anchor="end">b</text>
-<circle cx="150" cy="96" r="4.0" fill="#2b211a" stroke="#f5efde" stroke-width="1"></circle>
-<text x="160" y="100" fill="#2b211a" font-style="italic" font-size="11">c</text>
-<!-- matching a<->b (cost 1) -->
-<line x1="92" y1="58" x2="92" y2="88" stroke="#6c1d1a" stroke-width="1.6"></line>
-<text x="100" y="76" fill="#6c1d1a" font-style="italic" font-size="10.5">‖a−b‖ = 1</text>
-<!-- matching c -> diagonal (cheap) -->
-<line x1="150" y1="96" x2="174" y2="120" stroke="#57473a" stroke-width="1.1" stroke-dasharray="2 2"></line>
-<text x="182" y="120" fill="#57473a" font-style="italic" font-size="10.5">c → Δ : 0.3</text>
-<!-- result -->
-<text x="194" y="166" fill="#6c1d1a" font-style="italic" font-size="13">d<tspan baseline-shift="sub" font-size="0.7em">ℬ</tspan>(A,B) = 1</text>
+<div class="plate fragment" data-fragment-index="2" style="max-width: 430px; margin: 0.15rem auto;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 400 218" style="max-height: 200px;" font-family="EB Garamond, Georgia, serif">
+<!-- axes: origin (55,185); 24px per unit; birth right, death up -->
+<g stroke="#2b211a" stroke-width="1" fill="none"><line x1="55" y1="185" x2="348" y2="185"></line><line x1="55" y1="185" x2="55" y2="28"></line><path d="M 342 181 L 348 185 L 342 189"></path><path d="M 51 34 L 55 28 L 59 34"></path></g>
+<text x="345" y="178" fill="#57473a" font-style="italic" font-size="12" text-anchor="end">birth</text>
+<text x="47" y="36" fill="#57473a" font-style="italic" font-size="12" text-anchor="end">death</text>
+<!-- diagonal d = b -->
+<line x1="55" y1="185" x2="212" y2="28" stroke="#57473a" stroke-width="0.8" stroke-dasharray="3 2"></line>
+<text x="216" y="34" fill="#57473a" font-style="italic" font-size="12">Δ : b = d</text>
+<!-- legend -->
+<circle cx="278" cy="60" r="4.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="0.9"></circle><text x="287" y="64" fill="#57473a" font-style="italic" font-size="11">diagram A</text>
+<circle cx="278" cy="78" r="4.2" fill="#2b211a" stroke="#f5efde" stroke-width="0.9"></circle><text x="287" y="82" fill="#57473a" font-style="italic" font-size="11">diagram B</text>
+<!-- A = { a=(1,5) } -->
+<circle cx="79" cy="65" r="4.6" fill="#6c1d1a" stroke="#f5efde" stroke-width="1"></circle>
+<text x="70" y="60" fill="#6c1d1a" font-style="italic" font-size="12" text-anchor="end">a</text>
+<!-- B = { b=(1,4) close to a ; c=(3,3.6) near diagonal } -->
+<circle cx="79" cy="89" r="4.6" fill="#2b211a" stroke="#f5efde" stroke-width="1"></circle>
+<text x="70" y="94" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">b</text>
+<circle cx="127" cy="99" r="4.2" fill="#2b211a" stroke="#f5efde" stroke-width="1"></circle>
+<text x="121" y="94" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">c</text>
+<!-- matching a <-> b : the worst pair (bottleneck), L-inf cost 1 -->
+<line x1="79" y1="65" x2="79" y2="89" stroke="#6c1d1a" stroke-width="2"></line>
+<text x="87" y="80" fill="#6c1d1a" font-style="italic" font-size="10.5">‖a−b‖<tspan baseline-shift="sub" font-size="0.72em">∞</tspan> = 1</text>
+<!-- c -> diagonal : cheap (0.3) -->
+<line x1="127" y1="99" x2="134" y2="106" stroke="#57473a" stroke-width="1.2" stroke-dasharray="2 2"></line>
+<text x="140" y="107" fill="#57473a" font-style="italic" font-size="10.5">c → Δ : 0.3</text>
+<!-- result: in the open below-diagonal region -->
+<text x="248" y="150" fill="#6c1d1a" font-style="italic" font-size="14" text-anchor="middle">d<tspan baseline-shift="sub" font-size="0.7em">ℬ</tspan>(A, B) = max(1, 0.3) = 1</text>
 </svg>
 </div>
 <div class="transition-line fragment fade-up" data-fragment-index="3">
 <p><em>Now: what does it mean to embed <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span> honestly?</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>A coarse embedding</span></p>
 </div>
 <aside class="notes">
-<p>The bottleneck distance is an optimal partial matching: pair the points of <span class="math inline">A</span> and <span class="math inline">B</span> to minimise the largest <span class="math inline">\ell^\infty</span> displacement, and — crucially — any point may be matched to the diagonal, where birth equals death. That makes low-persistence noise cheap: a point a distance <span class="math inline">\varepsilon/2</span> from the diagonal costs only <span class="math inline">\varepsilon/2</span> to delete.</p>
-<p>The picture: <span class="math inline">A</span> has one prominent point <span class="math inline">a=(1,5)</span>; <span class="math inline">B</span> has a nearby point <span class="math inline">b=(1,4)</span> and a low-persistence point <span class="math inline">c</span> near the diagonal. Best matching: <span class="math inline">a</span> to <span class="math inline">b</span> (cost <span class="math inline">1</span>) and <span class="math inline">c</span> to the diagonal (cost <span class="math inline">0.3</span>). The bottleneck takes the worst matched pair, so <span class="math inline">d_{\mathcal B}(A,B)=1</span>. This is the metric our embedding must respect.</p>
+<p>Our descriptor is the persistence diagram — a multiset of birth–death points, one per feature, and it is invariant, stable, and dimension-aware. The catch: it lives in a metric space <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> that is not Hilbert, and learning wants vectors. So we first need the metric, then a good map out of it.</p>
+<p>The metric is the bottleneck distance — an optimal partial matching: pair the points of <span class="math inline">A</span> and <span class="math inline">B</span> to minimise the largest <span class="math inline">\ell^\infty</span> displacement, and — crucially — any point may be matched to the diagonal, where birth equals death. That makes low-persistence noise cheap: a point a distance <span class="math inline">\varepsilon/2</span> from the diagonal costs only <span class="math inline">\varepsilon/2</span> to delete.</p>
+<p>The picture: <span class="math inline">A</span> has one prominent point <span class="math inline">a=(1,5)</span>; <span class="math inline">B</span> has a nearby point <span class="math inline">b=(1,4)</span> and a low-persistence point <span class="math inline">c</span> near the diagonal. Best matching: <span class="math inline">a</span> to <span class="math inline">b</span> (cost <span class="math inline">1</span>) and <span class="math inline">c</span> to the diagonal (cost <span class="math inline">0.3</span>). The bottleneck takes the worst matched pair, so <span class="math inline">d_{\mathcal B}(A,B)=1</span>. This is the metric our embedding must respect — and the question becomes which <span class="math inline">\Phi</span> embeds it honestly.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -431,43 +522,42 @@ Sushovan Majhi
 <div class="def-box fragment" data-fragment-index="1" data-title="Definition · coarse embedding (Mitra–Virk)" style="padding: 0.6rem 1.4rem 0.5rem; margin: 0.5rem auto 0.55rem; font-size: 0.84em; max-width: 42em;">
 <p><span class="math inline">\Phi \colon (X, d) \to \mathcal{H}</span> is a <strong>coarse embedding</strong> if there exist non-decreasing <span class="math inline">\rho_-, \rho_+ \colon [0, \infty) \to [0, \infty]</span> with <span class="math inline">\rho_-(t) \to \infty</span>, such that <span class="math display"> \rho_-\bigl(d(x, y)\bigr) \;\leq\; \bigl\| \Phi(x) - \Phi(y) \bigr\|_{\mathcal{H}} \;\leq\; \rho_+\bigl(d(x, y)\bigr). </span></p>
 </div>
-<div class="plate fragment" data-fragment-index="2" style="max-width: 760px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 180" style="max-height: 215px;">
-<path d="M 70 140 C 150 90, 250 58, 340 40 L 340 86 C 250 112, 160 131, 70 140 Z" fill="#6c1d1a" fill-opacity="0.08" stroke="none"></path>
-<line x1="70" y1="140" x2="350" y2="140" stroke="#2b211a" stroke-width="0.9"></line>
-<line x1="70" y1="140" x2="70" y2="32" stroke="#2b211a" stroke-width="0.9"></line>
-<path d="M 70 140 C 150 90, 250 58, 340 40" stroke="#6c1d1a" stroke-width="1.7" fill="none"></path>
-<path d="M 70 140 C 170 131, 270 112, 340 86" stroke="#2b211a" stroke-width="1.3" fill="none" stroke-dasharray="3.5 2.5"></path>
-<g fill="#6c1d1a" stroke="none"><circle cx="130" cy="119" r="2.0"></circle><circle cx="185" cy="99" r="2.0"></circle><circle cx="240" cy="79" r="2.0"></circle><circle cx="295" cy="65" r="2.0"></circle></g>
-<text x="318" y="30" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
-<text x="320" y="82" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan></text>
-<text x="74" y="23" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">‖Φ(x)−Φ(y)‖<tspan baseline-shift="sub" font-size="0.75em">ℋ</tspan></text>
-<text x="354" y="144" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
-<text x="200" y="172" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.5" text-anchor="middle">(A) THE BAND</text>
-<line x1="370" y1="28" x2="370" y2="156" stroke="#c8b894" stroke-width="0.6" stroke-dasharray="2 2"></line>
-<text x="500" y="46" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">close in ‖Φ‖</text>
-<text x="620" y="46" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">far in ‖Φ‖</text>
-<text x="436" y="82" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">close in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
-<text x="436" y="120" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">far in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
-<rect x="442" y="58" width="116" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"></rect>
-<text x="500" y="84" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
-<rect x="558" y="58" width="124" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"></rect>
-<text x="620" y="78" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FP</text>
-<text x="620" y="91" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan> blocks</text>
-<rect x="442" y="96" width="116" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"></rect>
-<text x="500" y="116" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FN</text>
-<text x="500" y="129" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> blocks</text>
-<rect x="558" y="96" width="124" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"></rect>
-<text x="620" y="122" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
-<text x="560" y="172" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="10" letter-spacing="1.5" text-anchor="middle">(B) ERRORS BLOCKED</text>
+<div class="plate fragment" data-fragment-index="2" style="max-width: 750px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 198" style="max-height: 208px;">
+<text x="360" y="18" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="12" letter-spacing="2" text-anchor="middle">the band — and the two errors it rules out</text>
+<path d="M 70 160 C 150 110, 250 78, 340 60 L 340 106 C 250 132, 160 151, 70 160 Z" fill="#6c1d1a" fill-opacity="0.08" stroke="none"></path>
+<line x1="70" y1="160" x2="350" y2="160" stroke="#2b211a" stroke-width="0.9"></line>
+<line x1="70" y1="160" x2="70" y2="52" stroke="#2b211a" stroke-width="0.9"></line>
+<path d="M 70 160 C 150 110, 250 78, 340 60" stroke="#6c1d1a" stroke-width="1.7" fill="none"></path>
+<path d="M 70 160 C 170 151, 270 132, 340 106" stroke="#2b211a" stroke-width="1.3" fill="none" stroke-dasharray="3.5 2.5"></path>
+<g fill="#6c1d1a" stroke="none"><circle cx="130" cy="139" r="2.0"></circle><circle cx="185" cy="119" r="2.0"></circle><circle cx="240" cy="99" r="2.0"></circle><circle cx="295" cy="85" r="2.0"></circle></g>
+<text x="318" y="52" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<text x="320" y="102" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="16">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan></text>
+<text x="74" y="46" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">‖Φ(x)−Φ(y)‖<tspan baseline-shift="sub" font-size="0.75em">ℋ</tspan></text>
+<text x="354" y="164" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="12">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<line x1="392" y1="44" x2="392" y2="176" stroke="#c8b894" stroke-width="0.6" stroke-dasharray="2 2"></line>
+<text x="512" y="60" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">close in ‖Φ‖</text>
+<text x="632" y="60" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="middle">far in ‖Φ‖</text>
+<text x="448" y="96" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">close in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<text x="448" y="134" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9" letter-spacing="1" text-anchor="end">far in d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan></text>
+<rect x="454" y="72" width="116" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"></rect>
+<text x="512" y="98" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
+<rect x="570" y="72" width="124" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"></rect>
+<text x="632" y="92" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FP</text>
+<text x="632" y="105" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan> blocks</text>
+<rect x="454" y="110" width="116" height="38" fill="#6c1d1a" fill-opacity="0.18" stroke="#6c1d1a" stroke-width="0.8"></rect>
+<text x="512" y="130" fill="#6c1d1a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" letter-spacing="1.6" text-anchor="middle">FN</text>
+<text x="512" y="143" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="9" text-anchor="middle">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> blocks</text>
+<rect x="570" y="110" width="124" height="38" fill="none" stroke="#2b211a" stroke-width="0.7"></rect>
+<text x="632" y="136" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="20" text-anchor="middle">✓</text>
 </svg>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em><span class="math inline">\rho^{-}</span> blocks the false negatives — distinct molecules collapsing together.</em> <strong>Mitra–Virk:</strong> <em>exists</em> ’21, <em>explicit</em> ’24. <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What others miss</span></p>
+<div class="transition-line fragment fade-up" data-fragment-index="3" style="font-size: 1.16rem; margin-top: 0.1rem; max-width: 60em;">
+<p><em><span class="math inline">\rho^{-}</span> blocks the false negatives — distinct molecules collapsing together.</em> The coarse embedding is <strong>Mitra–Virk</strong> (<em>uniform</em>; <em>exists</em> ’21, <em>explicit</em> ’24); <strong>PALACE</strong> rests on a <em>non-uniform cover</em> theory, developed independently. <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What others miss</span></p>
 </div>
 <aside class="notes">
 <p>The honest embedding. <span class="math inline">\Phi : (X,d) \to \mathcal{H}</span> is a coarse embedding if its image distance is squeezed between two non-decreasing control functions — <span class="math inline">\rho^-</span> below and <span class="math inline">\rho^+</span> above — with <span class="math inline">\rho^-(t)\to\infty</span>.</p>
-<p>Two panels. Left: every embedded pair lies in the band between <span class="math inline">\rho^+</span> and <span class="math inline">\rho^-</span>. Right: the band rules out the two failure modes — close inputs going far (false positive, blocked by <span class="math inline">\rho^+</span> = stability) and distant inputs collapsing close (false negative, blocked by <span class="math inline">\rho^-</span> = expressiveness). <span class="math inline">\rho^-</span> is the load-bearing one for us: it is exactly what forbids two genuinely-different molecules from landing on the same vector.</p>
+<p>The figure, in two halves. Left: every embedded pair lies in the band between <span class="math inline">\rho^+</span> and <span class="math inline">\rho^-</span>. Right: the band rules out the two failure modes — close inputs going far apart (false positive, blocked by <span class="math inline">\rho^+</span> = stability) and distant inputs collapsing close (false negative, blocked by <span class="math inline">\rho^-</span> = expressiveness). <span class="math inline">\rho^-</span> is the load-bearing one for us: it is exactly what forbids two genuinely-different molecules from landing on the same vector.</p>
 <p>Mitra and Virk proved such an embedding of <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> exists in 2021 (finite asymptotic dimension), and made it explicit in 2024 — landmark coordinates with computable distortion constants. That is the object PLACE and PALACE turn into a classifier.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -521,31 +611,39 @@ Sushovan Majhi
 <p>Strong empirically; <em>opaque</em>; bounds at best post-hoc.</p>
 </div>
 </div>
-<div class="plate fragment" data-fragment-index="4" style="max-width: 620px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 70">
-<g stroke="#2b211a" fill="none" stroke-width="0.7"><line x1="100" y1="24" x2="200" y2="24"></line><line x1="100" y1="24" x2="100" y2="2"></line></g>
-<line x1="100" y1="24" x2="122" y2="2" stroke="#57473a" stroke-width="0.5" stroke-dasharray="2 2" fill="none"></line>
-<g fill="#6c1d1a" stroke="none"><circle cx="106" cy="6" r="2.0"></circle><circle cx="114" cy="3" r="2.0"></circle></g>
-<text x="208" y="12" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="10">A</text>
-<g stroke="#2b211a" fill="none" stroke-width="0.7"><line x1="100" y1="66" x2="200" y2="66"></line><line x1="100" y1="66" x2="100" y2="44"></line></g>
-<line x1="100" y1="66" x2="122" y2="44" stroke="#57473a" stroke-width="0.5" stroke-dasharray="2 2" fill="none"></line>
-<g fill="#6c1d1a" stroke="none"><circle cx="103" cy="61" r="1.5"></circle><circle cx="106" cy="57" r="1.5"></circle><circle cx="110" cy="52" r="1.5"></circle><circle cx="114" cy="48" r="1.5"></circle><circle cx="118" cy="45" r="1.5"></circle></g>
-<text x="208" y="55" fill="#57473a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="10">B</text>
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="230" y1="10" x2="288" y2="30"></line><line x1="230" y1="54" x2="288" y2="38"></line></g>
-<rect x="290" y="22" width="44" height="22" rx="2" fill="none" stroke="#2b211a" stroke-width="1.1"></rect>
-<text x="312" y="38" fill="#2b211a" font-family="EB Garamond, Georgia, serif" font-size="16" text-anchor="middle">Φ</text>
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="338" y1="28" x2="420" y2="14"></line><path d="M 412 11 L 420 14 L 414 19"></path><line x1="338" y1="38" x2="420" y2="52"></line><path d="M 414 47 L 420 52 L 412 55"></path></g>
-<g stroke="#2b211a" fill="none" stroke-width="1.0"><path d="M 440 2 L 433 2 L 433 26 L 440 26"></path><path d="M 477 2 L 484 2 L 484 26 L 477 26"></path></g>
-<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="9" text-anchor="middle"><text x="458" y="9">0.42</text><text x="458" y="17">0.18</text><text x="458" y="25">0.07</text></g>
-<text x="494" y="17" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">Φ(A)</text>
-<g stroke="#2b211a" fill="none" stroke-width="1.0"><path d="M 440 40 L 433 40 L 433 64 L 440 64"></path><path d="M 477 40 L 484 40 L 484 64 L 477 64"></path></g>
-<g fill="#2b211a" stroke="none" font-family="EB Garamond, Georgia, serif" font-size="9" text-anchor="middle"><text x="458" y="47">0.41</text><text x="458" y="55">0.18</text><text x="458" y="63">0.08</text></g>
-<text x="494" y="55" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11">Φ(B)</text>
-<text x="600" y="38" fill="#6c1d1a" font-family="EB Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="16" text-anchor="middle">Φ(A) ≈ Φ(B)</text>
+<div class="plate fragment" data-fragment-index="4" style="max-width: 700px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 156" font-family="EB Garamond, Georgia, serif">
+<!-- diagram A (top-left): two prominent, well-separated points -->
+<g stroke="#2b211a" fill="none" stroke-width="0.8"><line x1="96" y1="58" x2="182" y2="58"></line><line x1="96" y1="58" x2="96" y2="12"></line></g>
+<line x1="96" y1="58" x2="142" y2="12" stroke="#57473a" stroke-width="0.6" stroke-dasharray="2 2" fill="none"></line>
+<g fill="#6c1d1a" stroke="none"><circle cx="112" cy="30" r="2.8"></circle><circle cx="128" cy="20" r="2.8"></circle></g>
+<text x="190" y="44" fill="#57473a" font-style="italic" font-size="13">A</text>
+<!-- diagram B (bottom-left): a genuinely different configuration -->
+<g stroke="#2b211a" fill="none" stroke-width="0.8"><line x1="96" y1="146" x2="182" y2="146"></line><line x1="96" y1="146" x2="96" y2="100"></line></g>
+<line x1="96" y1="146" x2="142" y2="100" stroke="#57473a" stroke-width="0.6" stroke-dasharray="2 2" fill="none"></line>
+<g fill="#6c1d1a" stroke="none"><circle cx="108" cy="118" r="2.8"></circle><circle cx="120" cy="108" r="2.8"></circle><circle cx="132" cy="102" r="2.8"></circle></g>
+<text x="190" y="132" fill="#57473a" font-style="italic" font-size="13">B</text>
+<!-- converge to Phi -->
+<g stroke="#6c1d1a" fill="none" stroke-width="1"><line x1="210" y1="40" x2="300" y2="70"></line><line x1="210" y1="128" x2="300" y2="86"></line></g>
+<rect x="302" y="62" width="60" height="32" rx="2" fill="none" stroke="#2b211a" stroke-width="1.3"></rect>
+<text x="332" y="86" fill="#2b211a" font-size="22" text-anchor="middle">Φ</text>
+<!-- diverge to the two vectors -->
+<g stroke="#6c1d1a" fill="none" stroke-width="1"><line x1="364" y1="70" x2="440" y2="44"></line><path d="M 432 40 L 440 44 L 433 50"></path><line x1="364" y1="86" x2="440" y2="112"></line><path d="M 433 106 L 440 112 L 432 116"></path></g>
+<!-- vector Phi(A) -->
+<g stroke="#2b211a" fill="none" stroke-width="1.1"><path d="M 458 24 L 450 24 L 450 66 L 458 66"></path><path d="M 498 24 L 506 24 L 506 66 L 498 66"></path></g>
+<g fill="#2b211a" stroke="none" font-size="11" text-anchor="middle"><text x="478" y="36">0.42</text><text x="478" y="49">0.18</text><text x="478" y="62">0.07</text></g>
+<text x="516" y="49" fill="#6c1d1a" font-style="italic" font-size="13">Φ(A)</text>
+<!-- vector Phi(B) -->
+<g stroke="#2b211a" fill="none" stroke-width="1.1"><path d="M 458 90 L 450 90 L 450 132 L 458 132"></path><path d="M 498 90 L 506 90 L 506 132 L 498 132"></path></g>
+<g fill="#2b211a" stroke="none" font-size="11" text-anchor="middle"><text x="478" y="102">0.41</text><text x="478" y="115">0.18</text><text x="478" y="128">0.08</text></g>
+<text x="516" y="115" fill="#6c1d1a" font-style="italic" font-size="13">Φ(B)</text>
+<!-- verdict -->
+<text x="628" y="72" fill="#6c1d1a" font-style="italic" font-weight="600" font-size="18" text-anchor="middle">Φ(A) ≈ Φ(B)</text>
+<text x="628" y="94" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">distinct in, near-identical out</text>
 </svg>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="5">
-<p><em>Stability without discriminability is a <strong>kind, lying microscope</strong>.</em> <span class="followup-stamp tilt-d"><span class="manicule">☞</span>Bound from below — PALACE</span></p>
+<div class="transition-line fragment fade-up" data-fragment-index="5" style="max-width: 78em; font-size: 1.12rem;">
+<p><em>Stability without discriminability is a <strong>kind, lying microscope</strong>.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Bound from below</span></p>
 </div>
 <aside class="notes">
 <p>Existing embeddings of <span class="math inline">(\mathcal{D}, d_{\mathcal B})</span> abound, but almost all bound distortion from one side only — the upper, Lipschitz side. Three families: kernels (sliced-Wasserstein, persistence-Fisher, WKPI) — implicit RKHS, Lipschitz, no lower bound; vectorizations (persistence images, landscapes) — explicit and Lipschitz, but with hyper-parameters tuned on held-out data; neural-on-PD (PersLay, Set Transformer) — strong but opaque, bounds post-hoc.</p>
@@ -569,7 +667,7 @@ Sushovan Majhi
 <p><img data-src="assets/section-iii-plate.svg"></p>
 </div>
 <aside class="notes">
-<p>Section III — the construction that earns a lower bound. Mitra and Virk made the coarse embedding explicit through landmark coordinates; PALACE makes the landmarks adaptive. We state the structural lower bound <span class="math inline">\rho^-(t;\nu)=\lambda(\nu)(t-R_1)</span> with its closed-form slope, and the budget that adaptivity buys when diagrams concentrate.</p>
+<p>Section Three — the construction that earns a lower bound. PALACE makes the landmarks adaptive and delivers a constant-floor certificate <span class="math inline">\rho^-=\tau/(4\sqrt K)</span> from an admissible cover that farthest-point sampling places right where the data is.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -584,24 +682,33 @@ Sushovan Majhi
 </section>
 <section class="slide level2">
 <h2>The landmark embedding</h2>
-<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.12rem;">
-<p>Make the embedding <em>explicit</em>: one coordinate per <strong>landmark</strong>, each a <span class="math inline">1</span>-Lipschitz bump on the birth–death plane.</p>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
+<p>PALACE’s embedding is a landmark <strong>configuration</strong> <span class="math inline">\mathcal{L} = \{(p_k, r_k, w_k)\}_{k=1}^{K}</span> — <strong>positions</strong> placed <em>where the data is</em>, not on a fixed grid; the certificate then fixes a <strong>uniform</strong> cover and <strong>equal</strong> weights.</p>
 </div>
-<div class="def-box fragment" data-fragment-index="1" data-title="Landmark coordinates · Φ_R" style="margin: 0.3rem auto 0.3rem; font-size: 0.84em;">
-<p>At scale <span class="math inline">R</span>: ten landmarks <span class="math inline">p</span> on the Mitra–Virk lattice <span class="math inline">\mathbb{G}_R^{+}</span>, each with a <span class="math inline">1</span>-Lipschitz hat coordinate <span class="math inline">\varphi_{R,p}</span> peaking at <span class="math inline">p</span>. A diagram sums: <span class="math display"> \Phi_R(A) \;=\; \Bigl(\textstyle\sum_{a \in A} \varphi_{R,p}(a)\Bigr)_{p}. </span></p>
+<div class="dataset-cards" style="margin: 0.3rem auto 0.5rem; gap: 0.6rem;">
+<div class="dataset-card fragment" data-fragment-index="1" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/construction-1-landmarks.svg"></p>
+<p><strong>ADAPTIVE LANDMARKS</strong></p>
 </div>
-<div class="dispatches fragment" data-fragment-index="2" data-title="The moves" style="font-size: 0.75em; padding: 0.35rem 1.2rem 0.25rem; margin: 0.35rem auto 0.2rem;">
-<ul>
-<li><strong>Basis &amp; cover</strong> — lattice <span class="math inline">(mR, nR)</span> (<span class="math inline">m</span> odd, <span class="math inline">n</span> even, <span class="math inline">n \geq m{+}3</span>) plus a diagonal landmark; each landmark’s <span class="math inline">3R</span> square covers every single-point diagram.</li>
-<li><strong>Coordinate &amp; embedding</strong> — <span class="math inline">\varphi_{R,p}(a)</span> is the pyramid’s height at <span class="math inline">a</span>; sum over the diagram’s points.</li>
-</ul>
+<div class="dataset-card fragment" data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/construction-2-cover.svg"></p>
+<p><strong>UNIFORM COVER</strong></p>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em>One scale separates only at order <span class="math inline">R</span> — so stack scales, and bound from below.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The lower bound</span></p>
+<div class="dataset-card fragment" data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/construction-3-hat.svg"></p>
+<p><strong>HAT COORDINATE</strong></p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="4" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/construction-4-sum.svg"></p>
+<p><strong>SUM · Φ(A)</strong></p>
+</div>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="5" style="font-size: 1.12rem; margin-top: 2.2rem; max-width: 66em;">
+<p><em>A uniform radius covers the data at scale <span class="math inline">\tau</span>, equal weights maximize the certificate — but what does the cover certify?</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The certificate</span></p>
 </div>
 <aside class="notes">
-<p>The landmark embedding makes the Mitra–Virk coarse embedding explicit. At a scale <span class="math inline">R</span>, ten landmarks sit on a lattice <span class="math inline">\mathbb{G}_R^+</span> (parity rule, plus one on the diagonal); each landmark <span class="math inline">p</span> has a coordinate <span class="math inline">\varphi_{R,p}</span> — a square-based pyramid of height <span class="math inline">3R/2</span> peaking at <span class="math inline">p</span>, <span class="math inline">1</span>-Lipschitz and compactly supported. A diagram’s coordinate is the sum of pyramid heights over its points; the embedding stacks these across landmarks.</p>
-<p>A single scale only separates pairs at distance of order <span class="math inline">R</span> — the separation <span class="math inline">R\sqrt2/8</span> vanishes as <span class="math inline">R\to 0</span>. So we combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span>, and that is where the lower bound comes from.</p>
+<p>PALACE makes the embedding explicit. A landmark configuration is a finite set of triples <span class="math inline">\mathcal{L} = \{(p_k, r_k, w_k)\}</span>: a position <span class="math inline">p_k</span> on the birth–death plane, a radius <span class="math inline">r_k</span>, and a weight <span class="math inline">w_k</span> with <span class="math inline">\sum_k w_k^2 = 1</span>. The configuration is general — the certificate allows landmark-specific radii — but PALACE’s concrete, cross-validation-free choice places only the <em>positions</em> adaptively and keeps the radius uniform (<span class="math inline">r = \tau/2</span>) with equal weights. This still generalizes the fixed Mitra–Virk grid, whose positions sit on a lattice.</p>
+<p>Four steps. (1) Adaptive landmarks: <span class="math inline">K</span> positions placed where the diagrams live. (2) A uniform cover: each landmark carries a ball <span class="math inline">B(p_k, \tau/2)</span> (the framework permits varying radii; the certified choice is uniform). (3) The coordinate: <span class="math inline">\varphi_{p,r}(x) = \max\{r - d_{\mathcal B}(p, x), 0\}</span> — a <span class="math inline">1</span>-Lipschitz hat that peaks at height <span class="math inline">r</span> at the landmark and vanishes outside its ball. (4) Sum-pool over the diagram’s points, weighted: <span class="math inline">\Phi_k(A; \mathcal L) = w_k \sum_{a \in A} \varphi_{p_k, r_k}(a)</span>, a vector in <span class="math inline">\mathbb{R}^K</span>. Equal weights <span class="math inline">w_k = K^{-1/2}</span> maximize the certificate — the nested-scale weights of the uniform theory do not carry over.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -615,34 +722,45 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>The lower bound under <span class="math inline">\nu</span>-coherence</h2>
+<h2>The certificate under <span class="math inline">\nu</span>-coherence</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
-<p>Combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span> (<span class="math inline">\sum_k w_k^2 = 1</span>) — a <strong>scale measure</strong> <span class="math inline">\nu</span>. The lower control is then <em>explicit and computable</em>.</p>
+<p>The cover certifies expressiveness <em>directly</em>: any two diagrams that are <span class="math inline">\tau</span>-<strong>separated</strong> stay at least <span class="math inline">\rho^{-}</span> apart in the embedding — no matching, no training.</p>
 </div>
-<div class="plate fragment" data-fragment-index="1" style="max-width: 360px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 200 148" style="max-height: 196px;" font-family="EB Garamond, Georgia, serif">
-<line x1="38" y1="125" x2="178" y2="125" stroke="#2b211a" stroke-width="0.8"></line>
-<line x1="38" y1="125" x2="38" y2="20" stroke="#2b211a" stroke-width="0.8"></line>
-<path d="M 38 125 L 175 18 L 175 32 L 50 125 Z" fill="#6c1d1a" fill-opacity="0.10" stroke="none"></path>
-<path d="M 38 125 L 175 18" stroke="#6c1d1a" stroke-width="1.6" fill="none"></path>
-<path d="M 38 125 L 50 125 L 175 32" stroke="#2b211a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"></path>
-<line x1="50" y1="123" x2="50" y2="128" stroke="#2b211a" stroke-width="0.6"></line>
-<text x="50" y="138" fill="#57473a" font-style="italic" font-size="9" text-anchor="middle">R<tspan baseline-shift="sub" font-size="0.65em">1</tspan></text>
-<text x="172" y="11" fill="#6c1d1a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
-<text x="172" y="56" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan> : slope λ(ν)</text>
-<text x="42" y="29" fill="#57473a" font-style="italic" font-size="9.5">‖Φ(A)−Φ(B)‖</text>
-<text x="176" y="138" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="end">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan>(A,B)</text>
+<div class="plate fragment" data-fragment-index="1" style="max-width: 386px; margin: 0.15rem auto 0.15rem;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 320 194" style="max-height: 234px;" font-family="EB Garamond, Georgia, serif">
+<!-- certified band: below the rho+ ceiling, above the rho- floor, for d >= tau -->
+<polygon points="125,117.5 268,51.1 268,130 125,130" fill="#6c1d1a" fill-opacity="0.10" stroke="none"></polygon>
+<!-- axes -->
+<g stroke="#2b211a" stroke-width="0.9" fill="none"><line x1="55" y1="150" x2="306" y2="150"></line><line x1="55" y1="150" x2="55" y2="26"></line><path d="M 300 146 L 306 150 L 300 154"></path><path d="M 51 32 L 55 26 L 59 32"></path></g>
+<!-- stability ceiling rho+ : ||dPhi|| <= rho+ . d  (points lie below it) -->
+<line x1="55" y1="150" x2="292" y2="40" stroke="#2b211a" stroke-width="1" opacity="0.5"></line>
+<text x="296" y="43" fill="#2b211a" font-style="italic" font-size="12" opacity="0.72">ρ<tspan baseline-shift="sub" font-size="0.7em">+</tspan></text>
+<text x="248" y="34" fill="#57473a" font-style="italic" font-size="8.5" text-anchor="middle" opacity="0.75">ceiling (stability)</text>
+<!-- tau vertical: lower bound only holds for d >= tau -->
+<line x1="125" y1="150" x2="125" y2="60" stroke="#57473a" stroke-width="0.7" stroke-dasharray="3 2"></line>
+<text x="125" y="164" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">τ</text>
+<!-- rho- constant floor for d >= tau : ||dPhi|| >= tau/(4 sqrt K) -->
+<line x1="125" y1="130" x2="300" y2="130" stroke="#6c1d1a" stroke-width="2.4"></line>
+<text x="303" y="127" fill="#6c1d1a" font-style="italic" font-size="12">ρ<tspan baseline-shift="sub" font-size="0.7em">−</tspan></text>
+<text x="210" y="143" fill="#6c1d1a" font-style="italic" font-size="8.5" text-anchor="middle" opacity="0.8">floor = τ/(4√K)</text>
+<line x1="51" y1="130" x2="55" y2="130" stroke="#6c1d1a" stroke-width="0.9"></line>
+<text x="49" y="133" fill="#6c1d1a" font-style="italic" font-size="9" text-anchor="end">τ/4√K</text>
+<!-- embedded pairs: strictly inside the band (below ceiling, above floor) -->
+<g fill="#6c1d1a" stroke="none"><circle cx="158" cy="112" r="2.7"></circle><circle cx="190" cy="98" r="2.7"></circle><circle cx="220" cy="84" r="2.7"></circle><circle cx="248" cy="68" r="2.7"></circle></g>
+<!-- axis labels -->
+<text x="60" y="23" fill="#57473a" font-style="italic" font-size="9.5">‖Φ(A)−Φ(B)‖</text>
+<text x="300" y="164" fill="#57473a" font-style="italic" font-size="10" text-anchor="end">d<tspan baseline-shift="sub" font-size="0.75em">ℬ</tspan>(A,B)</text>
 </svg>
 </div>
-<div class="def-box fragment" data-fragment-index="2" data-title="Lower bound · Mitra–Virk, Thm 5.1" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;">
-<p>For <span class="math inline">d_{\mathcal{B}}(A,B) \geq R_1</span>, under <span class="math inline">\nu</span>-coherence, <span class="math display"> \rho_-(t;\nu) = \lambda(\nu)\,(t - R_1), \qquad \lambda(\nu) = \frac{1}{3\cdot 2^{\,n+3}}\ \min_{R_i &gt; R_1}\ \frac{\sqrt{\nu\bigl([0,R_i)\bigr)}}{\,R_i - R_1\,}. </span></p>
+<div class="def-box fragment" data-fragment-index="2" data-title="Non-uniform distortion certificate" style="margin: 1.9rem auto 0.3rem; font-size: 0.82em;">
+<p>For a <span class="math inline">\tau</span>-admissible <span class="math inline">\mathcal{L}</span> (Lebesgue number <span class="math inline">\lambda_0 \geq \tau/4</span>) and a <span class="math inline">\nu</span>-<strong>coherent</strong> pair with <span class="math inline">d_{\mathcal{B}}(A,B) \geq \tau</span>, <span class="math display"> \bigl\| \Phi(A;\mathcal{L}) - \Phi(B;\mathcal{L}) \bigr\| \;\geq\; \rho_-(\tau;\mathcal{L}) \;=\; \tfrac{1}{4}\,\tau\, w_{\min} \;\xrightarrow{\;w_k = K^{-1/2}\;}\; \frac{\tau}{4\sqrt{K}}. </span></p>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em><span class="math inline">\lambda(\nu) &gt; 0</span> is the <strong>usable</strong> lower bound — and the certificate-maximizing weights are simply <span class="math inline">w_k = K^{-1/2}</span>.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Adapt the landmarks</span></p>
+<div class="transition-line fragment fade-up" data-fragment-index="3" style="font-size: 1.18rem; margin-top: 1.3rem; max-width: 56em;">
+<p><em>A constant floor <span class="math inline">\rho^{-} &gt; 0</span> — but it needs a <span class="math inline">\tau</span>-<strong>admissible</strong> cover. Where do the landmarks go?</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Farthest-point sampling</span></p>
 </div>
 <aside class="notes">
-<p>The lower bound. Combine scales <span class="math inline">R_k</span> with weights <span class="math inline">w_k</span>, <span class="math inline">\sum_k w_k^2 = 1</span>; this is a scale measure <span class="math inline">\nu</span> with <span class="math inline">\nu(\{R_k\}) = w_k^2 R_k^2</span>. The picture is the band: the upper control <span class="math inline">\rho^+</span> is linear (stability); the lower control <span class="math inline">\rho^-</span> is flat up to <span class="math inline">R_1</span>, then linear with slope <span class="math inline">\lambda(\nu)</span>.</p>
-<p>The slope is closed-form (Mitra–Virk, Theorem 5.1): <span class="math inline">\lambda(\nu) = \frac{1}{3\cdot 2^{n+3}} \min_{R_i &gt; R_1} \sqrt{\nu([0,R_i))}/(R_i - R_1)</span>, a nested minimum over the active scales. It is strictly positive — a usable lower bound, the expressiveness certificate. PALACE’s certificate-maximizing weights are closed-form and simple: equal weights <span class="math inline">w_k = K^{-1/2}</span>. <span class="math inline">\nu</span>-coherence is the cross-diagram condition — the scales separate consistently across the diagrams — under which the certificate holds.</p>
+<p>The certificate. This is PALACE’s own non-uniform distortion bound — not the affine Paper-I / Mitra–Virk form. The configuration is <span class="math inline">\tau</span>-admissible when its Lebesgue number <span class="math inline">\lambda_0(\mathcal{L}) = \inf_x \max_k \varphi_{p_k,r_k}(x)</span> is at least <span class="math inline">\tau/4</span>: every diagram point falls under some landmark’s hat by a margin. <span class="math inline">\nu</span>-coherence is now matching-free — a <span class="math inline">\tau</span>-separated cross-class pair is coherent if <em>some</em> active landmark’s coordinate actually separates <span class="math inline">A</span> from <span class="math inline">B</span> by <span class="math inline">w_{k}\,\tau/4</span>.</p>
+<p>Under those two conditions, Theorem (non-uniform certificate): <span class="math inline">\|\Phi(A) - \Phi(B)\| \geq \rho_-(\tau;\mathcal{L}) = \tfrac14 \tau\, w_{\min}^{\geq}</span>, the minimum weight over active landmarks. It is a <em>constant floor</em> in <span class="math inline">\tau</span>, not affine in <span class="math inline">t</span>. With the optimal equal weights <span class="math inline">w_k = K^{-1/2}</span> it becomes <span class="math inline">\tau/(4\sqrt{K})</span> — strictly positive, computed from the cover alone, with no held-out data. That is the expressiveness guarantee, and it is what lets the classifier certify separation.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -656,25 +774,23 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>PALACE: put the landmarks where the data is</h2>
+<h2>Placing the landmarks: farthest-point sampling</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
-<p>A uniform lattice spends coordinates on <strong>empty space</strong>. PALACE places them <strong>adaptively</strong> — on the data.</p>
+<p>The certificate needs a <span class="math inline">\tau</span>-<strong>admissible</strong> cover — <em>farthest-point sampling</em> builds one, greedily placing landmarks <strong>where the diagrams live</strong> so no diagram point sits far from a landmark.</p>
 </div>
-<div class="dispatches fragment" data-fragment-index="1" data-title="Adaptive landmarks" style="font-size: 0.79em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.6rem auto 0.35rem;">
+<div class="plate" style="max-width: 480px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 700 380" preserveaspectratio="xMidYMid meet" style="max-height:400px;width:100%;" font-family="EB Garamond, Georgia, serif"><g stroke="#2b211a" stroke-width="1.0" fill="none"><line x1="70" y1="330" x2="640" y2="330"></line><line x1="70" y1="330" x2="70" y2="30"></line><path d="M 633 325 L 641 330 L 633 335"></path><path d="M 65 37 L 70 29 L 75 37"></path></g><line x1="70" y1="330" x2="360" y2="40" stroke="#2b211a" stroke-width="0.7" stroke-dasharray="5 3" opacity="0.55"></line><text x="644" y="335" fill="#57473a" font-style="italic" font-size="15">b</text><text x="60" y="38" fill="#57473a" font-style="italic" font-size="15" text-anchor="end">d</text><g fill="#2b211a" stroke="none" opacity="0.5"><circle cx="153.3" cy="158.0" r="3.0"></circle><circle cx="219.8" cy="139.6" r="3.0"></circle><circle cx="150.1" cy="153.0" r="3.0"></circle><circle cx="153.5" cy="116.2" r="3.0"></circle><circle cx="211.2" cy="169.2" r="3.0"></circle><circle cx="186.9" cy="146.8" r="3.0"></circle><circle cx="166.5" cy="120.8" r="3.0"></circle><circle cx="192.9" cy="159.4" r="3.0"></circle><circle cx="179.7" cy="153.1" r="3.0"></circle><circle cx="198.2" cy="175.8" r="3.0"></circle><circle cx="222.9" cy="161.3" r="3.0"></circle><circle cx="136.3" cy="179.0" r="3.0"></circle><circle cx="238.1" cy="90.5" r="3.0"></circle><circle cx="236.7" cy="95.1" r="3.0"></circle><circle cx="254.8" cy="100.6" r="3.0"></circle><circle cx="296.9" cy="60.6" r="3.0"></circle><circle cx="267.5" cy="112.2" r="3.0"></circle><circle cx="272.6" cy="104.6" r="3.0"></circle><circle cx="277.7" cy="68.8" r="3.0"></circle><circle cx="289.7" cy="73.9" r="3.0"></circle><circle cx="292.8" cy="95.1" r="3.0"></circle><circle cx="161.0" cy="196.8" r="3.0"></circle><circle cx="162.0" cy="207.3" r="3.0"></circle><circle cx="167.8" cy="223.7" r="3.0"></circle><circle cx="143.1" cy="192.8" r="3.0"></circle><circle cx="156.9" cy="220.3" r="3.0"></circle><circle cx="176.1" cy="201.7" r="3.0"></circle></g><text x="502" y="292" fill="#57473a" font-style="italic" font-size="16" text-anchor="middle">uniform cover radius  r = τ/2</text><g class="fragment fade-in" data-fragment-index="1"><rect x="252.9" y="16.6" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"></rect><circle cx="296.9" cy="60.6" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"></circle><text x="305.9" y="53.6" fill="#6c1d1a" font-style="italic" font-size="14">ℓ<tspan font-size="10" dy="3">1</tspan></text></g><g class="fragment fade-in" data-fragment-index="2"><line x1="156.9" y1="220.3" x2="296.9" y2="60.6" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"></line><rect x="112.9" y="176.3" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"></rect><circle cx="156.9" cy="220.3" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"></circle><text x="165.9" y="213.3" fill="#6c1d1a" font-style="italic" font-size="14">ℓ<tspan font-size="10" dy="3">2</tspan></text></g><g class="fragment fade-in" data-fragment-index="3"><line x1="153.5" y1="116.2" x2="156.9" y2="220.3" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"></line><rect x="109.5" y="72.2" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"></rect><circle cx="153.5" cy="116.2" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"></circle><text x="162.5" y="109.2" fill="#6c1d1a" font-style="italic" font-size="14">ℓ<tspan font-size="10" dy="3">3</tspan></text></g><g class="fragment fade-in" data-fragment-index="4"><line x1="222.9" y1="161.3" x2="153.5" y2="116.2" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"></line><rect x="178.9" y="117.3" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"></rect><circle cx="222.9" cy="161.3" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"></circle><text x="231.9" y="154.3" fill="#6c1d1a" font-style="italic" font-size="14">ℓ<tspan font-size="10" dy="3">4</tspan></text></g><g class="fragment fade-in" data-fragment-index="5"><line x1="236.7" y1="95.1" x2="222.9" y2="161.3" stroke="#57473a" stroke-width="1.2" stroke-dasharray="4 3"></line><rect x="192.7" y="51.1" width="88" height="88" fill="#6c1d1a" fill-opacity="0.07" stroke="#6c1d1a" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85"></rect><circle cx="236.7" cy="95.1" r="6.2" fill="#6c1d1a" stroke="#f5efde" stroke-width="1.2"></circle><text x="245.7" y="88.1" fill="#6c1d1a" font-style="italic" font-size="14">ℓ<tspan font-size="10" dy="3">5</tspan></text></g></svg>
+</div>
+<div class="dispatches tight fragment" data-fragment-index="6" data-title="Greedy k-center" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 1.2rem auto 0.2rem;">
 <ul>
-<li><strong>FPS placement</strong> — <em>farthest-point sampling</em> on the training diagram points picks <span class="math inline">K</span> landmarks that <strong><span class="math inline">2</span>-approximate the optimal <span class="math inline">k</span>-center radius</strong> — coverage where the diagrams actually live.</li>
-<li><strong>Adaptive scale <span class="math inline">\tau^{\ast}</span></strong> — the crossing of within- vs between-class bottleneck distances (median half-persistence as a proxy).</li>
+<li>Each new landmark is <strong>farthest from those already chosen</strong> — <span class="math inline">p_{t+1} = \arg\max_{q}\ \min_{k \leq t}\ d_{\mathcal B}(q, p_k)</span> — a <strong><span class="math inline">2</span>-approximation of the covering radius</strong>, <span class="math inline">\delta_K \leq 2\,\delta_K^{\ast}</span>.</li>
 </ul>
 </div>
-<div class="def-box fragment" data-fragment-index="2" data-title="Budget reduction · Theorem" style="margin: 0.5rem auto 0.35rem; font-size: 0.83em;">
-<p>Landmarks grow like <span class="math inline">(\text{frame}/\text{scale})^2</span>. Concentrate the frame from <span class="math inline">L</span> to the data diameter <span class="math inline">D</span> and the budget falls by <span class="math inline">(D/L)^2</span> — the same <span class="math inline">\lambda(\nu)</span> for far fewer coordinates. <em>At <span class="math inline">8\times</span> domain inflation, adaptive holds <span class="math inline">94\%</span> while the uniform grid collapses to chance.</em></p>
-</div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em>Adaptivity keeps the lower bound, and spends the coordinates where they separate.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>The H₀ surprise</span></p>
+<div class="transition-line fragment fade-up" data-fragment-index="7" style="font-size: 1.2rem; margin-top: 0.7rem; max-width: 54em;">
+<p><em>Closed-form all the way — positions by FPS, radii and weights fixed. So what runs the whole pipeline?</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>The engine</span></p>
 </div>
 <aside class="notes">
-<p>PALACE — Persistence Adaptive-Landmark Analytic Classification Engine — makes the placement adaptive. The uniform Mitra–Virk lattice is wasteful: most landmarks sit where no diagram has points. First, farthest-point sampling greedily picks <span class="math inline">K</span> landmarks on the union of training diagram points, <span class="math inline">2</span>-approximating the optimal <span class="math inline">k</span>-center radius, so the landmarks cover where the data lives. Second, an adaptive scale center <span class="math inline">\tau^\ast</span> — the crossing of within-class and between-class bottleneck distance distributions, with median half-persistence as a robust fallback.</p>
-<p>The budget reduction is a theorem. The landmarks needed to cover a frame of extent <span class="math inline">L</span> at scale <span class="math inline">R</span> grow like <span class="math inline">(L/R)^2</span>; if the diagrams concentrate in a region of diameter <span class="math inline">D \ll L</span>, adaptive placement covers only <span class="math inline">D</span>, so the coordinate budget falls by <span class="math inline">(D/L)^2</span> while keeping the same lower-bound slope <span class="math inline">\lambda(\nu)</span>. Empirically, at <span class="math inline">8\times</span> domain inflation adaptive placement holds <span class="math inline">94\%</span> while the uniform grid collapses to chance — adaptivity buys the expressiveness for far fewer coordinates.</p>
+<p>The certificate on the last slide assumed a <span class="math inline">\tau</span>-admissible cover — this is how we get one. Farthest-point sampling places the landmark positions greedily: start from one diagram point, and each subsequent landmark is the training-diagram point farthest from all landmarks chosen so far — <span class="math inline">p_{t+1} = \arg\max_q \min_{k\le t} d_{\mathcal B}(q, p_k)</span>. This is the classic greedy <span class="math inline">k</span>-center algorithm, with a guarantee: the resulting covering radius <span class="math inline">\delta_K</span> is within a factor <span class="math inline">2</span> of the optimal <span class="math inline">K</span>-landmark covering radius. That small covering radius is exactly what makes the cover admissible: with a uniform radius <span class="math inline">r = \tau/2</span>, the Lebesgue number is <span class="math inline">\lambda_0 = \tau/2 - \delta_K</span>, so once <span class="math inline">\delta_K \le \tau/4</span> we have <span class="math inline">\lambda_0 \ge \tau/4</span> — the admissibility the certificate needs. And, crucially, landmarks land where the diagrams actually are, so no coordinate is wasted on empty regions of the plane.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -689,12 +805,12 @@ Sushovan Majhi
 </section></section>
 <section>
 <section class="title-slide slide level1 section-divider center">
-<h1>§ IV. Expressiveness in Action: The <span class="math inline">H_0</span> Surprise</h1>
+<h1>§ IV. The Engine &amp; the Evidence</h1>
 <div class="plate">
-<p><img data-src="assets/section-iv-plate.svg"></p>
+<p><img data-src="assets/section-v-plate.svg"></p>
 </div>
 <aside class="notes">
-<p>Section IV — a worked example where the lower bound earns its keep. A controlled four-class ring task (size × angular density): <span class="math inline">H_1</span>-only reasoning tops out at 50%, while single-parameter <span class="math inline">\alpha</span>-PALACE (<span class="math inline">H_0{+}H_1</span>) hits <span class="math inline">98.3 \pm 2.0\%</span> — because <span class="math inline">H_0</span> persistence is the MST merge structure, and the expressive embedding refuses to collapse the short bars that encode the angular density <span class="math inline">H_1</span> misses.</p>
+<p>Section Four — the machine, then the numbers. First: every knob in PALACE is read off the training diagrams in closed form, with no cross-validation anywhere. Then: does it work.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -708,42 +824,36 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>A controlled experiment: four classes</h2>
-<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
-<p>Four classes of <strong>noisy rings</strong>, varying along <strong>two</strong> orthogonal axes — <em>ring size</em> and <em>angular density</em>.</p>
+<h2>The engine: closed-form, no cross-validation</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.35rem;">
+<p>Every knob is read off the training diagrams in <strong>closed form</strong> — <em>including which filtration to use</em>. No held-out split, anywhere.</p>
 </div>
-<div class="plate fragment" data-fragment-index="1" style="max-width: 800px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
-<g fill="none" stroke="#c8b894" stroke-width="0.6" opacity="0.55">
-<circle cx="99" cy="60" r="16"></circle><circle cx="271" cy="60" r="16"></circle><circle cx="461" cy="60" r="28"></circle><circle cx="633" cy="60" r="28"></circle>
-</g>
-<g fill="#6c1d1a" stroke="none">
-<!-- P1 small, uniform angles -->
-<g><circle cx="115" cy="60" r="1.6"></circle><circle cx="112" cy="69" r="1.6"></circle><circle cx="104" cy="75" r="1.6"></circle><circle cx="94" cy="75" r="1.6"></circle><circle cx="86" cy="69" r="1.6"></circle><circle cx="83" cy="60" r="1.6"></circle><circle cx="86" cy="51" r="1.6"></circle><circle cx="94" cy="45" r="1.6"></circle><circle cx="104" cy="45" r="1.6"></circle><circle cx="112" cy="51" r="1.6"></circle></g>
-<!-- P2 small, clustered angles (two arcs) -->
-<g><circle cx="284" cy="51" r="1.6"></circle><circle cx="286" cy="55" r="1.6"></circle><circle cx="287" cy="60" r="1.6"></circle><circle cx="286" cy="65" r="1.6"></circle><circle cx="284" cy="69" r="1.6"></circle><circle cx="258" cy="69" r="1.6"></circle><circle cx="256" cy="65" r="1.6"></circle><circle cx="255" cy="60" r="1.6"></circle><circle cx="256" cy="55" r="1.6"></circle><circle cx="258" cy="51" r="1.6"></circle></g>
-<!-- P3 large, uniform angles -->
-<g><circle cx="489" cy="60" r="1.6"></circle><circle cx="485" cy="74" r="1.6"></circle><circle cx="475" cy="84" r="1.6"></circle><circle cx="461" cy="88" r="1.6"></circle><circle cx="447" cy="84" r="1.6"></circle><circle cx="437" cy="74" r="1.6"></circle><circle cx="433" cy="60" r="1.6"></circle><circle cx="437" cy="46" r="1.6"></circle><circle cx="447" cy="36" r="1.6"></circle><circle cx="461" cy="32" r="1.6"></circle><circle cx="475" cy="36" r="1.6"></circle><circle cx="485" cy="46" r="1.6"></circle></g>
-<!-- P4 large, clustered angles (two arcs) -->
-<g><circle cx="654" cy="42" r="1.6"></circle><circle cx="659" cy="50" r="1.6"></circle><circle cx="661" cy="60" r="1.6"></circle><circle cx="659" cy="70" r="1.6"></circle><circle cx="654" cy="78" r="1.6"></circle><circle cx="612" cy="78" r="1.6"></circle><circle cx="607" cy="70" r="1.6"></circle><circle cx="605" cy="60" r="1.6"></circle><circle cx="607" cy="50" r="1.6"></circle><circle cx="612" cy="42" r="1.6"></circle></g>
-</g>
-<g fill="none" stroke="#c8b894" stroke-width="0.7"><rect x="34" y="20" width="130" height="86"></rect><rect x="206" y="20" width="130" height="86"></rect><rect x="396" y="20" width="130" height="86"></rect><rect x="568" y="20" width="130" height="86"></rect></g>
-<g fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="8.5" letter-spacing="0.6" text-anchor="middle">
-<text x="99" y="122">SMALL · UNIFORM</text><text x="271" y="122">SMALL · CLUSTERED</text><text x="461" y="122">LARGE · UNIFORM</text><text x="633" y="122">LARGE · CLUSTERED</text></g>
-<text x="360" y="144" fill="#57473a" font-style="italic" font-size="11" text-anchor="middle">size ∈ {small, large} × angular density ∈ {uniform, clustered} = four classes</text>
-</svg>
+<div class="dataset-cards" style="margin: 0.3rem auto 0.5rem; gap: 0.6rem;">
+<div class="dataset-card fragment" data-fragment-index="1" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/engine-1-filtration.svg"></p>
+<div class="card-stamp">
+<p><span class="manicule">☞</span>margin in the paper</p>
 </div>
-<div class="dispatches fragment" data-fragment-index="2" data-title="The naive expectation" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.5rem auto 0.25rem;">
-<ul>
-<li><span class="math inline">H_1</span> sees the ring — its <strong>size</strong> — but is <em>invariant to the angular distribution</em>. So <span class="math inline">H_1</span>-only reasoning caps the <span class="math inline">4</span>-class accuracy at <strong>50%</strong> (chance <span class="math inline">25\%</span>, oracle <span class="math inline">100\%</span>).</li>
-</ul>
+<p><strong>FILTRATION · f*</strong></p>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em>But <span class="math inline">H_0</span> sees the angular density that <span class="math inline">H_1</span> misses.</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>The MST</span></p>
+<div class="dataset-card fragment" data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/engine-2-scale.svg"></p>
+<p><strong>SCALE · <span style="font-family:'EB Garamond',Georgia,serif;font-style:italic;letter-spacing:0;font-size:1.3em;text-transform:none">τ</span></strong></p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/engine-3-fps.svg"></p>
+<p><strong>LANDMARKS · FPS</strong></p>
+</div>
+<div class="dataset-card fragment" data-fragment-index="4" style="padding: 0.25rem 0.3rem 0.3rem;">
+<p><img data-src="assets/engine-4-weights.svg"></p>
+<p><strong>RADII &amp; WEIGHTS</strong></p>
+</div>
+</div>
+<div class="transition-line fragment fade-up" data-fragment-index="5" style="font-size: 1.2rem; margin-top: 2.0rem; max-width: 62em;">
+<p><em>No cross-validation loop anywhere — the margin is <strong>estimated</strong>, not tuned. So: does it work?</em> <span class="followup-stamp tilt-a"><span class="manicule">☞</span>Headline results</span></p>
 </div>
 <aside class="notes">
-<p>A controlled experiment (Proposition + table in the paper). Four classes of noisy rings, 80 points each, <span class="math inline">\sigma = 0.05</span>: classes 0/1 are a small ring (radius 0.5), classes 2/3 a large ring (radius 1.0) — the <em>size</em> axis; classes 0/2 draw angles uniformly on the circle, classes 1/3 concentrate them in two opposing <span class="math inline">\pi/3</span> arcs — the <em>angular-density</em> axis. Sixty clouds per class, 240 total.</p>
-<p>The two axes are orthogonal: on each 2-class sub-task chance is 50% and the oracle 100%; on the full 4-class task chance is 25%, oracle 100%. An <span class="math inline">H_1</span>-only filtration sees the ring radius but is invariant to the angular distribution — so by the naive multiparameter argument any single-parameter <span class="math inline">H_1</span> embedding is capped at 50% on the 4-class task. The claim is that a single-parameter <span class="math inline">\alpha</span> filtration is <em>not</em> capped — because <span class="math inline">H_0</span> reads the angular density.</p>
+<p>The engine. Everything that builds the embedding <span class="math inline">\Phi</span> is closed-form and read from the training diagrams — no cross-validation loop anywhere, including the choice of filtration. Four knobs, left to right. The <strong>filtration</strong> <span class="math inline">f^\ast</span> is chosen from a candidate pool by maximizing a closed-form kernel–Mahalanobis margin — the card shows candidate margins, we take the largest. The <strong>scale</strong> <span class="math inline">\tau</span> is the mean half-persistence of the strongest <span class="math inline">H_1</span> feature. The <strong>landmark positions</strong> come from farthest-point sampling — that is where the adaptivity lives, in the <em>placement</em>. And the cover is completed with a <strong>uniform radius</strong> <span class="math inline">r = \tau/2</span> and the certificate-optimal <strong>equal weights</strong> <span class="math inline">w_k = K^{-1/2}</span> — the config that carries the <span class="math inline">\tau/(4\sqrt K)</span> floor. (One honest footnote if asked: the experiments do squeeze a little more from data-adaptive radii <span class="math inline">r_k = \alpha\, d_{\mathrm{NN}}(p_k)</span>, and <span class="math inline">\alpha</span> together with <span class="math inline">K</span> and the kernel bandwidth <span class="math inline">\sigma</span> are the one small tuned tier — <span class="math inline">\leq 5</span> choices each — the price PALACE pays for adaptivity. The <em>provable</em>, no-CV config shown here is uniform.) The point for a statistics-minded audience: the margin <span class="math inline">\gamma</span> that will control the risk bound is <em>estimated</em> from data, not tuned on a held-out split — <span class="math inline">\widehat\gamma</span> is consistent, <span class="math inline">|\widehat\gamma-\gamma| = O_P(\sqrt{K/m_{\min}})</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -757,55 +867,59 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2><span class="math inline">H_0</span> reads more than the count: the MST</h2>
-<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
-<p>The <span class="math inline">H_0</span> persistence of a single-parameter (<span class="math inline">\alpha</span>) filtration <strong>is</strong> the minimum spanning tree’s merge structure.</p>
+<h2>Headline accuracy</h2>
+<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;">
+<p>PALACE <strong>leads diagram-based methods</strong> on Orbit5k — matching Persformer, within <span class="math inline">0.5</span> pp of the Euler-characteristic state of the art — and alone among them carries a <strong>per-prediction certificate</strong>.</p>
 </div>
-<div class="plate fragment" data-fragment-index="1" style="max-width: 840px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 720 150" style="max-height: 240px;" font-family="EB Garamond, Georgia, serif">
-<!-- LEFT: point cloud + MST -->
-<g stroke="#2b211a" stroke-width="0.8" fill="none">
-<!-- within-cluster (short) edges -->
-<line x1="80" y1="50" x2="92" y2="44"></line><line x1="92" y1="44" x2="86" y2="60"></line><line x1="86" y1="60" x2="74" y2="58"></line>
-<line x1="220" y1="86" x2="232" y2="80"></line><line x1="232" y1="80" x2="226" y2="96"></line><line x1="226" y1="96" x2="214" y2="94"></line>
-</g>
-<!-- between-cluster (long) MST edge, highlighted -->
-<line x1="92" y1="44" x2="220" y2="86" stroke="#6c1d1a" stroke-width="1.3" stroke-dasharray="4 3"></line>
-<g fill="#6c1d1a" stroke="#f5efde" stroke-width="0.8">
-<circle cx="80" cy="50" r="3"></circle><circle cx="92" cy="44" r="3"></circle><circle cx="86" cy="60" r="3"></circle><circle cx="74" cy="58" r="3"></circle>
-<circle cx="220" cy="86" r="3"></circle><circle cx="232" cy="80" r="3"></circle><circle cx="226" cy="96" r="3"></circle><circle cx="214" cy="94" r="3"></circle>
-</g>
-<text x="156" y="68" fill="#6c1d1a" font-style="italic" font-size="10">long merge</text>
-<text x="150" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">POINT CLOUD + MST</text>
-<!-- arrow -->
-<g stroke="#6c1d1a" fill="none" stroke-width="0.9"><line x1="320" y1="70" x2="372" y2="70"></line><path d="M 364 65 L 372 70 L 364 75"></path></g>
-<!-- RIGHT: H0 barcode -->
-<text x="560" y="128" fill="#57473a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-size="9.5" letter-spacing="1.3" text-anchor="middle">H₀ BARCODE  (= merge scales)</text>
-<g stroke-linecap="round">
-<!-- long bars = number of clusters -->
-<line x1="410" y1="30" x2="690" y2="30" stroke="#6c1d1a" stroke-width="3"></line>
-<line x1="410" y1="42" x2="560" y2="42" stroke="#6c1d1a" stroke-width="3"></line>
-<!-- short bars = intra-cluster merges (diameter) -->
-<line x1="410" y1="58" x2="452" y2="58" stroke="#2b211a" stroke-width="2"></line>
-<line x1="410" y1="68" x2="446" y2="68" stroke="#2b211a" stroke-width="2"></line>
-<line x1="410" y1="78" x2="458" y2="78" stroke="#2b211a" stroke-width="2"></line>
-<line x1="410" y1="88" x2="440" y2="88" stroke="#2b211a" stroke-width="2"></line>
-</g>
-<text x="700" y="40" fill="#6c1d1a" font-style="italic" font-size="10">coarse</text>
-<text x="466" y="75" fill="#2b211a" font-style="italic" font-size="10">local · angular</text>
-</svg>
+<div class="dispatches fragment" data-fragment-index="1" data-title="Accuracy (%)" style="font-size: 0.78em; padding: 0.5rem 1.15rem 0.4rem; margin: 0.4rem auto 0.45rem; max-width: 64em;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Dataset</strong></th>
+<th style="text-align: center;"><strong>Diagram baselines</strong></th>
+<th style="text-align: center;"><strong>Best non-diagram</strong></th>
+<th style="text-align: center;"><span style="color:#6c1d1a"><strong>PALACE</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span style="color:#6c1d1a"><strong>Orbit5k</strong></span></td>
+<td style="text-align: center;">PersLay <span class="math inline">87.7</span> · Persformer <span class="math inline">91.2</span></td>
+<td style="text-align: center;">ECS <span class="math inline">91.8</span></td>
+<td style="text-align: center;"><span class="math inline">\mathbf{91.3}_{\pm 1.0}</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span style="color:#6c1d1a"><strong>COX2</strong></span></td>
+<td style="text-align: center;">PersLay <span class="math inline">80.9</span></td>
+<td style="text-align: center;">RetGK <span class="math inline">81.4</span></td>
+<td style="text-align: center;"><span class="math inline">\mathbf{81.7}_{\pm 0.9}</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span style="color:#6c1d1a"><strong>MUTAG</strong></span></td>
+<td style="text-align: center;">PersLay <span class="math inline">89.8</span></td>
+<td style="text-align: center;">RetGK <span class="math inline">90.3</span></td>
+<td style="text-align: center;"><span class="math inline">\mathbf{90.9}_{\pm 1.2}</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span style="color:#6c1d1a"><strong>NCI1</strong></span></td>
+<td style="text-align: center;">PersLay <span class="math inline">73.5</span></td>
+<td style="text-align: center;">WKPI <span class="math inline">\mathbf{87.5}</span></td>
+<td style="text-align: center;"><span class="math inline">71.3_{\pm 0.5}</span></td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="dispatches fragment" data-fragment-index="2" data-title="Birth–merge" style="font-size: 0.78em; padding: 0.4rem 1.2rem 0.3rem; margin: 0.45rem auto 0.25rem;">
-<ul>
-<li><strong>Long bars</strong> — the few large merges: the <strong>coarse scale</strong> (ring size / cluster count). <strong>Short bars</strong> — the many local merges: the <strong>fine geometry</strong> <span class="math inline">H_1</span> cannot see — here, the <strong>angular density</strong>. One <span class="math inline">H_0</span> diagram holds <em>both</em>.</li>
-</ul>
-</div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em>The second axis was never hidden — only discarded.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>The payoff</span></p>
+<div class="transition-line fragment fade-up" data-fragment-index="2" style="font-size: 1.2rem; margin-top: 0.15rem; max-width: 60em;">
+<p><em>Leads on shape; trails where <strong>atom labels</strong> rule (NCI1) — the honest descriptor-blindness gap.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>The bound</span></p>
 </div>
 <aside class="notes">
-<p><span class="math inline">H_0</span> reads more than the count. For a single-parameter filtration — here the <span class="math inline">\alpha</span>-complex — the degree-zero persistence is exactly the minimum spanning tree’s merge structure. Every point starts as its own component at birth <span class="math inline">0</span>; components die as edges of the MST are added, and the death value is the merge scale. So the <span class="math inline">H_0</span> barcode is the sorted list of MST edge lengths.</p>
-<p>Read it: the few long bars die at the largest merges — the coarse scale (ring size, or a cluster count). The many short bars die at the local merges — and their distribution is exactly the fine geometry <span class="math inline">H_1</span> is blind to: for our rings, the angular density. Both axes live in the same <span class="math inline">H_0</span> diagram. The naive view throws the short bars away as noise; the geometry says they are signal.</p>
+<p>Headline accuracy. Read the columns: the strongest diagram-based baselines, the best non-diagram method — Euler-characteristic surfaces (ECS) or graph kernels (RetGK, WKPI) — then PALACE. Note Euler-characteristic methods like ECS/ECP are topological but <em>not</em> diagram-based, so they sit in the non-diagram column, not with the diagram vectorizations. On Orbit5k, PALACE’s 91.3% ties Persformer’s 91.2 and sits within 0.5 pp of ECS’s 91.8 — but PALACE is the only one that also returns a per-prediction certificate. On the chemical graphs COX2 and MUTAG, PALACE is best in the row, edging both the strongest diagram baseline and the best graph kernel. On NCI1 it trails WKPI’s 87.5 — a node-label-aware kernel — by a wide margin: when the class signal lives in atom labels rather than shape, a purely topological descriptor cannot see it. That is the honest boundary of the method, and it is exactly why the guarantee — not just the accuracy — is the point.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -819,69 +933,28 @@ Sushovan Majhi
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>The payoff: 98.3% vs the 50% ceiling</h2>
-<div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.2rem;">
-<p>Single-parameter <span class="math inline">\alpha</span>-<strong>PALACE</strong> (<span class="math inline">H_0{+}H_1</span>) — and <span class="math inline">H_0</span> reads the axis <span class="math inline">H_1</span> misses.</p>
+<h2>The generalization bound</h2>
+<div class="paper-stamp">
+<p>Full statistical treatment in the paper</p>
 </div>
-<div class="plate fragment" data-fragment-index="1" style="max-width: 720px;">
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 600 130" style="max-height: 210px;" font-family="EB Garamond, Georgia, serif">
-<!-- baseline ticks -->
-<line x1="150" y1="20" x2="150" y2="110" stroke="#c8b894" stroke-width="0.6"></line>
-<line x1="150" y1="64" x2="560" y2="64" stroke="#c8b894" stroke-width="0.5" stroke-dasharray="2 2"></line>
-<!-- PALACE H0 bar -->
-<rect x="150" y="30" width="386" height="22" fill="#6c1d1a" fill-opacity="0.85"></rect>
-<text x="146" y="45" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">α (H₀+H₁)</text>
-<text x="546" y="45" fill="#f5efde" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="end">98.3 ± 2.0%</text>
-<!-- naive ceiling bar -->
-<rect x="150" y="76" width="196" height="22" fill="#57473a" fill-opacity="0.45"></rect>
-<text x="146" y="91" fill="#2b211a" font-style="italic" font-size="12" text-anchor="end">H₁-only</text>
-<text x="356" y="91" fill="#2b211a" font-family="Alegreya SC, EB Garamond, Georgia, serif" font-weight="700" font-size="12" text-anchor="start">  50% ceiling</text>
-<text x="353" y="122" fill="#57473a" font-style="italic" font-size="9.5" text-anchor="middle">4-class accuracy · rings, size × angular density · chance 25 · oracle 100</text>
-</svg>
-</div>
-<div class="dispatches fragment" data-fragment-index="2" data-title="Why it works — expressiveness" style="font-size: 0.78em; padding: 0.45rem 1.2rem 0.35rem; margin: 0.45rem auto 0.3rem;">
-<ul>
-<li>The lower bound <span class="math inline">\rho^{-}</span> <strong>refuses to collapse</strong> diagrams that differ only in the short bars — so PALACE keeps the local <span class="math inline">H_0</span> geometry that <span class="math inline">H_1</span> discards. <em>Expressiveness is why a single <span class="math inline">\alpha</span> filtration reads both axes.</em></li>
-</ul>
-</div>
-<div class="transition-line fragment fade-up" data-fragment-index="3">
-<p><em>A richer invariant than its reputation — exactly the workshop’s question.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What’s left</span></p>
-</div>
-<aside class="notes">
-<p>The payoff. Single-parameter <span class="math inline">\alpha</span>-PALACE (<span class="math inline">H_0+H_1</span>, one filtration) reaches <span class="math inline">98.3 \pm 2.0\%</span> on the four-class ring task, while <span class="math inline">H_1</span>-only reasoning caps at 50% (chance 25%, oracle 100%). For reference, DTM-density scores 62% and concatenating <span class="math inline">\alpha</span> with DTM-density reaches 99.2%.</p>
-<p>Why does it work? Because the embedding is expressive. The lower bound <span class="math inline">\rho^-</span> forbids two diagrams differing in their short bars from landing on the same vector — so PALACE keeps the local <span class="math inline">H_0</span> merge structure, which encodes the angular density. A stability-only embedding would smear those short bars into noise and see only the ring size; the expressive one keeps them and reads both axes from a single filtration.</p>
-<p>This is the piece that travels: most people expect a single-parameter filtration to be exhausted by its obvious feature. The geometric reason it isn’t — the MST’s short edges are a genuine invariant of fine shape — is exactly the workshop’s conversation about complete, stable invariants.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section class="slide level2">
-<h2>The bridge: expressiveness <em>becomes</em> the guarantee</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
-<p>The same slope <span class="math inline">\lambda(\nu)</span> that lower-bounds distortion becomes the <strong>class margin</strong> — and the margin is the only knob the statistics turn on.</p>
+<p>The expressiveness floor <span class="math inline">\rho^{-}</span> lower-bounds the class <strong>margin</strong> <span class="math inline">\gamma</span> — and <span class="math inline">\gamma</span> is the only quantity the statistics turn on.</p>
 </div>
-<div class="dispatches no-bullets fragment" data-fragment-index="1" data-title="Pointers — developed in the paper" style="font-size: 0.79em; padding: 0.55rem 1.3rem 0.45rem; margin: 0.7rem auto 0.4rem;">
+<div class="def-box fragment" data-fragment-index="1" data-title="Excess-risk bound · RKHS" style="margin: 0.45rem auto 0.35rem; font-size: 0.82em;">
+<p>The additive <strong>landmark kernel</strong> <span class="math inline">k_{\mathcal{L}}(A,B) = \sum_{k} \exp\!\bigl(-(\Phi_k(A)-\Phi_k(B))^2/2\sigma^2\bigr)</span> — one Gaussian per coordinate — lifts <span class="math inline">\Phi</span> into an RKHS with <span class="math inline">k_{\mathcal{L}}(A,A)=K</span>, so <span class="math inline">\lVert\Phi\rVert=\sqrt{K}</span>. With <span class="math inline">k</span> classes, <span class="math inline">K</span> landmarks, and margin <span class="math inline">\gamma</span>, <span class="math display"> \mathcal{R}(\hat{f}) \;\leq\; \widehat{\mathcal{R}}_{\rho}(\hat{f}) \;+\; \frac{4(k-1)\sqrt{K}}{\gamma\,\sqrt{m_{\min}}} \;+\; O\!\Bigl(\sqrt{\tfrac{\log(k/\delta)}{m_{\min}}}\Bigr). </span></p>
+</div>
+<div class="dispatches tight fragment" data-fragment-index="2" data-title="Matched · and certified" style="font-size: 0.78em; padding: 0.35rem 1.3rem 0.28rem; margin: 0.3rem auto 0.3rem;">
 <ul>
-<li class="fragment"><strong>Kernel-RKHS rate</strong> — the additive <strong>landmark kernel</strong> lifts <span class="math inline">\Phi</span> into an RKHS; the excess-risk rate is <span class="math inline">O\!\bigl((k{-}1)\sqrt{K}/(\gamma\sqrt{m_{\min}})\bigr)</span> — the <span class="math inline">1/\sqrt{m}</span> rate in the margin <span class="math inline">\gamma</span>.</li>
-<li class="fragment"><strong>Minimax — matched</strong> — a <strong>Fano-packing</strong> lower bound closes the polynomial gap PLACE left open: the rate is tight.</li>
-<li class="fragment"><strong>Agreement diagnostic</strong> — <span class="math inline">r_m &lt; \widehat{\Delta}/4</span> at <em>training</em> time, no held-out split; it attests <strong>agreement</strong> of the empirical and population nearest-centroid rules on the coverage event — <em>not</em> per-prediction correctness (fires on 3 of 11 benchmarks).</li>
+<li><strong>Minimax — matched</strong> — a <strong>Fano-packing</strong> lower bound <span class="math inline">\gtrsim \sqrt{K}/(\gamma\sqrt{m})</span> meets the rate, closing the polynomial gap PLACE left open.</li>
+<li><strong>Certified prediction</strong> <em>(pointer)</em> — nearest-centroid with a <em>training-time</em> agreement diagnostic <span class="math inline">r_m &lt; \widehat{\Delta}/4</span>: attests empirical–population <strong>agreement</strong>, not per-prediction correctness (fires 3/11).</li>
 </ul>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="2">
-<p><em>Expressiveness is not a side condition — it is the quantity the statistics run on.</em> <span class="followup-stamp tilt-d"><span class="manicule">☞</span>What’s left</span></p>
+<div class="transition-line fragment fade-up" data-fragment-index="3" style="font-size: 1.2rem; margin-top: 0.1rem; max-width: 58em;">
+<p><em>Expressiveness is not a side condition — it is the quantity the statistics run on.</em> <span class="followup-stamp tilt-c"><span class="manicule">☞</span>What’s left</span></p>
 </div>
 <aside class="notes">
-<p>The bridge. This is the one-slide pointer to everything I am <em>not</em> developing today. The expressiveness constant reappears downstream as the classification margin — the geometric separation between classes, in the RKHS the additive landmark kernel builds.</p>
-<p>Three consequences, all in the paper. One, a kernel-RKHS excess-risk rate <span class="math inline">O((k-1)\sqrt K/(\gamma\sqrt{m_{\min}}))</span> — the standard <span class="math inline">1/\sqrt m</span> rate governed by the margin <span class="math inline">\gamma</span>. Two, a matching Fano-packing lower bound that closes the polynomial gap PLACE left open, so the rate is tight. Three, a training-time <em>agreement diagnostic</em> <span class="math inline">r_m &lt; \widehat\Delta/4</span>: computed with no held-out split, it attests agreement between the empirical and population nearest-centroid rules on the coverage event — not per-prediction correctness — and fires on 3 of 11 chemical-graph benchmarks.</p>
-<p>The message for this room: expressiveness — the lower bound — is not a technical nicety. It is literally the quantity the statistics are written in.</p>
+<p>The generalization bound. The bridge from the geometry to the statistics is the margin. PALACE’s expressiveness floor <span class="math inline">\rho^-(\tau;\mathcal L) = \tau/(4\sqrt K)</span> lower-bounds the class margin <span class="math inline">\gamma</span> (up to the empirical centroid dispersion): the more expressive the embedding, the wider the margin.</p>
+<p>The additive landmark kernel lifts <span class="math inline">\Phi</span> into an RKHS with <span class="math inline">\sup_A\lVert\Phi\rVert = \sqrt K</span>; the excess-risk bound is <span class="math inline">\mathcal R(\hat f) \le \widehat{\mathcal R}_\rho(\hat f) + 4(k-1)\sqrt K/(\gamma\sqrt{m_{\min}}) + O(\sqrt{\log(k/\delta)/m_{\min}})</span> — the standard <span class="math inline">1/\sqrt m</span> rate, governed by the margin. A matching Fano-packing lower bound of order <span class="math inline">\sqrt K/(\gamma\sqrt m)</span> meets it, closing the polynomial gap Paper I left open (the lower-bound proof is flagged provisional in the manuscript). And the per-prediction side is a certified nearest-centroid classifier: a training-time agreement diagnostic <span class="math inline">r_m &lt; \widehat\Delta/4</span>, computed with no held-out split, attests agreement of the empirical and population nearest-centroid rules — not per-prediction correctness — and fires on 3 of 11 benchmarks. The message for this room: expressiveness is not a technical nicety; it is literally the quantity the statistics are written in.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -897,25 +970,27 @@ Sushovan Majhi
 <section class="slide level2">
 <h2>What’s still open</h2>
 <div class="standfirst" style="font-size: 0.95em; margin: -0.3rem 0 0.25rem;">
-<p>Four questions for the room — and several touch <strong>rigidity</strong> directly.</p>
+<p>Five questions for the room — where I would most value your input.</p>
 </div>
-<div class="dispatches fragment" data-fragment-index="1" data-title="Open problems" style="font-size: 0.78em; padding: 0.5rem 1.3rem 0.4rem; margin: 0.7rem auto 0.4rem;">
+<div class="dispatches tight fragment" data-fragment-index="1" data-title="Open problems" style="font-size: 0.75em; padding: 0.4rem 1.3rem 0.3rem; margin: 0.5rem auto 0.3rem;">
 <ul>
-<li class="fragment"><strong>Completeness</strong> — how close is the landmark embedding to a <em>complete</em> invariant of <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span>? The rigidity question, asked of diagrams.</li>
-<li class="fragment"><strong>Beyond persistence</strong> — does the lower-bound program transfer to other point-cloud / graph invariants this workshop cares about?</li>
-<li class="fragment"><strong>Optimal placement</strong> — FPS <span class="math inline">2</span>-approximates the <span class="math inline">k</span>-center radius; is the gap to <em>optimal</em> placement real, and what is the exact budget frontier?</li>
-<li class="fragment"><strong>Chemistry &amp; biology</strong> — which separations — conformers, polymorphs, fold states — does the <span class="math inline">H_0</span>-diameter signal actually unlock?</li>
+<li><strong>Completeness</strong> — how close is the descriptor to a <em>complete</em> (injective) invariant of <span class="math inline">(\mathcal{D}, d_{\mathcal{B}})</span>?</li>
+<li><strong>Beyond persistence</strong> — does the lower-bound program transfer to other point-cloud / graph invariants?</li>
+<li><strong>Multiparameter persistence</strong> — no complete invariant, no canonical bottleneck metric: can the program yield an <em>expressive</em> descriptor there at all?</li>
+<li><strong>Optimal placement</strong> — FPS is a <span class="math inline">2</span>-approximation; is the gap to <em>optimal</em> placement real, and what is the budget frontier?</li>
+<li><strong>Chemistry &amp; biology</strong> — which concrete separations — conformers, polymorphs — can the descriptor unlock?</li>
 </ul>
 </div>
-<div class="transition-line fragment fade-up" data-fragment-index="2">
+<div class="transition-line fragment fade-up" data-fragment-index="2" style="margin-top: 0.15rem;">
 <p><em>The thread: a <strong>usable lower bound</strong> is what makes a descriptor honest.</em> <span class="followup-stamp tilt-b"><span class="manicule">☞</span>Thank you</span></p>
 </div>
 <aside class="notes">
 <p>Four open problems, chosen for this audience.</p>
-<p>One — completeness: our embedding has a positive lower bound, but how close is it to a <em>complete</em> invariant — injective on <span class="math inline">(\mathcal D, d_{\mathcal B})</span>? That is the rigidity question, asked of persistence diagrams, and I would love to talk about it.</p>
+<p>One — completeness: our embedding has a positive lower bound, but how close is it to a <em>complete</em> invariant — injective on <span class="math inline">(\mathcal D, d_{\mathcal B})</span>? In other words, when does the descriptor determine the diagram? I would love to talk about it.</p>
 <p>Two — beyond persistence: the program is “find a feature map with a computable lower distortion bound.” Does it transfer to the point-cloud and graph invariants other speakers here study?</p>
-<p>Three — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier — the <span class="math inline">(D/L)^2</span> I flagged earlier?</p>
-<p>Four — the applications: which concrete chemical and biological separations does the <span class="math inline">H_0</span>-diameter signal unlock? That is where I would most like the discussion to go.</p>
+<p>Three — multiparameter persistence: this is the hard one. Multiparameter modules have no complete discrete invariant and no canonical bottleneck-type metric, so even <em>stating</em> an expressiveness bound is open. Can the landmark / lower-bound program be set up there at all?</p>
+<p>Four — placement: is class-aware farthest-point sampling optimal, and what is the real budget frontier?</p>
+<p>Five — the applications: which concrete chemical and biological separations can the descriptor unlock? That is where I would most like the discussion to go.</p>
 <p>The thread through all of it: a usable lower bound on distortion is what makes a topological descriptor honest — able to tell genuinely different structures apart.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -963,7 +1038,7 @@ Sushovan Majhi
   <g class="seal-mark"><circle cx="40" cy="56" r="0.6"></circle><circle cx="37" cy="59" r="0.6"></circle><circle cx="43" cy="59" r="0.6"></circle></g>
 </svg>
 <div class="contact">
-<p><a href="https://arxiv.org/abs/2605.02836">arXiv:2605.02836</a> · <a href="https://smajhi.com">smajhi.com</a> · <a href="mailto:s.majhi@email.gwu.edu">s.majhi@email.gwu.edu</a></p>
+<p><a href="https://arxiv.org/abs/2605.04046">arXiv:2605.04046</a> · <a href="https://smajhi.com">smajhi.com</a> · <a href="mailto:s.majhi@email.gwu.edu">s.majhi@email.gwu.edu</a></p>
 </div>
 <div class="subscription">
 <p><em>With thanks to</em> Pramita Bagchi, Atish Mitra, Žiga Virk. ICERM · Rigidity meets Geometric Data Science · July 2026.</p>
@@ -973,7 +1048,7 @@ Sushovan Majhi
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Same or Different? · S. Majhi · ICERM · Rigidity meets Geometric Data Science · July 2026</p>
+<p>PALACE · S. Majhi · ICERM · Rigidity meets Geometric Data Science · July 2026</p>
 </div>
 </div></div>
 
