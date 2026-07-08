@@ -50,7 +50,7 @@ Let me make that concrete. "Same or different" is exactly the classification pro
 ## The task: classification, at scale
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
-The same question at scale: given a labeled corpus of **point clouds** or **molecular graphs**, predict the class of a new instance. Three benchmarks anchor the talk.
+The same question at scale: given a labeled corpus of **point clouds** or **molecular graphs**, predict the class of a new instance. Standard benchmarks anchor the talk.
 :::
 
 <div style="width:fit-content; max-width:56em; margin:0.15rem auto 0.4rem; padding:0.26rem 1.4rem 0.3rem; background:var(--paper-soft); border-top:2px solid var(--oxblood); border-bottom:2px solid var(--oxblood); text-align:center; line-height:1.35;">
@@ -91,7 +91,7 @@ The same question at scale: given a labeled corpus of **point clouds** or **mole
 :::
 
 ::: {.notes}
-"Same or different" isn't just a framing device — it *is* a classification task, and PALACE is a classifier. Three benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And two chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen. Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. So the real question now is a practical one: what makes a topological descriptor good enough to tell these classes apart? That is where we turn next.
+"Same or different" isn't just a framing device — it *is* a classification task, and PALACE is a classifier. Standard benchmarks anchor the talk. Orbit5k — the canonical TDA point-cloud benchmark: five thousand point clouds in five orbit-dynamics classes. And chemical graph datasets close to this workshop's applications — MUTAG, mutagenic versus not, and NCI1, active versus inactive in a cancer-cell screen (a further chemical set, COX2, joins them in the results table). Point clouds and molecules — and in every case the job is the same: tell genuinely different shapes apart, while ignoring rigid motion and labeling. So the real question now is a practical one: what makes a topological descriptor good enough to tell these classes apart? That is where we turn next.
 :::
 
 
@@ -281,15 +281,15 @@ A molecule is a graph, and the same descriptor applies — but first we need a f
 **Persistence diagrams** are our descriptor — *invariant, stable, dimension-aware* — but they live in a **metric space** $(\mathcal{D}, d_{\mathcal{B}})$, **not** Hilbert. The metric is an **optimal partial matching**: unmatched mass is sent to the **diagonal**, so noise is cheap.
 :::
 
-::: {.def-box .fragment data-fragment-index="1" data-title="Bottleneck distance" style="margin: 0.4rem auto 0.3rem; font-size: 0.86em;"}
+::: {.def-box .fragment data-fragment-index="1" data-title="Bottleneck distance" style="margin: 0.35rem auto 0.25rem; font-size: 0.86em;"}
 $$ d_{\mathcal{B}}(A, B) \;=\; \inf_{\gamma \,:\, A \,\to\, B}\ \sup_{a \in A}\ \bigl\| a - \gamma(a) \bigr\|_{\infty}, $$
 over bijections $\gamma$ between $A$ and $B$ that may match any point to the **diagonal** $\Delta = \{b = d\}$.
 :::
 
-::: {.plate .fragment data-fragment-index="2" style="max-width: 470px;"}
+::: {.plate .fragment data-fragment-index="2" style="max-width: 430px; margin: 0.15rem auto;"}
 
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 218" style="max-height: 250px;" font-family="EB Garamond, Georgia, serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 218" style="max-height: 200px;" font-family="EB Garamond, Georgia, serif">
 <!-- axes: origin (55,185); 24px per unit; birth right, death up -->
 <g stroke="#2b211a" stroke-width="1" fill="none"><line x1="55" y1="185" x2="348" y2="185"/><line x1="55" y1="185" x2="55" y2="28"/><path d="M 342 181 L 348 185 L 342 189"/><path d="M 51 34 L 55 28 L 59 34"/></g>
 <text x="345" y="178" fill="#57473a" font-style="italic" font-size="12" text-anchor="end">birth</text>
@@ -486,8 +486,8 @@ Strong empirically; *opaque*; bounds at best post-hoc.
 
 :::
 
-::: {.transition-line .fragment data-fragment-index="5" .fade-up}
-*Stability without discriminability is a **kind, lying microscope**.* [[☞]{.manicule}Bound from below — PALACE]{.followup-stamp .tilt-d}
+::: {.transition-line .fragment data-fragment-index="5" .fade-up style="max-width: 78em; font-size: 1.12rem;"}
+*Stability without discriminability is a **kind, lying microscope**.* [[☞]{.manicule}Bound from below]{.followup-stamp .tilt-b}
 :::
 
 ::: {.notes}
@@ -511,7 +511,7 @@ Section Three — the construction that earns a lower bound. PALACE makes the la
 ## The landmark embedding
 
 ::: {.standfirst style="font-size: 0.95em; margin: -0.3rem 0 0.3rem;"}
-PALACE's embedding is an adaptive **configuration** $\mathcal{L} = \{(p_k, r_k, w_k)\}_{k=1}^{K}$ — positions, radii, weights — read off the data, not a fixed grid.
+PALACE's embedding is a landmark **configuration** $\mathcal{L} = \{(p_k, r_k, w_k)\}_{k=1}^{K}$ — **positions** placed *where the data is*, not on a fixed grid; the certificate then fixes a **uniform** cover and **equal** weights.
 :::
 
 ::: {.dataset-cards style="margin: 0.3rem auto 0.5rem; gap: 0.6rem;"}
@@ -523,7 +523,7 @@ PALACE's embedding is an adaptive **configuration** $\mathcal{L} = \{(p_k, r_k, 
 ::: {.dataset-card .fragment data-fragment-index="2" style="padding: 0.25rem 0.3rem 0.3rem;"}
 ![](assets/construction-2-cover.svg)
 
-**NON-UNIFORM COVER**
+**UNIFORM COVER**
 :::
 ::: {.dataset-card .fragment data-fragment-index="3" style="padding: 0.25rem 0.3rem 0.3rem;"}
 ![](assets/construction-3-hat.svg)
@@ -538,13 +538,13 @@ PALACE's embedding is an adaptive **configuration** $\mathcal{L} = \{(p_k, r_k, 
 :::
 
 ::: {.transition-line .fragment data-fragment-index="5" .fade-up style="font-size: 1.12rem; margin-top: 2.2rem; max-width: 66em;"}
-*Radii cover the data at scale $\tau$, equal weights maximize the certificate — but what does the cover certify?* [[☞]{.manicule}The certificate]{.followup-stamp .tilt-a}
+*A uniform radius covers the data at scale $\tau$, equal weights maximize the certificate — but what does the cover certify?* [[☞]{.manicule}The certificate]{.followup-stamp .tilt-a}
 :::
 
 ::: {.notes}
-PALACE makes the embedding explicit and adaptive. A landmark configuration is a finite set of triples $\mathcal{L} = \{(p_k, r_k, w_k)\}$: a position $p_k$ on the birth–death plane, a radius $r_k$, and a weight $w_k$ with $\sum_k w_k^2 = 1$. This generalizes the fixed Mitra–Virk grid — one uniform radius $3R/2$ everywhere — to landmark-specific radii and positions.
+PALACE makes the embedding explicit. A landmark configuration is a finite set of triples $\mathcal{L} = \{(p_k, r_k, w_k)\}$: a position $p_k$ on the birth–death plane, a radius $r_k$, and a weight $w_k$ with $\sum_k w_k^2 = 1$. The configuration is general — the certificate allows landmark-specific radii — but PALACE's concrete, cross-validation-free choice places only the *positions* adaptively and keeps the radius uniform ($r = \tau/2$) with equal weights. This still generalizes the fixed Mitra–Virk grid, whose positions sit on a lattice.
 
-Four steps. (1) Adaptive landmarks: $K$ positions placed where the diagrams live. (2) A non-uniform cover: each landmark carries a ball $B(p_k, r_k)$, and the radii vary. (3) The coordinate: $\varphi_{p,r}(x) = \max\{r - d_{\mathcal B}(p, x), 0\}$ — a $1$-Lipschitz hat that peaks at height $r$ at the landmark and vanishes outside its ball. (4) Sum-pool over the diagram's points, weighted: $\Phi_k(A; \mathcal L) = w_k \sum_{a \in A} \varphi_{p_k, r_k}(a)$, a vector in $\mathbb{R}^K$. Equal weights $w_k = K^{-1/2}$ maximize the certificate — the nested-scale weights of the uniform theory do not carry over.
+Four steps. (1) Adaptive landmarks: $K$ positions placed where the diagrams live. (2) A uniform cover: each landmark carries a ball $B(p_k, \tau/2)$ (the framework permits varying radii; the certified choice is uniform). (3) The coordinate: $\varphi_{p,r}(x) = \max\{r - d_{\mathcal B}(p, x), 0\}$ — a $1$-Lipschitz hat that peaks at height $r$ at the landmark and vanishes outside its ball. (4) Sum-pool over the diagram's points, weighted: $\Phi_k(A; \mathcal L) = w_k \sum_{a \in A} \varphi_{p_k, r_k}(a)$, a vector in $\mathbb{R}^K$. Equal weights $w_k = K^{-1/2}$ maximize the certificate — the nested-scale weights of the uniform theory do not carry over.
 :::
 
 
