@@ -10,7 +10,7 @@ format:
     slide-number: c/t
     progress: false
     controls: false
-    navigation-mode: vertical
+    navigation-mode: linear
     transition: slide
     transition-speed: slow
     background-transition: none
@@ -32,3 +32,4 @@ format:
     include-after-body:
       text: |
         <script src="assets/inject-landmark.js" defer></script>
+        <script src="assets/clicker.js" defer></script>
